@@ -1,6 +1,6 @@
 # CS 584: Evidence-Grounded Malware Detection
 
-Member A: **Anthony Curcio-Petraccoro**. This branch implements the **revised core Member A outline**, not completed B/C/D experiments. The v1 candidate remains recoverable at commit `28ba42c`; v2 changes the dataset and invalidates its old manifest checksums. Do not mix versions.
+Part 1: **Anthony Curcio-Petraccoro**.
 
 ## Team handoff
 The branch includes `data/pilot.parquet`, `data/sample.parquet`, `data/split_manifest.csv`, measured data tables, results, two figures and `report/main.pdf`. The pilot is 490 rows (70/source). Current sample counts and normalization/split settings are in [sampling_log.md](data/sampling_log.md) and `results/A_audit.json`; [inventory.md](data/inventory.md) records actual formats, join keys and metadata limitations. Use [docs/COMPLIANCE.md](docs/COMPLIANCE.md) for requirement status and [docs/TEAM_HANDOFF.md](docs/TEAM_HANDOFF.md) for the ready-to-share team note.
@@ -24,7 +24,7 @@ Whitespace-normalized SHA-256 hashes retain comments and remove all Unicode whit
 `split` is the stratified approximately 80/10/10 main experiment (integer rounding). `held_out_split` is a separate stretch experiment holding out ExeBench/Dike, including representative rows whose original duplicate group touched either source. Join the manifest to Parquet on id. Never tune on test. Status is a versioned candidate ready for review; only the team can record its scheduled freeze.
 
 ## Reproduce from the archive
-The public archive supplied by Anthony is retained at `/workspace/datasets/SBAN.zip`; SHA-256 is in `results/A_ingestion.json`. If absent:
+The public archive supplied is retained at `/workspace/datasets/SBAN.zip`; SHA-256 is in `results/A_ingestion.json`. If absent:
 ```bash
 python scripts/download_sban.py --output /workspace/datasets/SBAN.zip
 ```
