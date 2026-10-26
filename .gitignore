@@ -9,3 +9,7 @@ report/*.out
 report/*.bbl
 report/*.blg
 report/main.pdf
+
+!data/sample.parquet
+!data/pilot.parquet
+!report/main.pdf

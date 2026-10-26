@@ -9,6 +9,7 @@ Record actual work only. Team Member A is Anthony Curcio-Petraccoro.
 | 2026-10-26 | Anthony, assisted by Codex | Capped sampling, malformed-release quarantine, lexical deduplication and candidate splits | data/sample.parquet, data/pilot.parquet, data/split_manifest.csv, results/A_audit.json | Generated; team review/freeze pending |
 | 2026-10-26 | Anthony, assisted by Codex | Real source/label profiles, missing rates, lengths, two figures and 10 style examples/source | results/A_*.csv, results/A_*.png | Generated; assisted style observations recorded |
 | 2026-10-26 | Anthony, assisted by Codex | Data, dataset, future-plan and management report sections | report/sections/a_*.tex, s5_management.tex | Measured draft generated; whole-report integration pending |
+| 2026-10-26 | Anthony, assisted by Codex | Corrected to revised core outline: 2k/source cap, global whitespace deduplication and exclusion mappings, numeric labels, character/token summaries, code missingness, revised 20-claim future plan, published artifact handoff | src/, scripts/, data/, results/, report/, docs/ | Technical artifacts validated; team review/communication/freeze still pending |
 
 B: lexical baselines and shortcut analysis; C: CodeBERT and reproducibility; D: claims and verification. These are assigned roles, not completed contributions. Other name mappings and actual work are not supplied. All members still need to review schema/splits, independently annotate gold claims, and proofread another member's section.
 

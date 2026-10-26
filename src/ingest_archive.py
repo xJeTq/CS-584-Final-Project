@@ -60,7 +60,7 @@ def code_text(value):
     return value
 
 
-def ingest(archive, outdir, results, cap=3000, seed=42):
+def ingest(archive, outdir, results, cap=2000, seed=42):
     outdir,results=Path(outdir),Path(results)
     target=outdir/'index.jsonl'
     if target.exists(): raise FileExistsError(target)
@@ -78,6 +78,7 @@ def ingest(archive, outdir, results, cap=3000, seed=42):
                 seen.add(rid)
                 code=code_text(row['source_code'])
                 if not code.strip(): empty+=1;continue
+                if subset=='sub300:': continue  # observed malformed release; scan but do not sample
                 uid=json.dumps([source,rid],separators=(',',':'))
                 priority=int(hashlib.sha256(f'{seed}:{uid}'.encode()).hexdigest(),16)
                 item=(-priority,uid,dict(id=rid,source_dataset=source,label=label,code=code,subset=subset.rstrip(':'),archive_source_path=sc))
@@ -121,14 +122,14 @@ def ingest(archive, outdir, results, cap=3000, seed=42):
     outdir.mkdir(parents=True,exist_ok=True);results.mkdir(parents=True,exist_ok=True)
     with target.open('w') as f:
         for _,row in sorted(selected.items()): f.write(json.dumps(row,ensure_ascii=False)+'\n')
-    audit=dict(archive_sha256=archive_hash,archive_bytes=Path(archive).stat().st_size,seed=seed,cap=cap,source_scan=stats,inventory=inventory,archive_members=listing,selected_rows=len(selected),label_policy='B1=BENIGN; M1=MALICIOUS provenance labels, not generated final_label; malware-source snippets may be benign-looking',metadata_policy='Normalize .c suffix in ID; require exact embedded code match if available, otherwise quarantine candidate text. Never join by row order. ExeBench NLD has no code: ID-only join.',xlang_policy='Unfiltered sub275 and sub300 combined once; subset-qualified IDs. Evidence only in sub300; antivirus reports are aggregate and not joined.')
+    audit=dict(archive_sha256=archive_hash,archive_bytes=Path(archive).stat().st_size,seed=seed,cap=cap,source_scan=stats,inventory=inventory,archive_members=listing,selected_rows=len(selected),label_policy='B1=BENIGN; M1=MALICIOUS provenance labels, not generated final_label; malware-source snippets may be benign-looking',metadata_policy='Normalize .c suffix in ID; require exact embedded code match if available, otherwise quarantine candidate text. Never join by row order. ExeBench NLD has no code: ID-only join.',xlang_policy='Sample unfiltered sub275 only; scan but exclude malformed sub300 before sampling. Alternate filtered releases are not pooled; antivirus reports are aggregate, not joined.')
     (results/'A_ingestion.json').write_text(json.dumps(audit,indent=2)+'\n')
     return audit
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--archive',required=True);p.add_argument('--output',default='data/raw');p.add_argument('--results',default='results');p.add_argument('--cap',type=int,default=3000);p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--archive',required=True);p.add_argument('--output',default='data/raw');p.add_argument('--results',default='results');p.add_argument('--cap',type=int,default=2000);p.add_argument('--seed',type=int,default=42)
     a=p.parse_args();ingest(a.archive,a.output,a.results,a.cap,a.seed)
 
 if __name__=='__main__': main()

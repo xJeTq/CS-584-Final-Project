@@ -1,71 +1,71 @@
 id,source_dataset,style_assessment,notes
-"[""BODMAS"",""2afbfef828be8a44e5292f3cdfcb3defc37c104165edb07d9cbafae78d8a5c43""]",BODMAS,decompiled-looking,"Observed markers: __stdcall, sub_4ACE60, BYREF, _DWORD, sub_4B11F0. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""1704cb891e9cc709fab94c0c2af069a4cf9a6568325c4c5e73479f7bdb612f1a""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_4F4EDC, BYREF, sub_406EA4, sub_406BCC, sub_407268, sub_406B40, sub_406B30. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""6bb8dce7dcb613ff067180fc89483e8f3976bc026b4724da09d4c0c4ffa53d0b""]",BODMAS,decompiled-looking,"Observed markers: __userpurge, sub_555EF4, BYREF, sub_49E484, sub_49E700, sub_414AF8, sub_5522C8, sub_4191EC, sub_552238, sub_41595C, sub_411464, sub_404D88. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""7951c61251e8e0f10b564d244834b97b1af7e21d7f9cbb974548c482020e7b9e""]",BODMAS,decompiled-looking,Observed markers: __golang. Some include generated wrappers; style is not a malware judgement.
-"[""BODMAS"",""0dbfcd47b9d60581691895da906d2ad74285f0d625c4f1b1937a9ad4891bc6dd""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, sub_4023FE, sub_403C3C, sub_40FC81, sub_40511D, sub_401F0B, sub_40AD14. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""2ce1d8def74af1f148db863cc0affff55e805a92425037e5f4bbf6702b8c3dfd""]",BODMAS,decompiled-looking,"Observed markers: __fastcall, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""9e0ebb907c64c6f608f2aac7973176bdf60df746a745271676c9efb0c02b0b38""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_67018C, BYREF, sub_4B0370, sub_40AA2C, sub_409878. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""834a50c11e725e01528f5eb69c90d51b375e436d28ec8f9482182361d423fb79""]",BODMAS,decompiled-looking,"Observed markers: __stdcall, sub_40C6AF, _DWORD, BYREF, sub_401888, sub_401522, sub_401558, sub_401871, sub_401026. Some include generated wrappers; style is not a malware judgement."
-"[""BODMAS"",""767da7d1b6e46479e1d11b2b43a5a4f9ce0363312cdeb039eacc9fa3f4cec301""]",BODMAS,decompiled-looking,Observed markers: __golang. Some include generated wrappers; style is not a malware judgement.
-"[""BODMAS"",""b0b96528813b030e44ed434e1b8f8dd322d92961f7ad167ffbbbb9f3a9b8bed8""]",BODMAS,decompiled-looking,"Observed markers: sub_4BA390, sub_4BFE80. Some include generated wrappers; style is not a malware judgement."
-"[""CodeNet"",""s530735356""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s193564648""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s696047472""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s030128584""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s655334151""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s939199764""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s449167698""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s117599054""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s442083277""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""CodeNet"",""s900631882""]",CodeNet,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""Dike"",""c5595a4b043a68161ccbd6dc9920a10ea76feb56dccb95d0cb7c3e44201da5eb""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_4D0890, _DWORD, BYREF, __stdcall. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""30dbe996aea023dd7043709554a2ac14eb8132e5a8cfe58d67624fc6cdcbf399""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_41F550, BYREF, sub_41F2C0, sub_41F2CC. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""1188c9a10b943c5036d342c2937f0cefb167a54aa2711031b3b0abfdac51daf7.cpp""]",Dike,decompiled-looking,"Observed markers: sub_4E2534, _DWORD, sub_4FDBA8, sub_4FDC4C, sub_4FD968, sub_4FE324. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""e9e7ec1e425156fa01e204344562098b5fe34b632bb4f45d2447fcb8f1242b1d""]",Dike,original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
-"[""Dike"",""404e4ddcc88333eeb4b50662ce3d89d303db40ff55ba0b081b06ebff232a0fdd.cpp""]",Dike,decompiled-looking,Observed markers: __fastcall. Some include generated wrappers; style is not a malware judgement.
-"[""Dike"",""2d4b7852a2f1e70e12f14049ad0e8281160b7f04b781836711681def3a48e50e""]",Dike,decompiled-looking,"Observed markers: sub_401D58, sub_401868. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""ad7c9269d4813e09d66e9ed3e44049296f0319f1081a75b31b74848148057c02.cpp""]",Dike,decompiled-looking,"Observed markers: sub_415944, __fastcall. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""d8f3b82b26ff5cc9118afacf37cc125486a85bdf570bf097dcb9ddcdbbd5b429.cpp""]",Dike,decompiled-looking,"Observed markers: sub_4025C8, __usercall, sub_401320. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""10e547930289e53dccd50558301ef6474a7f6fcc492e6b4431370b71cdfbe560""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_41936C, sub_41226C, sub_419334. Some include generated wrappers; style is not a malware judgement."
-"[""Dike"",""e17b9b66ad5b527393589c2110e35aa2fb9477695251f01b16c34f4474454114""]",Dike,decompiled-looking,"Observed markers: sub_42CEF4, sub_42CFD4, _DWORD, sub_4311BC. Some include generated wrappers; style is not a malware judgement."
-"[""ExeBench"",""1012660""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""1146656""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""143077""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""2576484""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""937126""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""1408232""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""365372""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""4800""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""1490153""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""ExeBench"",""2223138""]",ExeBench,original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
-"[""MalwareBazzar"",""819e058cc115e83ed11ed7106ecb53906b4826b68cf780096e8fe69e083f69e4""]",MalwareBazzar,decompiled-looking,Observed markers: sub_414180. Some include generated wrappers; style is not a malware judgement.
-"[""MalwareBazzar"",""281655670015bc5e71e6b004758cd271eeb2e3d089e3a1bc1897ca0aef4c2d7c.cpp""]",MalwareBazzar,decompiled-looking,Observed markers: _DWORD. Some include generated wrappers; style is not a malware judgement.
-"[""MalwareBazzar"",""e939925790813bda045b107b657cffa289ba16321d2227aa29ed601c2381e0b9""]",MalwareBazzar,original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
-"[""MalwareBazzar"",""0aea0d12e4aa5b3b17924aeea29528ba36f047bb9877484a6269a3a801819fc8""]",MalwareBazzar,decompiled-looking,"Observed markers: __userpurge, sub_401380, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""MalwareBazzar"",""90f86df613e9762217c4bec07eaf397c9b72d089c3b4dea0d76c43cca9acd594""]",MalwareBazzar,decompiled-looking,"Observed markers: sub_431754, sub_42EED0, sub_4309F4, sub_431CE4, sub_4324F0, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""MalwareBazzar"",""9b05784ff6d5e95f3d1eedf1834b633b8f8aee54d0f7b1d50f78eb2085d78e76""]",MalwareBazzar,decompiled-looking,Observed markers: __fastcall. Some include generated wrappers; style is not a malware judgement.
-"[""MalwareBazzar"",""d526a8dcb5be36d37f44baeb04f4914f29c9b46a9046ba6238efa2aa9db92d73""]",MalwareBazzar,original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
-"[""MalwareBazzar"",""f999a5aa539fcfcddc947108b10c1d79804b6aa9501ec9123a512188217bfca8""]",MalwareBazzar,decompiled-looking,"Observed markers: __stdcall, sub_4066F0, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""MalwareBazzar"",""1b9d84d672c32e7d533680ac2c52df6e47fff44e62b9a3e352b2b57cb4bca1a9""]",MalwareBazzar,original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
-"[""MalwareBazzar"",""7e411957c64f7225d42a0e6a8f1433587a97fab419e844de8bac965bbe234a18.cpp""]",MalwareBazzar,decompiled-looking,"Observed markers: __fastcall, sub_43D3D0, _DWORD, sub_43E7A0. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""30d9ff9a4592265bd8b7beae9fec9db8e6f9d2e3bba53ecd28485e03ed9f8fe6""]",Sorel20m,decompiled-looking,"Observed markers: _DWORD, sub_401B90, sub_401B50. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""c2793ce74cc09e29b80b386894038037d6750e9e46bdd444d2dee8ba7f024199""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_4034E0, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""dfc20632ffd493fdf57ab6f3ed3b35e54541889fc540931dec6e9076d28d9fe7""]",Sorel20m,decompiled-looking,"Observed markers: sub_401C73, _DWORD, sub_402340, sub_401D1D. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""80d7ce5477c74bfe7f233d2bbb162e68d9f3a8a094e8bf73e97ca1ac26a7c22c""]",Sorel20m,decompiled-looking,"Observed markers: __usercall, sub_1004251, __stdcall, BYREF, sub_1004200, _DWORD, sub_100422A. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""8d3a8ebd16aa9c4212d506c44fcf20ae6986a1970bd9806dfd36b9f98a195570""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_40827A, _DWORD, BYREF. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""ac4e4a07e9c38a47203abc39250b1aafa3fb6c9bf6194919728008fc02971334""]",Sorel20m,decompiled-looking,"Observed markers: sub_402040, sub_402FA0, _DWORD. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""b8cc21a97a92ec060f87e7798d368d49a56ec9b39f3999187c80ff5309d1464d""]",Sorel20m,decompiled-looking,"Observed markers: sub_4048F0, BYREF. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""204cd375783431167027c59fd790307ddeb49aa955c8df0abaae0ee8aafff064""]",Sorel20m,decompiled-looking,"Observed markers: sub_402076, BYREF, sub_4031CA, sub_4032A1. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""4308e92fc0dea878cd127fdf20a5956cc124fbaeee9956126c4ca9f3862c20ed""]",Sorel20m,decompiled-looking,"Observed markers: sub_402B66, BYREF, sub_402917, sub_401D9F, sub_401CBA, sub_402818, sub_401B1D. Some include generated wrappers; style is not a malware judgement."
-"[""Sorel20m"",""e1e1ce2e4520f976ca1ecfb9a4084b41b0be9116b909b209ee6198117b27c00f""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_1003C34, BYREF, _DWORD, sub_1003AEC. Some include generated wrappers; style is not a malware judgement."
-"[""xLangKode"",""sub275:685042""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:23489""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:360181""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:1395734""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:3745070""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:1665409""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:1873167""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:1701520""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:2211574""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
-"[""xLangKode"",""sub275:1123937""]",xLangKode,original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""BODMAS"",""2afbfef828be8a44e5292f3cdfcb3defc37c104165edb07d9cbafae78d8a5c43""]",BODMAS,decompiled-looking,"Observed markers: __stdcall, sub_4ACE60, BYREF, _DWORD, sub_4B11F0"
+"[""BODMAS"",""1704cb891e9cc709fab94c0c2af069a4cf9a6568325c4c5e73479f7bdb612f1a""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_4F4EDC, BYREF, sub_406EA4, sub_406BCC, sub_407268, sub_406B40, sub_406B30"
+"[""BODMAS"",""6bb8dce7dcb613ff067180fc89483e8f3976bc026b4724da09d4c0c4ffa53d0b""]",BODMAS,decompiled-looking,"Observed markers: __userpurge, sub_555EF4, BYREF, sub_49E484, sub_49E700, sub_414AF8, sub_5522C8, sub_4191EC, sub_552238, sub_41595C, sub_411464, sub_404D88"
+"[""BODMAS"",""7951c61251e8e0f10b564d244834b97b1af7e21d7f9cbb974548c482020e7b9e""]",BODMAS,decompiled-looking,Observed markers: __golang
+"[""BODMAS"",""0dbfcd47b9d60581691895da906d2ad74285f0d625c4f1b1937a9ad4891bc6dd""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, sub_4023FE, sub_403C3C, sub_40FC81, sub_40511D, sub_401F0B, sub_40AD14"
+"[""BODMAS"",""2ce1d8def74af1f148db863cc0affff55e805a92425037e5f4bbf6702b8c3dfd""]",BODMAS,decompiled-looking,"Observed markers: __fastcall, _DWORD"
+"[""BODMAS"",""9e0ebb907c64c6f608f2aac7973176bdf60df746a745271676c9efb0c02b0b38""]",BODMAS,decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_67018C, BYREF, sub_4B0370, sub_40AA2C, sub_409878"
+"[""BODMAS"",""834a50c11e725e01528f5eb69c90d51b375e436d28ec8f9482182361d423fb79""]",BODMAS,decompiled-looking,"Observed markers: __stdcall, sub_40C6AF, _DWORD, BYREF, sub_401888, sub_401522, sub_401558, sub_401871, sub_401026"
+"[""BODMAS"",""767da7d1b6e46479e1d11b2b43a5a4f9ce0363312cdeb039eacc9fa3f4cec301""]",BODMAS,decompiled-looking,Observed markers: __golang
+"[""BODMAS"",""b0b96528813b030e44ed434e1b8f8dd322d92961f7ad167ffbbbb9f3a9b8bed8""]",BODMAS,decompiled-looking,"Observed markers: sub_4BA390, sub_4BFE80"
+"[""CodeNet"",""s530735356""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s193564648""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s696047472""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s030128584""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s655334151""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s939199764""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s449167698""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s117599054""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s442083277""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""CodeNet"",""s900631882""]",CodeNet,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""Dike"",""c5595a4b043a68161ccbd6dc9920a10ea76feb56dccb95d0cb7c3e44201da5eb""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_4D0890, _DWORD, BYREF, __stdcall"
+"[""Dike"",""30dbe996aea023dd7043709554a2ac14eb8132e5a8cfe58d67624fc6cdcbf399""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_41F550, BYREF, sub_41F2C0, sub_41F2CC"
+"[""Dike"",""1188c9a10b943c5036d342c2937f0cefb167a54aa2711031b3b0abfdac51daf7.cpp""]",Dike,decompiled-looking,"Observed markers: sub_4E2534, _DWORD, sub_4FDBA8, sub_4FDC4C, sub_4FD968, sub_4FE324"
+"[""Dike"",""e9e7ec1e425156fa01e204344562098b5fe34b632bb4f45d2447fcb8f1242b1d""]",Dike,original-looking/generated-wrapper,Wrapper/placeholder-like or ordinary source without decisive decompiler cues.
+"[""Dike"",""404e4ddcc88333eeb4b50662ce3d89d303db40ff55ba0b081b06ebff232a0fdd.cpp""]",Dike,decompiled-looking,Observed markers: __fastcall
+"[""Dike"",""2d4b7852a2f1e70e12f14049ad0e8281160b7f04b781836711681def3a48e50e""]",Dike,decompiled-looking,"Observed markers: sub_401D58, sub_401868"
+"[""Dike"",""ad7c9269d4813e09d66e9ed3e44049296f0319f1081a75b31b74848148057c02.cpp""]",Dike,decompiled-looking,"Observed markers: sub_415944, __fastcall"
+"[""Dike"",""d8f3b82b26ff5cc9118afacf37cc125486a85bdf570bf097dcb9ddcdbbd5b429.cpp""]",Dike,decompiled-looking,"Observed markers: sub_4025C8, __usercall, sub_401320"
+"[""Dike"",""10e547930289e53dccd50558301ef6474a7f6fcc492e6b4431370b71cdfbe560""]",Dike,decompiled-looking,"Observed markers: __usercall, sub_41936C, sub_41226C, sub_419334"
+"[""Dike"",""e17b9b66ad5b527393589c2110e35aa2fb9477695251f01b16c34f4474454114""]",Dike,decompiled-looking,"Observed markers: sub_42CEF4, sub_42CFD4, _DWORD, sub_4311BC"
+"[""ExeBench"",""1012660""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""1146656""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""143077""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""2576484""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""937126""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""1408232""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""365372""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""4800""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""1490153""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""ExeBench"",""2223138""]",ExeBench,original-looking,Named functions and conventional C/C++ source; visual cues only.
+"[""MalwareBazzar"",""819e058cc115e83ed11ed7106ecb53906b4826b68cf780096e8fe69e083f69e4""]",MalwareBazzar,decompiled-looking,Observed markers: sub_414180
+"[""MalwareBazzar"",""281655670015bc5e71e6b004758cd271eeb2e3d089e3a1bc1897ca0aef4c2d7c.cpp""]",MalwareBazzar,decompiled-looking,Observed markers: _DWORD
+"[""MalwareBazzar"",""e939925790813bda045b107b657cffa289ba16321d2227aa29ed601c2381e0b9""]",MalwareBazzar,original-looking/generated-wrapper,Wrapper/placeholder-like or ordinary source without decisive decompiler cues.
+"[""MalwareBazzar"",""0aea0d12e4aa5b3b17924aeea29528ba36f047bb9877484a6269a3a801819fc8""]",MalwareBazzar,decompiled-looking,"Observed markers: __userpurge, sub_401380, _DWORD"
+"[""MalwareBazzar"",""90f86df613e9762217c4bec07eaf397c9b72d089c3b4dea0d76c43cca9acd594""]",MalwareBazzar,decompiled-looking,"Observed markers: sub_431754, sub_42EED0, sub_4309F4, sub_431CE4, sub_4324F0, _DWORD"
+"[""MalwareBazzar"",""9b05784ff6d5e95f3d1eedf1834b633b8f8aee54d0f7b1d50f78eb2085d78e76""]",MalwareBazzar,decompiled-looking,Observed markers: __fastcall
+"[""MalwareBazzar"",""d526a8dcb5be36d37f44baeb04f4914f29c9b46a9046ba6238efa2aa9db92d73""]",MalwareBazzar,original-looking/generated-wrapper,Wrapper/placeholder-like or ordinary source without decisive decompiler cues.
+"[""MalwareBazzar"",""f999a5aa539fcfcddc947108b10c1d79804b6aa9501ec9123a512188217bfca8""]",MalwareBazzar,decompiled-looking,"Observed markers: __stdcall, sub_4066F0, _DWORD"
+"[""MalwareBazzar"",""1b9d84d672c32e7d533680ac2c52df6e47fff44e62b9a3e352b2b57cb4bca1a9""]",MalwareBazzar,original-looking/generated-wrapper,Wrapper/placeholder-like or ordinary source without decisive decompiler cues.
+"[""MalwareBazzar"",""7e411957c64f7225d42a0e6a8f1433587a97fab419e844de8bac965bbe234a18.cpp""]",MalwareBazzar,decompiled-looking,"Observed markers: __fastcall, sub_43D3D0, _DWORD, sub_43E7A0"
+"[""Sorel20m"",""30d9ff9a4592265bd8b7beae9fec9db8e6f9d2e3bba53ecd28485e03ed9f8fe6""]",Sorel20m,decompiled-looking,"Observed markers: _DWORD, sub_401B90, sub_401B50"
+"[""Sorel20m"",""c2793ce74cc09e29b80b386894038037d6750e9e46bdd444d2dee8ba7f024199""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_4034E0, _DWORD"
+"[""Sorel20m"",""dfc20632ffd493fdf57ab6f3ed3b35e54541889fc540931dec6e9076d28d9fe7""]",Sorel20m,decompiled-looking,"Observed markers: sub_401C73, _DWORD, sub_402340, sub_401D1D"
+"[""Sorel20m"",""80d7ce5477c74bfe7f233d2bbb162e68d9f3a8a094e8bf73e97ca1ac26a7c22c""]",Sorel20m,decompiled-looking,"Observed markers: __usercall, sub_1004251, __stdcall, BYREF, sub_1004200, _DWORD, sub_100422A"
+"[""Sorel20m"",""8d3a8ebd16aa9c4212d506c44fcf20ae6986a1970bd9806dfd36b9f98a195570""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_40827A, _DWORD, BYREF"
+"[""Sorel20m"",""ac4e4a07e9c38a47203abc39250b1aafa3fb6c9bf6194919728008fc02971334""]",Sorel20m,decompiled-looking,"Observed markers: sub_402040, sub_402FA0, _DWORD"
+"[""Sorel20m"",""b8cc21a97a92ec060f87e7798d368d49a56ec9b39f3999187c80ff5309d1464d""]",Sorel20m,decompiled-looking,"Observed markers: sub_4048F0, BYREF"
+"[""Sorel20m"",""204cd375783431167027c59fd790307ddeb49aa955c8df0abaae0ee8aafff064""]",Sorel20m,decompiled-looking,"Observed markers: sub_402076, BYREF, sub_4031CA, sub_4032A1"
+"[""Sorel20m"",""4308e92fc0dea878cd127fdf20a5956cc124fbaeee9956126c4ca9f3862c20ed""]",Sorel20m,decompiled-looking,"Observed markers: sub_402B66, BYREF, sub_402917, sub_401D9F, sub_401CBA, sub_402818, sub_401B1D"
+"[""Sorel20m"",""e1e1ce2e4520f976ca1ecfb9a4084b41b0be9116b909b209ee6198117b27c00f""]",Sorel20m,decompiled-looking,"Observed markers: __stdcall, sub_1003C34, BYREF, _DWORD, sub_1003AEC"
+"[""xLangKode"",""sub275:685042""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:23489""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:360181""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:1395734""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:3745070""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:1665409""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:1873167""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:1701520""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:2211574""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.
+"[""xLangKode"",""sub275:1123937""]",xLangKode,original-looking/generated-template,Example/template scaffolding and Windows API boilerplate; comments may expose malware objectives.

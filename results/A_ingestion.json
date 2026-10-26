@@ -2,7 +2,7 @@
   "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13",
   "archive_bytes": 2088146338,
   "seed": 42,
-  "cap": 3000,
+  "cap": 2000,
   "source_scan": [
     {
       "source": "CodeNet",
@@ -116,8 +116,8 @@
       "path": "SBAN/B1/1.CodeNet/cn_nld.json",
       "format": "JSON array",
       "records": 152853,
-      "selected_id_matches": 3000,
-      "selected_code_mismatches": 127,
+      "selected_id_matches": 2000,
+      "selected_code_mismatches": 78,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
     {
@@ -126,7 +126,7 @@
       "path": "SBAN/B1/2.ExeBench/eb_nld.json",
       "format": "JSON array",
       "records": 2800000,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -136,7 +136,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/1.BODMAS/b_nld.json",
       "format": "JSON array",
       "records": 93711,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -146,8 +146,8 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/1.BODMAS/b_evidance.txt",
       "format": "JSON object stream",
       "records": 93719,
-      "selected_id_matches": 1543,
-      "selected_code_mismatches": 1543,
+      "selected_id_matches": 1018,
+      "selected_code_mismatches": 1018,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
     {
@@ -156,7 +156,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/2.MalwareBazzar/m_nld.json",
       "format": "JSON array",
       "records": 16466,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -166,7 +166,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/2.MalwareBazzar/m_evidance.json",
       "format": "JSON object stream",
       "records": 16549,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -176,7 +176,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/3.Sorel20m/a_nld.json",
       "format": "JSON array",
       "records": 81584,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -186,8 +186,8 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/3.Sorel20m/a_evidance.json",
       "format": "JSON object stream",
       "records": 81600,
-      "selected_id_matches": 1621,
-      "selected_code_mismatches": 1621,
+      "selected_id_matches": 1094,
+      "selected_code_mismatches": 1094,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
     {
@@ -196,7 +196,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/4.Dike/d_nld.json",
       "format": "JSON array",
       "records": 19214,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -206,7 +206,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/4.Dike/d_evidance.json",
       "format": "JSON object stream",
       "records": 19287,
-      "selected_id_matches": 3000,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -216,7 +216,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/5.xLangKode/NLD/sub275/nld_sub275v31.json",
       "format": "JSON array",
       "records": 278518,
-      "selected_id_matches": 1406,
+      "selected_id_matches": 2000,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -226,7 +226,7 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/5.xLangKode/NLD/sub300/Dataset3_6jun_AI_output_nld.json",
       "format": "JSON array",
       "records": 300383,
-      "selected_id_matches": 1594,
+      "selected_id_matches": 0,
       "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     },
@@ -236,8 +236,8 @@
       "path": "SBAN/M1/SBAN-MA-JUN25/5.xLangKode/Evidence/LLMJudment/Dataset3_6jun_AI_output.json",
       "format": "JSON array",
       "records": 538259,
-      "selected_id_matches": 1594,
-      "selected_code_mismatches": 1591,
+      "selected_id_matches": 0,
+      "selected_code_mismatches": 0,
       "join_key": "ID with trailing .c removed, source + subset qualified"
     }
   ],
@@ -398,8 +398,8 @@
       "crc32": "aecbfa13"
     }
   ],
-  "selected_rows": 21000,
+  "selected_rows": 14000,
   "label_policy": "B1=BENIGN; M1=MALICIOUS provenance labels, not generated final_label; malware-source snippets may be benign-looking",
   "metadata_policy": "Normalize .c suffix in ID; require exact embedded code match if available, otherwise quarantine candidate text. Never join by row order. ExeBench NLD has no code: ID-only join.",
-  "xlang_policy": "Unfiltered sub275 and sub300 combined once; subset-qualified IDs. Evidence only in sub300; antivirus reports are aggregate and not joined."
+  "xlang_policy": "Sample unfiltered sub275 only; scan but exclude malformed sub300 before sampling. Alternate filtered releases are not pooled; antivirus reports are aggregate, not joined."
 }

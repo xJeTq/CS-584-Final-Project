@@ -1,8 +1,8 @@
 source_dataset,rows,nld_present,evidence_present,nld_mismatch,evidence_mismatch
-BODMAS,3000,3000,0,0,1543
-CodeNet,3000,2873,0,127,0
-Dike,2941,2941,2482,0,0
-ExeBench,3000,3000,0,0,0
-MalwareBazzar,2933,2933,2487,0,0
-Sorel20m,3000,3000,0,0,1621
-xLangKode,1406,1406,0,0,0
+BODMAS,2000,2000,0,0,1018
+CodeNet,1997,1919,0,78,0
+Dike,1818,1818,1545,0,0
+ExeBench,2000,2000,0,0,0
+MalwareBazzar,1778,1778,1517,0,0
+Sorel20m,2000,2000,0,0,1094
+xLangKode,1519,1519,0,0,0

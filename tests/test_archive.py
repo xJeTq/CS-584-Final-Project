@@ -24,3 +24,15 @@ def test_stream_join_and_quarantine(tmp_path,monkeypatch):
     assert second['nl_description'] is None
     assert second['evidence']=='y'
     with pytest.raises(FileExistsError): a.ingest(zpath,tmp_path/'out',tmp_path/'results')
+
+
+def test_xlang_malformed_release_excluded_before_cap(tmp_path,monkeypatch):
+    zpath=tmp_path/'data.zip'
+    with zipfile.ZipFile(zpath,'w') as z:
+        for name,rows in [('good.json',[{'ID':'ok.c','source_code':'int x;'}]),('bad.json',[{'ID':'bad.c','source_code':r'//test\\nint x;'}]),('nld.json',[])]:
+            z.writestr(name,json.dumps(rows))
+    monkeypatch.setattr(a,'SPECS',[('xLangKode','MALICIOUS','sub275:','good.json','nld.json',None),('xLangKode','MALICIOUS','sub300:','bad.json','nld.json',None)])
+    audit=a.ingest(zpath,tmp_path/'out',tmp_path/'results',cap=1)
+    rows=[json.loads(s) for s in (tmp_path/'out/index.jsonl').read_text().splitlines()]
+    assert len(rows)==1 and rows[0]['id']=='sub275:ok'
+    assert sum(s['source_records'] for s in audit['source_scan'])==2
