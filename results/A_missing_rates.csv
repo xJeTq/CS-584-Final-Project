@@ -1,0 +1,8 @@
+source_dataset,nl_description,evidence,conclusion,reasoning
+BODMAS,0.0,1.0,1.0,1.0
+CodeNet,0.042333333333333334,1.0,1.0,1.0
+Dike,0.0,0.15606936416184972,0.0,0.0051003060183611015
+ExeBench,0.0,1.0,1.0,1.0
+MalwareBazzar,0.0,0.15206273440163656,0.0,0.007159904534606206
+Sorel20m,0.0,1.0,1.0,1.0
+xLangKode,0.0,1.0,1.0,1.0

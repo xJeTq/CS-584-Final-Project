@@ -1,0 +1,166 @@
+"""Canonical SBAN index loader. Archive adapter: src.ingest_archive."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+SEED = 42
+LABELS = {'B1': 'BENIGN', 'M1': 'MALICIOUS', 'BENIGN': 'BENIGN', 'MALICIOUS': 'MALICIOUS'}
+# Keep literals intact; comments disappear; token boundaries remain unambiguous.
+TOKEN = re.compile(r'R"(?P<delim>[^ ()\\\t\r\n]{0,16})\(.*?\)(?P=delim)"|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/|[A-Za-z_$][\w$]*|(?:\d[\w.]*)|>>=|<<=|->|\+\+|--|&&|\|\||==|!=|<=|>=|\+=|-=|\*=|/=|%=|&=|\|=|\^=|<<|>>|::|[^\s]', re.S)
+
+
+def normalized_hash(code: str) -> str:
+    tokens = [m.group() for m in TOKEN.finditer(code) if not m.group().startswith(('//', '/*'))]
+    return hashlib.sha256(json.dumps(tokens, ensure_ascii=False).encode()).hexdigest()
+
+
+def load_sban(path: str | Path) -> pd.DataFrame:
+    """Return canonical records; source-qualified IDs are JSON [source, local ID]."""
+    path = Path(path).resolve()
+    if path.suffix == '.jsonl':
+        records = [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
+    elif path.suffix == '.json':
+        records = json.loads(path.read_text())
+    elif path.suffix == '.csv':
+        records = pd.read_csv(path, dtype=str, keep_default_na=False).to_dict('records')
+    else:
+        raise ValueError('Expected .jsonl, .json or .csv canonical index')
+    if not isinstance(records, list) or not records:
+        raise ValueError('Index must contain records')
+    rows = []
+    for item in records:
+        for key in ('id', 'source_dataset', 'label'):
+            if not isinstance(item.get(key), str) or not item[key].strip():
+                raise ValueError(f'Missing string field {key}')
+        label = LABELS.get(item['label'].upper())
+        if label is None:
+            raise ValueError(f'Unknown label {item["label"]!r}; never infer from filenames')
+        code = item.get('code')
+        if code is None:
+            if not item.get('code_path'):
+                raise ValueError('Record requires code or code_path')
+            target = (path.parent / item['code_path']).resolve()
+            if not target.is_relative_to(path.parent):
+                raise ValueError('code_path escapes dataset directory')
+            code = target.read_text(encoding='utf-8')
+        if not isinstance(code, str):
+            raise ValueError('code must be text')
+        row = dict(id=json.dumps([item['source_dataset'], item['id']], separators=(',', ':')),
+                   source_dataset=item['source_dataset'], original_id=item['id'], code=code, label=label)
+        for field in ('nl_description', 'evidence', 'conclusion', 'reasoning'):
+            value = item.get(field)
+            if isinstance(value, (list, dict)):
+                value = json.dumps(value, ensure_ascii=False)
+            row[field] = value if value not in ('', None) else None
+        for field in ('subset', 'archive_source_path', 'nld_join_status', 'evidence_join_status',
+                      'generated_final_label', 'candidate_nl_description', 'candidate_conclusion',
+                      'candidate_reasoning', 'candidate_evidence', 'evidence_source_code'):
+            row[field] = item.get(field)
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    if df.id.duplicated().any():
+        raise ValueError('Duplicate (source_dataset,id); fix join before ingestion')
+    if df.groupby('source_dataset').label.nunique().max() > 1:
+        raise ValueError('Each source must have one verified label for this protocol')
+    return df
+
+
+def sample_sources(df, cap=3000, seed=SEED):
+    df = df.copy()
+    df['_priority'] = df.id.map(lambda x: hashlib.sha256(f'{seed}:{x}'.encode()).hexdigest())
+    return df.sort_values(['source_dataset', '_priority', 'id']).groupby('source_dataset', sort=True).head(cap).drop(columns='_priority').reset_index(drop=True)
+
+
+def make_splits(df, benign, malware, seed=SEED):
+    groups = df[['code_hash', 'label']].drop_duplicates()
+    if groups.code_hash.duplicated().any():
+        raise ValueError('Normalized duplicate group has conflicting labels')
+    groups = groups.sort_values('code_hash')
+    mapping = {}
+    try:
+        for label, part in groups.groupby('label'):
+            train, rest = train_test_split(part.code_hash.tolist(), test_size=.2, random_state=seed)
+            val, test = train_test_split(rest, test_size=.5, random_state=seed)
+            mapping.update({h: s for s, hs in [('train', train), ('validation', val), ('test', test)] for h in hs})
+        for source, label in ((benign, 'BENIGN'), (malware, 'MALICIOUS')):
+            part = df[df.source_dataset == source]
+            if part.empty or set(part.label) != {label}:
+                raise ValueError(f'Held-out source {source!r} must exist and have label {label}')
+        held = set(df.loc[df.source_dataset.isin([benign, malware]), 'code_hash'])
+        held_mapping = {h: 'test' for h in held}
+        for label, part in groups[~groups.code_hash.isin(held)].groupby('label'):
+            train, val = train_test_split(part.code_hash.tolist(), test_size=1/9, random_state=seed)
+            held_mapping.update({h: s for s, hs in [('train', train), ('validation', val)] for h in hs})
+        if set(groups[~groups.code_hash.isin(held)].label) != {'BENIGN', 'MALICIOUS'}:
+            raise ValueError('Held-out experiment leaves no training groups for one class')
+    except ValueError as exc:
+        raise ValueError(f'Cannot create reviewed splits: {exc}') from exc
+    out = df[['id', 'source_dataset', 'label', 'code_hash']].copy()
+    out['split'] = out.code_hash.map(mapping)
+    out['held_out_split'] = out.code_hash.map(held_mapping)
+    return out
+
+
+def profile(df, results):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    results.mkdir(parents=True, exist_ok=True)
+    counts = pd.crosstab(df.source_dataset, df.label)
+    counts.to_csv(results / 'A_source_counts.csv')
+    df.groupby('label').size().to_csv(results / 'A_label_counts.csv', header=['count'])
+    df.assign(code_length=df.code.str.len()).groupby('label').code_length.describe().to_csv(results / 'A_code_lengths.csv')
+    df.groupby('source_dataset')[['nl_description', 'evidence', 'conclusion', 'reasoning']].agg(lambda x: x.isna().mean()).to_csv(results / 'A_missing_rates.csv')
+    ax = counts.plot.bar(stacked=True, figsize=(9, 5)); ax.set_ylabel('Samples'); ax.figure.tight_layout()
+    ax.figure.savefig(results / 'A_label_distribution.png'); plt.close(ax.figure)
+    fig, ax = plt.subplots()
+    for label, part in df.groupby('label'):
+        ax.hist(part.code.str.len(), bins=30, alpha=.5, label=label)
+    ax.set(xlabel='Code length (characters)', ylabel='Samples'); ax.legend(); fig.tight_layout()
+    fig.savefig(results / 'A_code_lengths.png'); plt.close(fig)
+    review = sample_sources(df, cap=10)[['id', 'source_dataset', 'code']].copy()
+    review['style_assessment'] = ''; review['notes'] = ''
+    review.to_csv(results / 'A_style_review.csv', index=False)
+
+
+def run(input_path, output, results, benign, malware, cap=3000, seed=SEED, overwrite=False):
+    if cap < 1:
+        raise ValueError('cap must be positive')
+    output, results = Path(output), Path(results)
+    artifacts = [output / n for n in ['sample.parquet', 'pilot.parquet', 'split_manifest.csv']] + [results / n for n in ['A_audit.json','A_source_counts.csv','A_label_counts.csv','A_code_lengths.csv','A_missing_rates.csv','A_label_distribution.png','A_code_lengths.png','A_style_review.csv']]
+    if not overwrite and any(p.exists() for p in artifacts):
+        raise FileExistsError('Output exists; review before using --overwrite')
+    raw = load_sban(input_path)
+    raw['code_hash'] = raw.code.map(normalized_hash)
+    whitespace_empty = raw.code.str.strip().eq('')
+    empty = whitespace_empty | raw.code_hash.eq(normalized_hash(''))
+    df = sample_sources(raw.loc[~empty], cap, seed)
+    manifest = make_splits(df, benign, malware, seed)
+    output.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
+    raw.loc[empty, ['id', 'source_dataset', 'code_hash']].to_csv(results / 'A_empty_code_exclusions.csv', index=False)
+    df.to_parquet(output / 'sample.parquet', index=False)
+    sample_sources(df, 70, seed).to_parquet(output / 'pilot.parquet', index=False)
+    manifest.to_csv(output / 'split_manifest.csv', index=False)
+    profile(df, results)
+    audit = dict(seed=seed, cap_per_source=cap, input_sha256=hashlib.sha256(Path(input_path).read_bytes()).hexdigest(), input_rows=len(raw), empty_rows_dropped=int(empty.sum()), whitespace_empty_rows=int(whitespace_empty.sum()), comment_only_rows=int((empty & ~whitespace_empty).sum()), sampled_rows=len(df), duplicate_rows=int(df.code_hash.duplicated().sum()), unique_hashes=df.code_hash.nunique(), held_out_sources=[benign, malware], split_counts=manifest['split'].value_counts().to_dict(), held_out_split_counts=manifest.held_out_split.value_counts().to_dict(), status='candidate; requires team review', artifact_sha256={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in artifacts if p.exists() and p.name != 'A_audit.json'})
+    (results / 'A_audit.json').write_text(json.dumps(audit, indent=2)+'\n')
+    return audit
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--input', required=True); p.add_argument('--output', default='data'); p.add_argument('--results', default='results')
+    p.add_argument('--held-out-benign', required=True); p.add_argument('--held-out-malware', required=True)
+    p.add_argument('--cap', type=int, default=3000); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--overwrite', action='store_true')
+    a = p.parse_args()
+    print(json.dumps(run(a.input, a.output, a.results, a.held_out_benign, a.held_out_malware, a.cap, a.seed, a.overwrite), indent=2))
+
+if __name__ == '__main__':
+    main()

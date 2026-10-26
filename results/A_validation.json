@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-26",
+  "python": "3.12.14",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "scope": "Synthetic tests plus real-data invariants: unique IDs, manifest/sample equality, 490 pilot rows, no normalized hash crossing either split, held-out source isolation, no contradictory-label hash group.",
+  "dependency_check": "pip check passed",
+  "report": "Course-template build; B/C/D empirical sections pending",
+  "dataset_access": "User-shared Google Drive archive downloaded successfully",
+  "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13",
+  "gpu": "No GPU exposed",
+  "member_a": "Anthony Curcio-Petraccoro"
+}

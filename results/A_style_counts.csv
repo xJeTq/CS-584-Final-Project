@@ -1,0 +1,10 @@
+source_dataset,style_assessment,count
+BODMAS,decompiled-looking,10
+CodeNet,original-looking,10
+Dike,decompiled-looking,9
+Dike,original-looking/generated-wrapper,1
+ExeBench,original-looking,10
+MalwareBazzar,decompiled-looking,7
+MalwareBazzar,original-looking/generated-wrapper,3
+Sorel20m,decompiled-looking,10
+xLangKode,original-looking/generated-template,10

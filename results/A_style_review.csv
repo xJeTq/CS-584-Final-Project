@@ -1,0 +1,2481 @@
+id,source_dataset,code,style_assessment,notes
+"[""BODMAS"",""2afbfef828be8a44e5292f3cdfcb3defc37c104165edb07d9cbafae78d8a5c43""]",BODMAS,"int __stdcall sub_4ACE60(int a1, LRESULT *a2, int a3, _WORD *a4)
+{
+  int v4; // ecx
+  int v6; // [esp-Ch] [ebp-28h] BYREF
+  int v7; // [esp+4h] [ebp-18h] BYREF
+  _DWORD v8[5]; // [esp+8h] [ebp-14h] BYREF
+
+  v8[3] = &v6;
+  v8[4] = dword_402E98;
+  v8[0] = 0;
+  v7 = 0;
+  if ( *(_UNKNOWN **)a1 != &unk_5AD2F4 )
+    __vbaFailedFriend();
+  v4 = *(_DWORD *)(a1 + 88);
+  if ( a2[1] != v4 )
+  {
+    __vbaStrCopy(&v7, 0);
+    __vbaStrCopy(v8, &off_42AD74);
+    sub_4B11F0(35606, v8, &v7);
+    __vbaFreeStrList(2, v8, &v7);
+  }
+  if ( __OFADD__(a3, *a2) )
+    __vbaErrorOverflow(v4);
+  *a2 += a3;
+  *a4 = -(*a2 <= SendMessageA(*(HWND *)(a1 + 60), 0x1304u, 0, 0));
+  return 0;
+}
+",decompiled-looking,"Observed markers: __stdcall, sub_4ACE60, BYREF, _DWORD, sub_4B11F0. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""1704cb891e9cc709fab94c0c2af069a4cf9a6568325c4c5e73479f7bdb612f1a""]",BODMAS,"_DWORD *__fastcall sub_4F4EDC(unsigned int *a1)
+{
+  WCHAR *v2; // eax
+  unsigned int v4[2]; // [esp-Ch] [ebp-18h] BYREF
+  int *v5; // [esp-4h] [ebp-10h]
+  DWORD nSize; // [esp+4h] [ebp-8h] BYREF
+  volatile signed __int8 *v7; // [esp+8h] [ebp-4h] BYREF
+  int savedregs; // [esp+Ch] [ebp+0h] BYREF
+
+  v7 = 0;
+  v5 = &savedregs;
+  v4[1] = (unsigned int)&loc_4F4F53;
+  v4[0] = (unsigned int)NtCurrentTeb()->NtTib.ExceptionList;
+  __writefsdword(0, (unsigned int)v4);
+  nSize = 255;
+  sub_406EA4(&v7, 255);
+  v2 = (WCHAR *)sub_406BCC((void *)v7);
+  if ( GetUserNameW(v2, &nSize) )
+    sub_407268((int)v7, 1, nSize - 1, a1);
+  else
+    sub_406B40((volatile __int32 *)a1, 0);
+  __writefsdword(0, v4[0]);
+  v5 = (int *)&loc_4F4F5A;
+  return sub_406B30(&v7);
+}
+",decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_4F4EDC, BYREF, sub_406EA4, sub_406BCC, sub_407268, sub_406B40, sub_406B30. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""6bb8dce7dcb613ff067180fc89483e8f3976bc026b4724da09d4c0c4ffa53d0b""]",BODMAS,"VARIANTARG *__userpurge sub_555EF4@<eax>(
+        __int32 a1@<eax>,
+        int a2@<edx>,
+        __int32 a3@<ecx>,
+        int a4@<ebx>,
+        int a5@<edi>,
+        double a6@<st0>,
+        int a7,
+        int a8,
+        VARIANTARG *a9)
+{
+  int v9; // eax
+  LONG v10; // eax
+  int v11; // ecx
+  LONG v12; // eax
+  int v13; // ecx
+  VARIANTARG *result; // eax
+  int v15; // ecx
+  int v16; // [esp-14h] [ebp-48h]
+  unsigned int v17[2]; // [esp-Ch] [ebp-40h] BYREF
+  int *v18; // [esp-4h] [ebp-38h]
+  VARIANTARG v19; // [esp+4h] [ebp-30h] BYREF
+  __int32 v20; // [esp+14h] [ebp-20h] BYREF
+  VARIANTARG v21; // [esp+18h] [ebp-1Ch] BYREF
+  int v22; // [esp+28h] [ebp-Ch]
+  int v23; // [esp+2Ch] [ebp-8h]
+  __int32 v24; // [esp+30h] [ebp-4h] BYREF
+  int savedregs; // [esp+34h] [ebp+0h] BYREF
+
+  v23 = _InterlockedExchange(&v24, a3);
+  v22 = a2;
+  v24 = a1;
+  v18 = &savedregs;
+  v17[1] = (unsigned int)&loc_555F94;
+  v17[0] = (unsigned int)NtCurrentTeb()->NtTib.ExceptionList;
+  __writefsdword(0, (unsigned int)v17);
+  v9 = sub_49E484(v23, 1);
+  sub_49E700(v9, (int)&v19);
+  sub_414AF8(&v20, &v19);
+  v16 = v20;
+  v10 = sub_5522C8(v23, 0, a4, a5, a6);
+  sub_4191EC(v10, v16, &v21);
+  v12 = sub_552238(&v21, v11, a4, a6);
+  sub_41595C(a9, v12, 252);
+  v13 = (int)v18;
+  __writefsdword(0, v17[0]);
+  v18 = (int *)&loc_555F9B;
+  sub_411464(&v19, v13);
+  sub_404D88(&v20);
+  result = &v21;
+  sub_411464(&v21, v15);
+  return result;
+}
+",decompiled-looking,"Observed markers: __userpurge, sub_555EF4, BYREF, sub_49E484, sub_49E700, sub_414AF8, sub_5522C8, sub_4191EC, sub_552238, sub_41595C, sub_411464, sub_404D88. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""7951c61251e8e0f10b564d244834b97b1af7e21d7f9cbb974548c482020e7b9e""]",BODMAS,"char __golang net_IP_IsUnspecified(int a1, int a2, int a3)
+{
+  if ( net_IP_Equal(a1, a2, a3, dword_715BC0, dword_715BC4, dword_715BC8) )
+    return 1;
+  else
+    return net_IP_Equal(a1, a2, a3, dword_711748, dword_71174C, dword_711750);
+}
+",decompiled-looking,Observed markers: __golang. Some include generated wrappers; style is not a malware judgement.
+"[""BODMAS"",""0dbfcd47b9d60581691895da906d2ad74285f0d625c4f1b1937a9ad4891bc6dd""]",BODMAS,"_DWORD *__thiscall sub_4023FE(_DWORD *this, char *a2)
+{
+  int v3; // eax
+  int v4; // ebx
+  int v5; // eax
+
+  sub_403C3C(this);
+  *this = &CWinApp::`vftable';
+  if ( a2 )
+    this[20] = sub_40FC81(a2);
+  else
+    this[20] = 0;
+  v3 = sub_40511D();
+  v4 = v3;
+  if ( !v3 || (v5 = sub_401F0B((int *)(v3 + 116))) == 0 )
+    sub_40AD14();
+  *(_DWORD *)(v5 + 4) = this;
+  this[11] = GetCurrentThread();
+  this[12] = GetCurrentThreadId();
+  *(_DWORD *)(v4 + 4) = this;
+  this[17] = 0;
+  this[31] = 0;
+  this[25] = 0;
+  this[26] = 0;
+  this[21] = 0;
+  this[24] = 0;
+  this[34] = 0;
+  this[22] = 0;
+  *((_WORD *)this + 73) = 0;
+  *((_WORD *)this + 72) = 0;
+  this[18] = 0;
+  this[35] = 0;
+  this[32] = 0;
+  this[33] = 0;
+  this[28] = 0;
+  this[29] = 0;
+  this[37] = 0;
+  this[39] = 0;
+  this[23] = 0;
+  this[27] = 0;
+  this[38] = 512;
+  return this;
+}
+",decompiled-looking,"Observed markers: _DWORD, sub_4023FE, sub_403C3C, sub_40FC81, sub_40511D, sub_401F0B, sub_40AD14. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""2ce1d8def74af1f148db863cc0affff55e805a92425037e5f4bbf6702b8c3dfd""]",BODMAS,"int __fastcall Forms::TApplication::DoOnHelp(Forms::TApplication *this, unsigned __int16 a2, int a3, bool *a4)
+{
+  int v4; // ebx
+  _DWORD *v5; // esi
+  Controls::TControl *v6; // eax
+  _DWORD *ParentForm; // eax
+  int v8; // eax
+
+  v4 = 0;
+  *a4 = 1;
+  v5 = 0;
+  v6 = (Controls::TControl *)*((_DWORD *)dword_69B7B4 + 27);
+  if ( v6 )
+  {
+    ParentForm = Forms::GetParentForm(v6, 0);
+    v5 = ParentForm;
+    if ( ParentForm )
+    {
+      if ( *((_WORD *)ParentForm + 409) )
+        v4 = ((int (__fastcall *)(_DWORD, _DWORD, int, bool *))ParentForm[204])(ParentForm[205], a2, a3, a4);
+    }
+  }
+  if ( !(_BYTE)v4 )
+  {
+    v8 = *((_DWORD *)dword_69B7B4 + 28);
+    if ( v8 && v5 != (_DWORD *)v8 && *(_WORD *)(v8 + 818) )
+      v4 = (*(int (__fastcall **)(_DWORD, _DWORD, int, bool *))(*((_DWORD *)dword_69B7B4 + 28) + 816))(
+             *(_DWORD *)(v8 + 820),
+             a2,
+             a3,
+             a4);
+    if ( !(_BYTE)v4 && *((_WORD *)this + 157) )
+      return (*((int (__fastcall **)(_DWORD, _DWORD, int, bool *))this + 78))(*((_DWORD *)this + 79), a2, a3, a4);
+  }
+  return v4;
+}
+",decompiled-looking,"Observed markers: __fastcall, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""9e0ebb907c64c6f608f2aac7973176bdf60df746a745271676c9efb0c02b0b38""]",BODMAS,"_DWORD *__fastcall sub_67018C(int a1, Classes::TStream *this)
+{
+  __int64 v3; // rax
+  __int64 v4; // rax
+  int v5; // ecx
+  char v6; // zf
+  __int64 v7; // rax
+  int v8; // ecx
+  struct _EXCEPTION_REGISTRATION_RECORD *ExceptionList; // [esp-Ch] [ebp-1Ch] BYREF
+  void *v11; // [esp-8h] [ebp-18h]
+  int *v12; // [esp-4h] [ebp-14h]
+  void *v13; // [esp+0h] [ebp-10h]
+  volatile signed __int8 **v14; // [esp+8h] [ebp-8h] BYREF
+  _BYTE v15[2]; // [esp+Eh] [ebp-2h] BYREF
+  int savedregs; // [esp+10h] [ebp+0h] BYREF
+
+  v14 = 0;
+  v12 = &savedregs;
+  v11 = &loc_67022B;
+  ExceptionList = NtCurrentTeb()->NtTib.ExceptionList;
+  __writefsdword(0, (unsigned int)&ExceptionList);
+  LODWORD(v3) = (**(int (__fastcall ***)(Classes::TStream *, _DWORD))this)(this, *(_DWORD *)this);
+  if ( v3 > 1 )
+  {
+    v4 = ((__int64 (__fastcall *)(Classes::TStream *))**(_DWORD **)this)(this);
+    sub_4B0370(this, (unsigned __int64)(v4 - 2) >> 32, v5, (unsigned __int64)(v4 - 2) >> 32, v4 - 2);
+    (*(void (__fastcall **)(Classes::TStream *, _BYTE *, int))(*(_DWORD *)this + 12))(this, v15, 2);
+    unknown_libname_80(&v14, (int)v15, 2);
+    sub_40AA2C((int)v14, (int)L""\r\n"");
+    if ( v6 )
+    {
+      v7 = ((__int64 (__fastcall *)(Classes::TStream *))**(_DWORD **)this)(this);
+      Classes::TStream::SetSize64(this, (unsigned __int64)(v7 - 2) >> 32, v8, v7 - 2);
+    }
+  }
+  __writefsdword(0, (unsigned int)v11);
+  v13 = &loc_670232;
+  return sub_409878(&v14);
+}
+",decompiled-looking,"Observed markers: _DWORD, __fastcall, sub_67018C, BYREF, sub_4B0370, sub_40AA2C, sub_409878. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""834a50c11e725e01528f5eb69c90d51b375e436d28ec8f9482182361d423fb79""]",BODMAS,"void __stdcall sub_40C6AF(int a1, LPCCH lpMultiByteStr, int a3)
+{
+  int v3; // edx
+  int v4; // ecx
+  int v5; // edx
+  int v6; // ecx
+  int v7; // edx
+  int v8; // ecx
+  _DWORD *v9; // [esp-4h] [ebp-1Ch]
+  int v10; // [esp+0h] [ebp-18h]
+  HLOCAL hMem; // [esp+4h] [ebp-14h]
+  _DWORD *v12; // [esp+8h] [ebp-10h] BYREF
+  int v13; // [esp+Ch] [ebp-Ch] BYREF
+  int cchWideChar; // [esp+10h] [ebp-8h]
+  LPWSTR lpWideCharStr; // [esp+14h] [ebp-4h]
+
+  if ( dword_4153CB )
+  {
+    cchWideChar = MultiByteToWideChar(0, 0, lpMultiByteStr, -1, 0, 0);
+    lpWideCharStr = (LPWSTR)sub_401888(cchWideChar);
+    MultiByteToWideChar(0, 0, lpMultiByteStr, -1, lpWideCharStr, cchWideChar);
+    if ( dword_4153CB(lpWideCharStr, 0, 18, 0, 0, &v13) >= 0 )
+    {
+      v9 = &v12;
+      if ( (*(int (__stdcall **)(int, char *, _DWORD, int, _DWORD))(*(_DWORD *)v13 + 16))(v13, aS_0, 0, 18, 0) >= 0 )
+      {
+        v10 = ((int (__stdcall *)(_DWORD *, _DWORD **))loc_401091)(v12, &v12);
+        if ( v10 )
+        {
+          hMem = sub_401888(v10);
+          ((void (__stdcall *)(_DWORD *))loc_4012E8)(v12);
+          if ( ((int (__stdcall *)(_DWORD *, HLOCAL, int))loc_40114C)(v12, hMem, v10) )
+          {
+            sub_401522(v6, v5, a1, 0);
+            sub_401558(v8, v7, a1, (int)hMem, v10);
+          }
+          sub_401871(hMem);
+        }
+        v9 = v12;
+        sub_401026(v4, v3);
+      }
+      (*(void (__stdcall **)(int, _DWORD *))(*(_DWORD *)v13 + 8))(v13, v9);
+    }
+    sub_401871(lpWideCharStr);
+  }
+}
+",decompiled-looking,"Observed markers: __stdcall, sub_40C6AF, _DWORD, BYREF, sub_401888, sub_401522, sub_401558, sub_401871, sub_401026. Some include generated wrappers; style is not a malware judgement."
+"[""BODMAS"",""767da7d1b6e46479e1d11b2b43a5a4f9ce0363312cdeb039eacc9fa3f4cec301""]",BODMAS,"// path/filepath.Dir
+string __golang path_filepath_Dir(string path)
+{
+  int i; // ebx
+  unsigned int v3; // ebx
+  string v4; // kr00_8
+  int v5; // edx
+  string a; // [esp+0h] [ebp-24h]
+  string a_4[2]; // [esp+4h] [ebp-20h]
+  string v8; // [esp+8h] [ebp-1Ch]
+  string v9; // [esp+8h] [ebp-1Ch]
+  int len; // [esp+1Ch] [ebp-8h]
+  uint8 *str; // [esp+20h] [ebp-4h]
+  string _r1; // [esp+30h] [ebp+Ch]
+
+  v8 = path_filepath_VolumeName(path);
+  for ( i = path.len - 1; i >= v8.len; --i )
+  {
+    if ( (unsigned int)i >= path.len )
+      runtime_panicindex();
+    if ( path.str[i] == 92 || path.str[i] == 47 )
+      break;
+  }
+  v3 = i + 1;
+  if ( v8.len > v3 || v3 > path.len )
+    runtime_panicslice();
+  len = v8.len;
+  str = v8.str;
+  a.str = &path.str[v8.len & ((int)(v8.len - v3) >> 31)];
+  a.len = v3 - v8.len;
+  v9 = path_filepath_Clean(a);
+  v4 = v9;
+  if ( v9.len != 1 )
+  {
+    v5 = len;
+    goto LABEL_13;
+  }
+  if ( *v9.str != 46 )
+  {
+    v5 = len;
+    goto LABEL_13;
+  }
+  v5 = len;
+  if ( len <= 2 )
+  {
+LABEL_13:
+    a_4[0] = (string)__PAIR64__(v5, (unsigned int)str);
+    a_4[1] = v4;
+    return runtime_concatstring2(0, *(string (*)[2])&a_4[0].str);
+  }
+  _r1.str = str;
+  _r1.len = len;
+  return _r1;
+}
+",decompiled-looking,Observed markers: __golang. Some include generated wrappers; style is not a malware judgement.
+"[""BODMAS"",""b0b96528813b030e44ed434e1b8f8dd322d92961f7ad167ffbbbb9f3a9b8bed8""]",BODMAS,"int __cdecl sub_4BA390(int a1, int a2)
+{
+  sub_4BFE80(8 * a1);
+  return sub_4BFE80((2 * a2) ^ ((unsigned __int64)a2 >> 31));
+}
+",decompiled-looking,"Observed markers: sub_4BA390, sub_4BFE80. Some include generated wrappers; style is not a malware judgement."
+"[""CodeNet"",""s530735356""]",CodeNet,"/*
+*          Name : chaitanya
+*
+*     Institute : ANITS,Visakhapatnam
+*
+*/
+#include<cstdio>
+#include<iostream>
+#include<sstream>
+#include<fstream>
+#include<iomanip>
+#include<algorithm>
+#include<cmath>
+#include<complex>
+#include<cstring>
+#include<vector>
+#include<list>
+#include<queue>
+#include<stack>
+#include<set>
+#include<map>
+#include<bitset>
+#include<numeric>
+#include<limits>
+#include<climits>
+#include<cfloat>
+#include<functional>
+#include<iterator>
+#include <random>
+#define inf  1000000000
+#define all(x) begin(x),end(x)
+#define ll long long int
+#define ff first
+#define ss second
+#define pb push_back
+const ll mod = 1000000007;
+#pragma GCC optimization (""O3"")
+const int N = 100005;
+using namespace std;
+
+int main()
+{
+ 
+  // freopen(""input.txt"",""r"",stdin);
+  // freopen(""output.txt"",""w"",stdout);
+  //ios_base::sync_with_stdio(false); cin.tie(0); cout.tie(0);
+  int n,c = 0;
+  cin >> n;
+  vector <int> v(n);
+  for (int i = 0; i < n; ++i)
+  {
+    cin >> v[i];
+  }
+  sort(v.begin(),v.end());
+  for (int i = 0; i < n; ++i)
+  {
+    int l =0,r = i-1;
+    while(l < r)
+    {
+      if(v[l] + v[r] > v[i])
+      {
+        c += r-l;
+        r--;
+      }
+      else
+        l++;
+    }
+  }
+  cout << c;
+  return 0;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s193564648""]",CodeNet,"#include <iostream>
+#include <vector>
+#include <utility>
+#include <map>
+#include <algorithm>
+#include <queue>
+#include <cmath>
+
+using namespace std;
+
+typedef pair<long,long> P;
+
+int main() {
+  long n,m;
+  long ans=0;
+  cin >> n >> m;
+  vector< P > jobs(100010);
+  vector< long > j(m+1,0);
+
+
+  for (int i=0; i<n; i++) {
+    int a,b;
+    cin >> a >> b;
+    jobs[i] = P(a,b);
+  }
+
+  sort(jobs.begin(), jobs.end(), []( P a, P b) { return a.second > b.second; });
+
+  for (int i=0; i<n; i++) {
+    if( j[jobs[i].first] == 0 ) {
+      // cout << jobs[i].first << endl;
+      j[jobs[i].first] = jobs[i].second;
+      continue;
+    }
+    int k = jobs[i].first;
+    while(k<=m) {
+      k++;
+      if( j[k] == 0 ) {
+      // cout << k << endl;
+      j[k] = jobs[i].second;
+      continue;
+      }
+    }
+  }
+
+  for (int i=0; i<=m; i++) ans += j[i];
+
+
+  cout << ans << endl;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s696047472""]",CodeNet,"#include <bits/stdc++.h>
+using namespace std;
+#define rep(i,n) for(int i=0;i<(int)(n);i++)
+#define REP(i,k,n) for(int i=k;i<(int)(n);i++)
+
+#define vi vector<int>
+#define pb push_back
+
+typedef long long ll;
+
+bool SO[1000100];
+
+void erast(int n){
+    memset(SO,1,sizeof(SO));
+    SO[1] = false;
+    SO[0] = false;
+    REP(i,2,sqrt(n)){
+        if(SO[i]){
+            REP(j,2,n){
+                if(i*j>=1000000) break;
+                SO[i*j] = false;
+            }
+        }
+    }
+}
+
+int main(){
+//    ifstream in(""ain.txt"");
+//    cin.rdbuf(in.rdbuf());
+    erast(1000001);
+    int n;
+    while(cin >> n,n){
+        int cnt =0;
+
+        REP(i,n+1,2*n+1){
+            if(SO[i]) cnt++;
+        }
+        cout << cnt << endl;
+    }
+
+    return 0;
+}
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s030128584""]",CodeNet,"#include <iostream>
+#include <string>
+
+using namespace std;
+
+long long gcd(long long a, long long b) {
+	long long tmp, r;
+	if (a < b) {
+		tmp = a;
+		a = b;
+		b = tmp;
+	}
+	r = a % b;
+	while (r != 0) {
+		a = b;
+		b = r;
+		r = a % b;
+	}
+	return b;
+}
+
+int main() {
+	int N;
+	cin >> N;
+	int A[200000];
+	for (int i = 0; i < N; i++) {
+		cin >> A[i];
+	}
+	long long tmp = A[0];
+	long long tmp2;
+	long long tmp3 = A[0];
+	long long tmp4 = A[1];
+	for (int i = 1; i < N; i++) {
+		tmp4 = gcd(A[i], tmp4);
+	}
+	tmp3 = tmp4;
+	for (long long i = 0; i < N; i++) {
+		tmp2 = gcd(A[i], tmp);
+		if (tmp2 == tmp) {
+			tmp = tmp2;
+		}
+		else {
+			if (tmp3 > tmp2) {
+				tmp = tmp3;
+				tmp3 = tmp2;
+			}
+			else {
+				tmp = tmp2;
+			}
+		}
+	}
+	cout << tmp << endl;
+	return 0;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s655334151""]",CodeNet,"#include <iostream>
+#include <cstdio>
+#include <vector>
+#include <string>
+#include <numeric>
+#include <algorithm>
+#include <cmath>
+#include <functional>
+
+#define ll long long
+
+using namespace std;
+
+int main()
+{
+    int a, b; cin >> a >> b;
+    string ans;
+    if ((a*b) % 2 != 0) {
+        ans = ""No"";
+    }
+    else {
+        ans = ""Yes"";
+    }
+    cout << ans << endl;
+    return 0;
+}
+
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s939199764""]",CodeNet,"#include <bits/stdc++.h>
+
+using namespace std;
+
+const int MAX = 1e5 + 10;
+int N;
+vector<int> G[MAX];
+int dist[MAX], step[MAX];
+
+int dfs1(int now, int prev) {
+    for (auto &&e : G[now]) {
+        if (e != prev) {
+            dist[now] = max(dist[now], dfs1(e, now) + 1);
+        }
+    }
+    return dist[now];
+}
+
+void dfs2(int now, int par, int d_par) {
+    vector<pair<int, int>> children;
+    children.emplace_back(0, -1);
+    for (auto &&e : G[now]) {
+        if (e == par) {
+            children.emplace_back(d_par + 1, e);
+        } else {
+            children.emplace_back(dist[e] + 1, e);
+        }
+    }
+    sort(rbegin(children), rend(children));
+    step[now] = ((N - 1) << 1) - children[0].first;
+    for (auto &&e : G[now]) {
+        if (e != par) {
+            dfs2(e, now, children[children[0].second == e].first);
+        }
+    }
+}
+
+int main() {
+    scanf(""%d"", &N);
+    for (int i = 0; i < N - 1; i++) {
+        int a, b, c;
+        scanf(""%d%d"", &a, &b);
+        a--; b--;
+        G[a].emplace_back(b);
+        G[b].emplace_back(a);
+    }
+    dfs1(0, -1);
+    dfs2(0, -1, 0);
+    for (int i = 0; i < N; i++) {
+        printf(""%d\n"", step[i]);
+    }
+}
+
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s449167698""]",CodeNet,"#include <iostream>
+#include <cstdlib>
+
+using namespace std;
+
+int compare(const void *a, const void *b)
+{
+    return *(int*)b - *(int*)a;
+}
+
+int main()
+{
+    int n;
+    cin >> n;
+    int *l = new int[n + 1];
+    long long int ans = 0;
+    int tmp1, tmp2;
+    bool flag = true;
+
+    for (int i = 1; i <= n; i++) {
+        cin >> l[i];
+    }
+    
+    qsort(&l[1], n, sizeof(int), compare);
+
+    for (int i = 1; i <= n; i++) {
+        tmp1 = l[i];
+        for (int j = i + 1; j <= n; j++) {
+            tmp2 = l[j];
+            for (int k = j + 1; k <= n; k++) {
+                if (l[k] + tmp2 > tmp1) {
+                    ans++;
+                } else {
+                    if (k == j + 1) {
+                        flag = false;
+                        break;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if (!flag) {
+                flag = true;
+                break;
+            }
+        }
+    }
+
+    cout << ans << endl;
+
+    return 0;
+}
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s117599054""]",CodeNet,"#include<bits/stdc++.h>
+using namespace std;
+
+int main ()
+{
+	int h, w;
+  	cin >> h >> w;
+  	if (h % 2 == 0)
+    {
+    	cout << h * w / 2 << endl;
+    }
+  	else
+    {
+    	if(w % 2 == 0)
+        {
+        	cout << ((h / 2) * w) + w / 2 << endl; 
+        }
+      	else
+        {
+        	cout << ((h / 2) * w) + (w / 2) + 1 << endl;
+        }
+    }
+}
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s442083277""]",CodeNet,"#include<bits/stdc++.h>
+using namespace std;using ll=long long;using vi=vector<int>;using vvi=vector<vi>;using vl=vector<ll>;using vvl=vector<vl>;using P=pair<int,int>;using PL=pair<ll,ll>;using vp=vector<P>;using vpl=vector<PL>;
+template<typename T>constexpr auto inf=numeric_limits<T>::max()/2;constexpr int INF=inf<int>,MOD=1000000007;constexpr ll LINF=inf<ll>;
+#define _ol3(_1,_2,_3,name,...)name
+#define _rep(i,n)_repi(i,0,n)
+#define _repi(i,a,b)for(int i=a,i##_l=(b);i<i##_l;++i)
+#define REP(...)_ol3(__VA_ARGS__,_repi,_rep,)(__VA_ARGS__)
+#define REPR(i,n)for(int i=n-1;i>=0;--i)
+#define REPA(i,v)REP(i,v.size())
+#define all(v)(v).begin(),(v).end()
+#define bit(n)(1ll<<(n))
+#define uniq(v)sort(all(v));v.erase(unique(all(v)),v.end())
+#define F first
+#define S second
+#define endl '\n'
+#define cho(n,a,b)cout<<((n)?a:b)<<endl
+void YES(int n){cho(n,""YES"",""NO"");}void Yes(int n){cho(n,""Yes"",""No"");}void Poss(int n){cho(n,""Possible"",""Impossible"");}
+void _print(ostream&){}template<class T,class...U>void _print(ostream&s,T&&t,U&&...u){s<<t<<(sizeof...(u)?' ':'\n');_print(s,u...);}
+template<class...T>void print(T&&...t){_print(cout,t...);}
+#ifndef LOCAL
+struct osd{template<class T>osd&operator<<(const T&t){return*this;}};osd cer_;
+#define dprint(...)
+#define cerr cer_
+#else
+template<class...T>void dprint(T&&...t){_print(cerr,t...);}
+#endif
+template<class T>bool chmax(T&a,const T&b){if(a<b){a=b;return 1;}return 0;}template<class T>void chmin(T&a,const T&b){if(a>b)a=b;}
+template<class T>ostream&operator<<(ostream&o,const vector<T>&v){for(auto&&i:v)o<<i<<' ';return o;}
+template<class T>istream&operator>>(istream&i,vector<T>&v){for(T&j:v)i>>j;return i;}
+template<class T,class U>ostream&operator<<(ostream&o,const pair<T,U>&p){return o<<p.F<<' '<<p.S;}
+template<class T,class U>istream&operator>>(istream&i,pair<T,U>&p){return i>>p.F>>p.S;}
+template<class T>ostream&operator<<(ostream&o,const set<T>&v){for(auto&&i:v)o<<i<<' ';return o;}
+template<class T>ostream&operator<<(ostream&o,const multiset<T>&v){for(auto&&i:v)o<<i<<' ';return o;}
+template<class T>vector<T>&operator<<(vector<T>&v,const T&t){v.push_back(t);return v;}
+template<class T>set<T>&operator<<(set<T>&v,const T&t){v.insert(t);return v;}
+template<class T>multiset<T>&operator<<(multiset<T>&v,const T&t){v.insert(t);return v;}
+
+int get_v(int i, int j){if(i>j)swap(i,j);return i*1000+j;}
+
+int main(){
+    cin.tie(0);ios::sync_with_stdio(0);cout<<fixed<<setprecision(10);
+    int n;
+    cin>>n;
+
+    int v=n*1000;
+    vi h(v);
+    vi ans(v, -1);
+    vvi g(v);
+
+    vvi a(n, vi(n-1));
+    REP(i,n)REP(j,n-1){cin>>a[i][j];--a[i][j];}
+
+    REP(i,n){
+        REP(j,n-2){
+            g[get_v(i,a[i][j])].push_back(get_v(i,a[i][j+1]));
+            ++h[get_v(i,a[i][j+1])];
+        }
+    }
+
+
+    // topologycal sort like?
+    stack<int> st;
+    REP(i,n)REP(j,i+1,n)if(h[get_v(i,j)]==0){
+        st.push(get_v(i,j));
+        ans[get_v(i,j)]=1;
+    }
+    int c=0;
+    while(!st.empty()){
+        if(++c>3000*n){
+            print(-1);
+            return 0;
+        }
+        int i=st.top();
+        st.pop();
+        for(int x:g[i]){
+            //隣接する頂点の入次数をマイナス1
+            h[x]--;
+            //これによって入次数が0になればstに追加
+            if(h[x] == 0){
+                chmax(ans[x], ans[i]+1);
+                st.push(x);
+            }
+        }
+        dprint(""==="");
+        REP(i,v){
+            if(ans[i]!=-1)dprint(i/1000,',',i%1000,ans[i]);
+        }
+    }
+    // end
+
+    cout<<*max_element(all(ans))<<endl;
+    return 0;
+}
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""CodeNet"",""s900631882""]",CodeNet,"// #includes {{{
+#include <algorithm>
+#include <numeric>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <queue>
+#include <list>
+#include <deque>
+#include <stack>
+#include <set>
+#include <map>
+#include <cstdio>
+#include <cstdlib>
+#include <cassert>
+#include <cstring>
+#include <cmath>
+using namespace std;
+// }}}
+// pre-written code {{{
+#define REP(i,n) for(int i=0;i<(int)(n);++i)
+#define RREP(i,a,b) for(int i=(int)(a);i<(int)(b);++i)
+#define FOR(i,c) for(__typeof((c).begin()) i=(c).begin();i!=(c).end();++i)
+#define LET(x,a) __typeof(a) x(a)
+//#define IFOR(i,it,c) for(__typeof((c).begin())it=(c).begin();it!=(c).end();++it,++i)
+#define ALL(c) (c).begin(), (c).end()
+#define MP make_pair
+
+#define EXIST(e,s) ((s).find(e)!=(s).end())
+
+#define RESET(a) memset((a),0,sizeof(a))
+#define SET(a) memset((a),-1,sizeof(a))
+#define PB push_back
+#define DEC(it,command) __typeof(command) it=command
+
+//debug
+#define dump(x)  cerr << #x << "" = "" << (x) << endl;
+#define debug(x) cerr << #x << "" = "" << (x) << "" (L"" << __LINE__ << "")"" << "" "" << __FILE__ << endl;
+#define debug2(x) cerr << #x << "" = ["";REP(__ind,(x).size()){cerr << (x)[__ind] << "", "";}cerr << ""] (L"" << __LINE__ << "")"" << endl;
+
+const int INF=0x3f3f3f3f;
+
+typedef long long Int;
+typedef unsigned long long uInt;
+#ifdef __MINGW32__
+typedef double rn;
+#else
+typedef long double rn;
+#endif
+
+typedef pair<int,int> pii;
+
+/*
+#ifdef MYDEBUG
+#include""debug.h""
+#include""print.h""
+#endif
+*/
+// }}}
+
+typedef int Num;
+const int mod = 1000000007;
+
+//{{{ operation
+inline Num prod(const Num &a, const Num &b, const Num m = mod){
+	Num c = (a*(long long)b)%m;
+//	assert(0<=c and c<m);
+	return c;
+}
+inline void mult(Num &a, const Num &b, const Num m = mod){
+	a = prod(a,b,m);
+}
+inline Num sum(const Num &a, const Num &b, const Num m = mod){
+	Num c=a+b;
+	if(c>=m)c-=m;
+//	assert(0<=c and c<m);
+	return c;
+}
+inline Num add(Num &a, const Num &b, const Num m = mod){
+	a = sum(a,b,m);
+}
+inline Num neg(const Num &a, const Num m = mod){
+	if(a==0)return 0;
+	else return m-a;
+}
+inline Num diff(const Num &a, const Num &b, const Num m = mod){
+	Num c=a-b;
+	if(c<0)c+=m;
+	return c;
+}
+inline Num subt(Num &a, const Num &b, const Num m = mod){
+	a -= b;
+	if(a<0)a+=m;
+}
+/*
+inline Num inv(const Num &a, const Num m = mod){
+	return invMod(a,m);
+}
+inline Num quot(const Num &a, const Num &b, const Num m = mod){
+	return prod(a,inv(b,m),m);
+}
+inline void divide(Num &a, const Num &b, const Num m = mod){
+	a = prod(a,inv(b,m),m);
+}
+*/
+//}}}
+int N;
+int A[100010];
+pii p[100010];
+
+int main(){
+	cin>>N;
+	REP(i,N)cin>>A[i];
+	REP(i,N){
+		int s = A[i]+N-1;
+		if(s%2!=0){
+			cout<<0<<endl;
+			return 0;
+		}
+		p[i] = MP(s/2,N-1-s/2);
+		if(p[i].first>=p[i].second)swap(p[i].first,p[i].second);
+//		cout<<p[i].first<<"" ""<<p[i].second<<endl;
+	}
+	map<int,int> mp;
+	REP(i,N){
+		mp[p[i].first]++;
+	}
+	int ans = 1;
+	for(auto it:mp){
+		if(it.first*2==N-1){
+			if(it.second!=1){
+				cout<<0<<endl;
+				return 0;
+			}
+		}else{
+			if(it.second!=2){
+				cout<<0<<endl;
+				return 0;
+			}else{
+				mult(ans,2);
+			}
+		}
+	}
+	cout<<ans<<endl;
+	return 0;
+}
+",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""Dike"",""c5595a4b043a68161ccbd6dc9920a10ea76feb56dccb95d0cb7c3e44201da5eb""]",Dike,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+#include <Windows.h>
+#include <wincrypt.h>
+
+int __usercall sub_4D0890@<eax>(unsigned int a1@<edi>)
+{
+  __int32 v1; // eax
+  _DWORD *v2; // edi
+  __int32 *v3; // edx
+  int v4; // esi
+  int v5; // ecx
+  __int32 v7; // [esp+8h] [ebp-6Ch] BYREF
+  int v8; // [esp+Ch] [ebp-68h]
+  void *v9; // [esp+10h] [ebp-64h]
+
+  while ( a1 < 0x9E1 )
+    ;
+  v9 = &unk_4D3170;
+  v8 = 1708;
+  v7 = 1708;
+  LoadLibraryExA = (HMODULE (__stdcall *)(LPCSTR, HANDLE, DWORD))((char *)&HeapCreate - 2);
+  v1 = _InterlockedExchange(&v7, ((int (__cdecl *)(int))loc_4D13E8)(262145));
+  *(_DWORD *)(v1 - 344) = v7;
+  v2 = *(_DWORD **)(v1 - 344);
+  v3 = dword_4D0014;
+  v4 = -707155932;
+  v5 = 0;
+  while ( v5 != 1708 )
+  {
+    v5 += 4;
+    v7 = *v3;
+    v7 += v4;
+    *v2 = v7;
+    --*v2;
+    v4 = *v3++;
+    ++v2;
+  }
+  ((void (__cdecl *)(__int32))loc_4D09BC)(v1);
+  return v8;
+}",decompiled-looking,"Observed markers: __usercall, sub_4D0890, _DWORD, BYREF, __stdcall. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""30dbe996aea023dd7043709554a2ac14eb8132e5a8cfe58d67624fc6cdcbf399""]",Dike,"#include <windows.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <string>
+#include <stdbool.h>
+
+void __usercall sub_41F550(int a1@<eax>)
+{
+  int **i; // ebx
+  unsigned int v2[2]; // [esp-Ch] [ebp-18h] BYREF
+  int *v3; // [esp-4h] [ebp-10h]
+  int v4; // [esp+8h] [ebp-4h]
+  int savedregs; // [esp+Ch] [ebp+0h] BYREF
+
+  v4 = a1;
+  sub_41F2C0(a1);
+  v3 = &savedregs;
+  v2[1] = (unsigned int)&loc_41F5AF;
+  v2[0] = (unsigned int)NtCurrentTeb()->NtTib.ExceptionList;
+  __writefsdword(0, (unsigned int)v2);
+  for ( i = *(int ***)(v4 + 4); i; i = (int **)*i )
+  {
+    if ( i[2] && (int)i[5] < 0 )
+    {
+      DeleteObject(i[2]);
+      i[2] = 0;
+    }
+  }
+  __writefsdword(0, v2[0]);
+  v3 = (int *)&loc_41F5B6;
+  sub_41F2CC(v4);
+}",decompiled-looking,"Observed markers: __usercall, sub_41F550, BYREF, sub_41F2C0, sub_41F2CC. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""1188c9a10b943c5036d342c2937f0cefb167a54aa2711031b3b0abfdac51daf7.cpp""]",Dike,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+#include <windows.h>
+#include <Controls.h>
+#include <Classes.h>
+
+int sub_4E2534(int a1, int a2, int a3, char a4, int a5, _DWORD *a6)
+{
+  int *result; // eax
+  int v8; // eax
+  int Handle; // eax
+  int v10; // edi
+  _DWORD *v11; // eax
+  int *v12; // eax
+  int v13; // eax
+  int v14; // eax
+
+  result = *(int **)(a1 + 32);
+  if ( result )
+  {
+    if ( a4 )
+      result[23] = a2;
+    v13 = *(_DWORD *)(a1 + 32);
+    *(_DWORD *)(v13 + 100) = a3;
+    *(_BYTE *)(v13 + 96) = a4;
+    result = unknown_libname_572((int *)v13, 1);
+    if ( a2 == 2 )
+    {
+      v14 = *(_DWORD *)(a1 + 32);
+      *(_DWORD *)(v14 + 88) = a3;
+      unknown_libname_174((_DWORD **)(v14 + 108));
+      unknown_libname_174((_DWORD **)(*(_DWORD *)(a1 + 32) + 104));
+      sub_4FDBA8(*(_DWORD *)(a1 + 32));
+      return (int *)sub_4FDC4C(*(_DWORD *)(a1 + 32));
+    }
+  }
+  else
+  {
+    if ( a5 )
+    {
+      v8 = sub_4FD968((Classes::TComponent *)&cls_sSkinProvider_TacSBAnimation);
+      *(_DWORD *)(a1 + 32) = v8;
+      *(_DWORD *)(v8 + 72) = *(_DWORD *)(a5 + 632);
+      Handle = Controls::TWinControl::GetHandle(*(Controls::TWinControl **)(a5 + 604));
+      v10 = *(_DWORD *)(a1 + 32);
+      *(_DWORD *)(v10 + 80) = Handle;
+      *(_DWORD *)(v10 + 76) = *(_DWORD *)(a5 + 80);
+    }
+    else
+    {
+      if ( !a6 )
+        return result;
+      v11 = (_DWORD *)sub_4FD968((Classes::TComponent *)&cls_sSkinProvider_TacSBAnimation);
+      *(_DWORD *)(a1 + 32) = v11;
+      v11[18] = a6[45];
+      v11[20] = a6[21];
+      v11[19] = a6[23];
+    }
+    result = *(int **)(a1 + 32);
+    if ( result )
+    {
+      unknown_libname_572(result, 0);
+      v12 = *(int **)(a1 + 32);
+      v12[21] = a1;
+      v12[25] = a3;
+      unknown_libname_573(v12, 12);
+      return (int *)sub_4FE324(*(_DWORD *)(a1 + 32));
+    }
+  }
+  return result;
+}",decompiled-looking,"Observed markers: sub_4E2534, _DWORD, sub_4FDBA8, sub_4FDC4C, sub_4FD968, sub_4FE324. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""e9e7ec1e425156fa01e204344562098b5fe34b632bb4f45d2447fcb8f1242b1d""]",Dike,"#include <windows.h>
+#include <stdio.h>
+#include <string.h>
+
+char* CharUpperA(char* str) {
+    while (*str) {
+        if (*str >= 'a' && *str <= 'z') {
+            *str -= 32;
+        }
+        str++;
+    }
+    return str;
+}
+
+int main() {
+    char* input = ""hello"";
+    char* result = CharUpperA(input);
+    printf(""Result: %s\n"", result);
+    return 0;
+}",original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
+"[""Dike"",""404e4ddcc88333eeb4b50662ce3d89d303db40ff55ba0b081b06ebff232a0fdd.cpp""]",Dike,"int __fastcall Stdctrls::TButton::Click(Stdctrls::TButton *this)
+{
+  HWND ParentForm; // eax
+
+  ParentForm = Forms::GetParentForm(this);
+  if ( ParentForm )
+    *((DWORD *)ParentForm + 588) = *((DWORD *)this + 133);
+  return Controls::TControl::Click(this);
+}",decompiled-looking,Observed markers: __fastcall. Some include generated wrappers; style is not a malware judgement.
+"[""Dike"",""2d4b7852a2f1e70e12f14049ad0e8281160b7f04b781836711681def3a48e50e""]",Dike,"#include <iostream>
+#include <string>
+#include <cstdint>
+#include <windows.h>
+#include <stdbool.h>
+
+BOOL sub_401D58()
+{
+  FindAtomA(0);
+  sub_401868();
+  return IsWindow(0);
+}",decompiled-looking,"Observed markers: sub_401D58, sub_401868. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""ad7c9269d4813e09d66e9ed3e44049296f0319f1081a75b31b74848148057c02.cpp""]",Dike,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+
+int main() {
+    int a1;
+    char a2;
+    unsigned __int8 a3;
+
+    // Your function implementation goes here
+    // Example:
+    int result = sub_415944(a1, a2, a3);
+    std::cout << ""Result: "" << result << std::endl;
+
+    return 0;
+}
+
+int __fastcall sub_415944(int a1, char a2, unsigned __int8 a3) {
+    int v3; // edx
+    int result; // eax
+
+    switch ( a2 ) {
+        case 0:
+        case 3:
+            v3 = a1 * a3 + 7;
+            if ( v3 < 0 )
+                v3 = a1 * a3 + 14;
+            result = v3 >> 3;
+            break;
+        case 2:
+            result = 3 * a1 * a3 / 8;
+            break;
+        case 4:
+            result = 2 * a1 * a3 / 8;
+            break;
+        case 6:
+            result = 4 * a1 * a3 / 8;
+            break;
+        default:
+            result = 0;
+            break;
+    }
+    return result;
+}",decompiled-looking,"Observed markers: sub_415944, __fastcall. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""d8f3b82b26ff5cc9118afacf37cc125486a85bdf570bf097dcb9ddcdbbd5b429.cpp""]",Dike,"#include <iostream>
+#include <string>
+#include <cstdint>
+#include <windows.h>
+
+int main()
+{
+    GetTickCount_0();
+    sub_4025C8(1, 2, 3);
+    FindAtomA(0);
+    return 0;
+}
+
+int __usercall sub_401320@<eax>(int a1@<eax>, int a2@<ebx>, int a3@<esi>)
+{
+    return a1;
+}",decompiled-looking,"Observed markers: sub_4025C8, __usercall, sub_401320. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""10e547930289e53dccd50558301ef6474a7f6fcc492e6b4431370b71cdfbe560""]",Dike,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+
+int __usercall sub_41936C@<eax>(_BYTE *a1@<eax>, _BYTE *a2@<edx>)
+{
+  int v2; // ebx
+
+  v2 = sub_41226C(a1, a2);
+  if ( v2 == -1 )
+    sub_419334();
+  return v2;
+}",decompiled-looking,"Observed markers: __usercall, sub_41936C, sub_41226C, sub_419334. Some include generated wrappers; style is not a malware judgement."
+"[""Dike"",""e17b9b66ad5b527393589c2110e35aa2fb9477695251f01b16c34f4474454114""]",Dike,"#include <windows.h>
+#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+
+uint32_t sub_42CEF4(void *a3);
+char sub_42CFD4(_BYTE *v5);
+
+int main()
+{
+    _DWORD *a1 = (void *)0x12345678;
+    int a2 = 90;
+    void *a3 = (void *)0x87654321;
+
+    sub_4311BC(a1, a2, a3);
+
+    return 0;
+}",decompiled-looking,"Observed markers: sub_42CEF4, sub_42CFD4, _DWORD, sub_4311BC. Some include generated wrappers; style is not a malware judgement."
+"[""ExeBench"",""1012660""]",ExeBench,"static void
+enet_protocol_notify_disconnect (ENetHost * host, ENetPeer * peer, ENetEvent * event)
+{
+    if (peer -> state >= ENET_PEER_STATE_CONNECTION_PENDING)
+       host -> recalculateBandwidthLimits = 1;
+
+    if (peer -> state != ENET_PEER_STATE_CONNECTING && peer -> state < ENET_PEER_STATE_CONNECTION_SUCCEEDED)
+        enet_peer_reset (peer);
+    else
+    if (event != NULL)
+    {
+        event -> type = ENET_EVENT_TYPE_DISCONNECT;
+        event -> peer = peer;
+        event -> data = 0;
+
+        enet_peer_reset (peer);
+    }
+    else
+    {
+        peer -> eventData = 0;
+
+        enet_protocol_dispatch_state (host, peer, ENET_PEER_STATE_ZOMBIE);
+    }
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""1146656""]",ExeBench,"int boom(char *argv[])
+{
+    char a[200];
+
+    strcpy(a, argv[1]);
+
+    return 1;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""143077""]",ExeBench,"void PCLAIMS_SET_Encode(handle_t _MidlEsHandle, PCLAIMS_SET * _pType)
+{
+    NdrMesTypeEncode2(_MidlEsHandle, (PMIDL_TYPE_PICKLING_INFO) &__MIDL_TypePicklingInfo, &Claims_StubDesc, (PFORMAT_STRING) &Claims__MIDL_TypeFormatString.Format[2], _pType);
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""2576484""]",ExeBench,"Slist SLISTinit(void (*destroy)(void *data))
+{
+  Slist list;
+
+  if ((list = (Slist)malloc(sizeof(struct SList_)))==NULL)
+    return NULL;
+
+  list->size = 0;
+  list->match = NULL;
+  list->destroy = destroy;
+  list->head = NULL;
+  list->tail = NULL;
+
+  return list;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""937126""]",ExeBench,"char** get_program_args(char** argv, int argc) {
+    if (argc < 3) {
+        return NULL;
+    }
+    return &argv[1];
+
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""1408232""]",ExeBench,"status_t LSM303AGR_MAG_R_P_TH_S_Z(void *handle, LSM303AGR_MAG_P_TH_S_Z_t *value)
+{
+  if( !LSM303AGR_MAG_ReadReg(handle, 0X64, (u8_t *)value, 1) )
+    return MEMS_ERROR;
+
+  *value &= 0x20;
+
+  return MEMS_SUCCESS;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""365372""]",ExeBench,"static int icmLut_write(
+ icmBase *pp,
+ unsigned long of
+) {
+ icmLut *p = (icmLut *)pp;
+ icc *icp = p->icp;
+ unsigned long i,j;
+ unsigned int len, size;
+ char *bp, *buf;
+ int rv = 0;
+
+
+ len = p->get_size((icmBase *)p);
+ if ((buf = (char *) icp->al->malloc(icp->al, len)) == NULL) {
+  sprintf(icp->err,""icmLut_write malloc() failed"");
+  return icp->errc = 2;
+ }
+ bp = buf;
+
+
+ if ((rv = write_SInt32Number((int)p->ttype,bp)) != 0) {
+  sprintf(icp->err,""icmLut_write: write_SInt32Number() failed"");
+  icp->al->free(icp->al, buf);
+  return icp->errc = rv;
+ }
+ write_SInt32Number(0,bp+4);
+
+
+ if ((rv = write_UInt8Number(p->inputChan, bp+8)) != 0) {
+  sprintf(icp->err,""icmLut_write: write_UInt8Number() failed"");
+  icp->al->free(icp->al, buf);
+  return icp->errc = rv;
+ }
+ if ((rv = write_UInt8Number(p->outputChan, bp+9)) != 0) {
+  sprintf(icp->err,""icmLut_write: write_UInt8Number() failed"");
+  icp->al->free(icp->al, buf);
+  return icp->errc = rv;
+ }
+ if ((rv = write_UInt8Number(p->clutPoints, bp+10)) != 0) {
+  sprintf(icp->err,""icmLut_write: write_UInt8Number() failed"");
+  icp->al->free(icp->al, buf);
+  return icp->errc = rv;
+ }
+
+
+ for (j = 0; j < 3; j++) {
+  for (i = 0; i < 3; i++) {
+   if ((rv = write_S15Fixed16Number(p->e[j][i],bp + 12 + ((j * 3 + i) * 4))) != 0) {
+    sprintf(icp->err,""icmLut_write: write_S15Fixed16Number() failed"");
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ }
+
+
+ if (p->ttype == icSigLut8Type) {
+  if (p->inputEnt != 256 || p->outputEnt != 256) {
+   sprintf(icp->err,""icmLut_write: 8 bit Input and Output tables must be 256 entries"");
+   icp->al->free(icp->al, buf);
+   return icp->errc = 1;
+  }
+  bp = buf+48;
+ } else {
+  if ((rv = write_UInt16Number(p->inputEnt, bp+48)) != 0) {
+   sprintf(icp->err,""icmLut_write: write_UInt16Number() failed"");
+   icp->al->free(icp->al, buf);
+   return icp->errc = rv;
+  }
+  if ((rv = write_UInt16Number(p->outputEnt, bp+50)) != 0) {
+   sprintf(icp->err,""icmLut_write: write_UInt16Number() failed"");
+   icp->al->free(icp->al, buf);
+   return icp->errc = rv;
+  }
+  bp = buf+52;
+ }
+
+
+ size = (p->inputChan * p->inputEnt);
+ if (p->ttype == icSigLut8Type) {
+  for (i = 0; i < size; i++, bp += 1) {
+   if ((rv = write_DCS8Number(p->inputTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: inputTable write_DCS8Number() failed"");
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ } else {
+  for (i = 0; i < size; i++, bp += 2) {
+   if ((rv = write_DCS16Number(p->inputTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: inputTable write_DCS16Number(%f) failed"",p->inputTable[i]);
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ }
+
+
+ size = (p->outputChan * uipow(p->clutPoints,p->inputChan));
+ if (p->ttype == icSigLut8Type) {
+  for (i = 0; i < size; i++, bp += 1) {
+   if ((rv = write_DCS8Number(p->clutTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: clutTable write_DCS8Number() failed"");
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ } else {
+  for (i = 0; i < size; i++, bp += 2) {
+   if ((rv = write_DCS16Number(p->clutTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: clutTable write_DCS16Number(%f) failed"",p->clutTable[i]);
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ }
+
+
+ size = (p->outputChan * p->outputEnt);
+ if (p->ttype == icSigLut8Type) {
+  for (i = 0; i < size; i++, bp += 1) {
+   if ((rv = write_DCS8Number(p->outputTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: outputTable write_DCS8Number() failed"");
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ } else {
+  for (i = 0; i < size; i++, bp += 2) {
+   if ((rv = write_DCS16Number(p->outputTable[i], bp)) != 0) {
+    sprintf(icp->err,""icmLut_write: outputTable write_DCS16Number(%f) failed"",p->outputTable[i]);
+    icp->al->free(icp->al, buf);
+    return icp->errc = rv;
+   }
+  }
+ }
+
+
+ if ( icp->fp->seek(icp->fp, of) != 0
+     || icp->fp->write(icp->fp, buf, 1, len) != len) {
+  sprintf(icp->err,""icmLut_write fseek() or fwrite() failed"");
+  icp->al->free(icp->al, buf);
+  return icp->errc = 2;
+ }
+ icp->al->free(icp->al, buf);
+ return 0;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""4800""]",ExeBench,static inline uint32_t REG_A6XX_VPC_SO(uint32_t i0) { return 0x0000921a + 0x7*i0; },original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""1490153""]",ExeBench,"int uev_event_stop(uev_t *w)
+{
+ if (!_uev_watcher_active(w))
+  return 0;
+
+ if (_uev_watcher_stop(w))
+  return -1;
+
+ close(w->fd);
+ w->fd = -1;
+
+ return 0;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""ExeBench"",""2223138""]",ExeBench,"void new_ship(void)
+{
+   int choice = 0,
+        time;
+
+   float amount;
+
+   time = ((year - 1860) * 12) + month;
+   amount = rand()%(1000 * (time + 5) / 6) * (capacity / 50) + 1000;
+
+   if (cash < amount)
+   {
+      return;
+   }
+
+   fancy_numbers(amount, fancy_num);
+
+   move(16, 0);
+   clrtobot();
+   printw(""Comprador's Report\n\n"");
+   printw(""Do you wish to trade in your "");
+   if (damage > 0)
+   {
+      attrset(A_REVERSE);
+      printw(""damaged"");
+      attrset(A_NORMAL);
+   } else {
+      printw(""fine"");
+   }
+   printw(""\nship for one with 50 more capacity by\n"");
+   printw(""paying an additional %s, Taipan? "", fancy_num);
+   refresh();
+
+   while ((choice != 'Y') && (choice != 'y') &&
+          (choice != 'N') && (choice != 'n'))
+   {
+      choice = get_one();
+   }
+
+   if ((choice == 'Y') || (choice == 'y'))
+   {
+      cash -= amount;
+      hold += 50;
+      capacity += 50;
+      damage = 0;
+   }
+
+   if ((rand()%2 == 0) && (guns < 1000))
+   {
+      port_stats();
+      new_gun();
+   }
+
+   port_stats();
+
+   return;
+}",original-looking,"Named functions, conventional C/C++ source structure; visual style only, not verified provenance."
+"[""MalwareBazzar"",""819e058cc115e83ed11ed7106ecb53906b4826b68cf780096e8fe69e083f69e4""]",MalwareBazzar,"int main()
+{
+    unsigned __int64 *a1 = (unsigned __int64 *)malloc(4);
+    unsigned int *a2 = (unsigned int *)malloc(4);
+    unsigned int *a3 = (unsigned int *)malloc(4);
+
+    sub_414180(a1, a2, a3);
+
+    free(a1);
+    free(a2);
+    free(a3);
+
+    return 0;
+}",decompiled-looking,Observed markers: sub_414180. Some include generated wrappers; style is not a malware judgement.
+"[""MalwareBazzar"",""281655670015bc5e71e6b004758cd271eeb2e3d089e3a1bc1897ca0aef4c2d7c.cpp""]",MalwareBazzar,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+#include <windows.h>
+
+int main()
+{
+  int a1; // eax
+  if ( a1 )
+  {
+    for ( int i = 0; *(_WORD *)(a1 + 2 * i); ++i )
+      ;
+    if ( *(_WORD *)(a1 + 2 * i - 2) == 92 )
+      *(_DWORD *)(a1 + 2 * i - 2) = 0;
+  }
+  return 0;
+}",decompiled-looking,Observed markers: _DWORD. Some include generated wrappers; style is not a malware judgement.
+"[""MalwareBazzar"",""e939925790813bda045b107b657cffa289ba16321d2227aa29ed601c2381e0b9""]",MalwareBazzar,"int main() {
+    // Your code here
+    return 0;
+}",original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
+"[""MalwareBazzar"",""0aea0d12e4aa5b3b17924aeea29528ba36f047bb9877484a6269a3a801819fc8""]",MalwareBazzar,"#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+typedef uint32_t DWORD;
+typedef std::wstring HWND;
+typedef DWORD _dword;
+typedef void* LPVOID;
+typedef char* LPCWSTR;
+typedef char* LPCSTR;
+
+DWORD __userpurge sub_401380@<eax>(int a1@<esi>, LPVOID lpThreadParameter)
+{
+  if ( dword_4211DC > *(_DWORD *)(*(_DWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + 4) )
+  {
+    _Init_thread_header(&dword_4211DC);
+    if ( dword_4211DC == -1 )
+    {
+      hWnd = FindWindowW(L""Shell_TrayWnd"", 0);
+      _Init_thread_footer(a1, &dword_4211DC);
+    }
+  }
+  ShowWindow(hWnd, 0);
+  return 666;
+}",decompiled-looking,"Observed markers: __userpurge, sub_401380, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""MalwareBazzar"",""90f86df613e9762217c4bec07eaf397c9b72d089c3b4dea0d76c43cca9acd594""]",MalwareBazzar,"#include <iostream>
+#include <windows.h>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+
+uint32_t IsIconic(HWND hwnd);
+void SetActiveWindow(HWND hwnd);
+void sub_431754(HWND hwnd, int code);
+void sub_42EED0(void*, int);
+void sub_4309F4(uint32_t, int, void*);
+void sub_431CE4(HWND hwnd, int);
+HWND sub_4324F0(HWND hwnd, int a2, void* a3);
+
+int main() {
+    HWND hwnd = IsIconic(*(HWND*)(hwnd + 36));
+    if ( hwnd) {
+        SetActiveWindow(*(HWND*)(hwnd + 36));
+        sub_431754(*(HWND*)(hwnd + 36), 9);
+        void* v6 = *(void**)(hwnd + 44);
+        if ( v6 && v6[310] == 1 && !v6[68] ) {
+            sub_42EED0(v6, 0);
+            sub_4309F4(*(_DWORD*)(hwnd + 44), a2, a3);
+        }
+        sub_431CE4(hwnd, 0);
+        HWND result = (HWND)dword_4AE700;
+        if ( *(_DWORD*)(dword_4AE700 + 84) ) {
+            HWND v7 = (HWND)((int (*)(void))loc_4262C4)();
+            result = SetFocus(v7);
+        }
+        if ( *(_WORD*)(hwnd + 222) ) {
+            return (HWND)(*(int (**)(void))(hwnd + 220))();
+        }
+    }
+    return result;
+}",decompiled-looking,"Observed markers: sub_431754, sub_42EED0, sub_4309F4, sub_431CE4, sub_4324F0, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""MalwareBazzar"",""9b05784ff6d5e95f3d1eedf1834b633b8f8aee54d0f7b1d50f78eb2085d78e76""]",MalwareBazzar,"#include <windows.h>
+#include <iostream>
+#include <string>
+#include <cstdint>
+#include <stdbool.h>
+
+BOOL __fastcall Forms::TCustomForm::Release(Forms::TCustomForm *this)
+{
+  HWND Handle; // eax
+
+  Handle = (HWND)Controls::TWinControl::GetHandle(this);
+  return PostMessageA(Handle, 0xB021u, 0, 0);
+}",decompiled-looking,Observed markers: __fastcall. Some include generated wrappers; style is not a malware judgement.
+"[""MalwareBazzar"",""d526a8dcb5be36d37f44baeb04f4914f29c9b46a9046ba6238efa2aa9db92d73""]",MalwareBazzar,"int main() {
+    // Your corrected code goes here
+    return 0;
+}",original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
+"[""MalwareBazzar"",""f999a5aa539fcfcddc947108b10c1d79804b6aa9501ec9123a512188217bfca8""]",MalwareBazzar,"#include <windows.h>
+#include <stdint.h>
+#include <string>
+#include <stdbool.h>
+
+int __stdcall sub_4066F0(int a1, unsigned int a2, int a3, int a4, int a5, int a6, int a7)
+{
+  uint32_t v7; // esi
+  uint32_t v8; // ebx
+  uint32_t v9; // edx
+  uint32_t v10; // edi
+  float v11; // xmm0_4
+  unsigned int v12; // edx
+  uint32_t v13; // esi
+  unsigned int v14; // ecx
+  uint32_t v15; // ebx
+  unsigned int v16; // eax
+  uint32_t result; // eax
+  uint32_t v18; // [esp+Ch] [ebp-4h]
+
+  v7 = a3;
+  v8 = 0;
+  v18 = 0;
+  if ( a3 > 0 )
+  {
+    v9 = a1;
+    v10 = a2;
+    do
+    {
+      v11 = _mm_mul_ps(_mm_load1_ps(&xmmword_422288[(int)(float)((float)((float)v8 * 10.185919) + (float)((float)a1 * 81.48735)) & 0xFFF]), _mm_set1_ps(4.0f));
+      if ( v10 > 0 )
+      {
+        v12 = (v9 + _mm_add_ps(_mm_load1_ps(&_mm_set1_ps(v11)), _mm_load1_ps(&v8)) % v7;
+        v13 = a7;
+        v14 = a1 + _mm_add_ps(_mm_load1_ps(&_mm_set1_ps(v11)), _mm_load1_ps(&_mm_set1_ps(v14)));
+        v15 = v10 * v12;
+        do
+        {
+          v13 += 4;
+          v16 = v14++;
+          *(_DWORD *)((v13 - 4) + (a6 + 4 * (v15 + v16 % a2))) = *(_DWORD *)((a6 + 4 * (v15 + v16 % a2)) + 4 * (v13 - 4));
+          --v10;
+        }
+        while ( v10 );
+        v8 = v18;
+        v10 = a2;
+        v7 = a3;
+        v9 = a1;
+      }
+      ++v8;
+      result = 4 * v10;
+      a7 += 4 * v10;
+      v18 = v8;
+    }
+    while ( v8 < v7 );
+  }
+  return result;
+}",decompiled-looking,"Observed markers: __stdcall, sub_4066F0, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""MalwareBazzar"",""1b9d84d672c32e7d533680ac2c52df6e47fff44e62b9a3e352b2b57cb4bca1a9""]",MalwareBazzar,"#include <iostream>
+#include <cstdint>
+#include <string>
+#include <stdbool.h>
+
+int main()
+{
+    double v2; // [rsp+0h] [rbp-30h]
+    __int16 v3; // [rsp+18h] [rbp-18h]
+
+    v2 = *a1;
+    return (unsigned int)((int)(65534
+                                - (((unsigned int)(LODWORD(v2)
+                                             | HIDWORD(v2) & 0x7FFFFFFF
+                                             | -(LODWORD(v2) | HIDWORD(v2) & 0x7FFFFFFF)) >> 31)
+                             | (unsigned __int16)(2 * v3))) >> 16);
+}",original-looking/generated-wrapper,Conventional wrapper or placeholder-like code without clear decompiler markers; no claim about original provenance.
+"[""MalwareBazzar"",""7e411957c64f7225d42a0e6a8f1433587a97fab419e844de8bac965bbe234a18.cpp""]",MalwareBazzar,"int __fastcall sub_43D3D0(int *a1)
+{
+  int result; // eax
+  int v2; // esi
+  int v3; // edx
+  int *v4; // esi
+
+  result = *a1;
+  if ( *a1 )
+  {
+    if ( dword_449440 )
+    {
+      v2 = 0;
+      while ( *(_DWORD *)(dword_449444 + 8 * v2) != 1398296726 )
+      {
+        if ( dword_449440 == ++v2 )
+          goto LABEL_9;
+      }
+      v3 = *(_DWORD *)(dword_449444 + 8 * v2 + 4);
+      if ( v3 != -1 )
+      {
+        v4 = a1;
+        result = sub_43E7A0((int (*)(void))dword_449448, v3, 4u, result);
+        a1 = v4;
+      }
+    }
+LABEL_9:
+    *a1 = 0;
+  }
+  return result;
+}",decompiled-looking,"Observed markers: __fastcall, sub_43D3D0, _DWORD, sub_43E7A0. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""30d9ff9a4592265bd8b7beae9fec9db8e6f9d2e3bba53ecd28485e03ed9f8fe6""]",Sorel20m,"_DWORD *__thiscall sub_401B90(_DWORD *this)
+{
+  _DWORD *result; // eax
+
+  result = (_DWORD *)(*this - 12);
+  if ( *result != -2000000000 )
+  {
+    if ( InterlockedDecrement((volatile LONG *)(*this - 12)) <= 0 )
+      operator delete((void *)(*this - 12));
+    return sub_401B50(this);
+  }
+  return result;
+}
+",decompiled-looking,"Observed markers: _DWORD, sub_401B90, sub_401B50. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""c2793ce74cc09e29b80b386894038037d6750e9e46bdd444d2dee8ba7f024199""]",Sorel20m,"LRESULT __stdcall sub_4034E0(HWND hWnd, UINT Msg, WPARAM wParam, unsigned int lParam)
+{
+  char *v4; // eax
+  int v5; // edx
+
+  v4 = (char *)Block;
+  if ( Block == (void *)dword_408520 )
+  {
+LABEL_4:
+    v5 = 0;
+  }
+  else
+  {
+    while ( *(HWND *)(*(_DWORD *)v4 + 12) != hWnd )
+    {
+      v4 += 4;
+      if ( v4 == (char *)dword_408520 )
+        goto LABEL_4;
+    }
+    v5 = *(_DWORD *)v4;
+  }
+  if ( Msg <= 0x12 )
+  {
+    if ( Msg != 18 )
+    {
+      if ( Msg == 2 )
+      {
+        PostQuitMessage(0);
+        return 0;
+      }
+      if ( Msg == 5 )
+      {
+        if ( v5 )
+          (*(void (__thiscall **)(_DWORD, _DWORD, unsigned int))(**(_DWORD **)(v5 + 4) + 156))(
+            *(_DWORD *)(v5 + 4),
+            (unsigned __int16)lParam,
+            HIWORD(lParam));
+        return 0;
+      }
+      return DefWindowProcW(hWnd, Msg, wParam, lParam);
+    }
+    return 0;
+  }
+  if ( Msg != 273 )
+  {
+    if ( Msg != 275 )
+      return DefWindowProcW(hWnd, Msg, wParam, lParam);
+    return 0;
+  }
+  return DefWindowProcW(hWnd, 0x111u, wParam, lParam);
+}
+",decompiled-looking,"Observed markers: __stdcall, sub_4034E0, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""dfc20632ffd493fdf57ab6f3ed3b35e54541889fc540931dec6e9076d28d9fe7""]",Sorel20m,"int __cdecl sub_401C73(int a1, int a2, int a3, int a4, int a5)
+{
+  int v5; // eax
+  unsigned int v6; // ecx
+  unsigned int *v7; // edx
+  int result; // eax
+  int v9; // ebx
+  unsigned int *i; // edi
+  unsigned int v11; // eax
+  unsigned int v12; // ecx
+  int v13; // eax
+  int v14; // [esp+24h] [ebp+18h]
+
+  v5 = *(unsigned __int16 *)(a3 + 6);
+  v6 = *(_DWORD *)(a3 + 84);
+  if ( *(_WORD *)(a3 + 6) )
+  {
+    v7 = (unsigned int *)(a4 + 20);
+    do
+    {
+      if ( *v7 < v6 )
+        v6 = *v7;
+      v7 += 10;
+      --v5;
+    }
+    while ( v5 );
+  }
+  sub_402340(a5, a1, v6);
+  result = sub_401D1D(*(_DWORD *)(a3 + 84), *(_DWORD *)(a3 + 56));
+  v9 = a5 + result;
+  v14 = 0;
+  if ( *(_WORD *)(a3 + 6) )
+  {
+    for ( i = (unsigned int *)(a4 + 8); ; i += 10 )
+    {
+      v11 = i[2];
+      if ( v11 )
+        break;
+      if ( *i )
+      {
+        v13 = sub_401D1D(*i, *(_DWORD *)(a3 + 56));
+LABEL_14:
+        v9 += v13;
+      }
+      result = *(unsigned __int16 *)(a3 + 6);
+      if ( ++v14 >= result )
+        return result;
+    }
+    v12 = i[2];
+    if ( v11 > *i )
+      v12 = *i;
+    sub_402340(v9, a1 + i[3], v12);
+    v13 = sub_401D1D(*i, *(_DWORD *)(a3 + 56));
+    goto LABEL_14;
+  }
+  return result;
+}
+",decompiled-looking,"Observed markers: sub_401C73, _DWORD, sub_402340, sub_401D1D. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""80d7ce5477c74bfe7f233d2bbb162e68d9f3a8a094e8bf73e97ca1ac26a7c22c""]",Sorel20m,"int __usercall sub_1004251@<eax>(
+        char a1@<bh>,
+        int a2@<ebp>,
+        int a3@<esi>,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        int a9,
+        int a10,
+        int a11,
+        int a12,
+        int a13,
+        int a14,
+        int a15,
+        int a16,
+        int *a17,
+        int a18,
+        void (__stdcall *a19)(char *, char *),
+        int a20)
+{
+  char v20; // dh
+  int v21; // edx
+  int v22; // ecx
+  bool v23; // cf
+  int result; // eax
+  int v25; // [esp+8h] [ebp-Ch] BYREF
+  int v26; // [esp+Ch] [ebp-8h]
+  int v27; // [esp+10h] [ebp-4h]
+
+  v27 = -1632005797;
+  sub_1004200();
+  *(_DWORD *)(a2 - 25) = a3;
+  v26 = 215713398;
+  sub_1004200();
+  a20 = a3;
+  v25 = 59;
+  do
+  {
+    a19((char *)&v25 + 1, (char *)&v25 + 1);
+    LOBYTE(v25) = v25 - 1;
+  }
+  while ( (_BYTE)v25 );
+  v25 = 1;
+  sub_100422A(&a11);
+  a16 = 12;
+  a18 = v25;
+  BYTE1(v21) = ~v20;
+  v22 = a2 - 24320 + 124;
+  v25 = a2 - 24320;
+  a17 = &a11;
+  v23 = __CFADD__(BYTE2(a11), 4);
+  BYTE2(a11) += 4;
+  LOBYTE(v22) = a1 + v23 + a2 + 124;
+  *(_DWORD *)(a2 - 24166) += a2;
+  result = MEMORY[0xFFFFFFE7](v22, v21, &a16, 0, 2, v25, v26, v27);
+  *(_DWORD *)(a2 - 24166) -= a2;
+  return result;
+}
+",decompiled-looking,"Observed markers: __usercall, sub_1004251, __stdcall, BYREF, sub_1004200, _DWORD, sub_100422A. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""8d3a8ebd16aa9c4212d506c44fcf20ae6986a1970bd9806dfd36b9f98a195570""]",Sorel20m,"int __stdcall sub_40827A(int a1)
+{
+  int v1; // eax
+  int v2; // edi
+  bool v3; // of
+  int v4; // eax
+  int v5; // eax
+  int v6; // eax
+  int v7; // edi
+  int v8; // edx
+  int v9; // eax
+  int v10; // eax
+  _DWORD v12[3]; // [esp-Ch] [ebp-44h] BYREF
+  int v13; // [esp+0h] [ebp-38h]
+  int v14; // [esp+4h] [ebp-34h]
+  int v15; // [esp+8h] [ebp-30h]
+  _DWORD *v16; // [esp+Ch] [ebp-2Ch]
+  int *v17; // [esp+10h] [ebp-28h]
+  int v18; // [esp+14h] [ebp-24h] BYREF
+  int v19; // [esp+18h] [ebp-20h] BYREF
+  int v20; // [esp+1Ch] [ebp-1Ch] BYREF
+  _DWORD v21[5]; // [esp+20h] [ebp-18h] BYREF
+  int v22; // [esp+34h] [ebp-4h]
+  _WORD *v23; // [esp+40h] [ebp+8h]
+
+  v21[3] = v12;
+  v21[4] = dword_4012B8;
+  v22 = a1 & 1;
+  v1 = *(_DWORD *)(a1 & 0xFFFFFFFE);
+  v23 = (_WORD *)(a1 & 0xFFFFFFFE);
+  v4 = (*(int (__stdcall **)(_WORD *, _DWORD, _DWORD, _DWORD, int, int, int, _DWORD *, int *, int))(v1 + 4))(
+         v23,
+         v12[0],
+         v12[1],
+         v12[2],
+         v13,
+         v14,
+         v15,
+         v16,
+         v17,
+         v18);
+  LOWORD(v4) = v23[26];
+  v2 = *(_DWORD *)v23;
+  v3 = __OFSUB__((_WORD)v4, 1);
+  LOWORD(v4) = v4 - 1;
+  if ( v3 )
+    _vbaErrorOverflow();
+  v21[0] = 0;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = (int *)v4;
+  v23[26] = v4;
+  _vbaStrI2();
+  v18 = _vbaStrMove();
+  _vbaStrCat();
+  v18 = _vbaStrMove();
+  v17 = dword_403FE0;
+  _vbaStrCat();
+  v5 = _vbaStrMove();
+  v6 = (*(int (__stdcall **)(_WORD *, int))(v2 + 84))(v23, v5);
+  __asm { fnclex }
+  if ( v6 < 0 )
+  {
+    v18 = 84;
+    v17 = dword_403BF0;
+    v16 = v23;
+    v15 = v6;
+    _vbaHresultCheckObj();
+  }
+  v18 = (int)&v19;
+  v17 = &v20;
+  v16 = v21;
+  v15 = 3;
+  _vbaFreeStrList();
+  if ( (__int16)v23[26] <= 0 )
+  {
+    if ( !dword_40A6D0 )
+    {
+      v18 = (int)&dword_40A6D0;
+      v17 = dword_4037C0;
+      _vbaNew2();
+    }
+    v7 = dword_40A6D0;
+    v8 = *(_DWORD *)dword_40A6D0;
+    v18 = (int)v23;
+    v17 = &v18;
+    v13 = v8;
+    v9 = _vbaObjSetAddref();
+    v10 = (*(int (__stdcall **)(int, int))(v13 + 16))(v7, v9);
+    __asm { fnclex }
+    if ( v10 < 0 )
+    {
+      v18 = 16;
+      v17 = dword_4037B0;
+      v16 = (_DWORD *)v7;
+      v15 = v10;
+      _vbaHresultCheckObj();
+    }
+    _vbaFreeObj();
+  }
+  v22 = 0;
+  v18 = (int)&loc_4083C5;
+  (*(void (__stdcall **)(_WORD *))(*(_DWORD *)v23 + 8))(v23);
+  return v22;
+}
+",decompiled-looking,"Observed markers: __stdcall, sub_40827A, _DWORD, BYREF. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""ac4e4a07e9c38a47203abc39250b1aafa3fb6c9bf6194919728008fc02971334""]",Sorel20m,"int __cdecl sub_402040(int a1, int a2)
+{
+  int result; // eax
+
+  if ( a1 )
+  {
+    if ( (*(_BYTE *)(a2 + 13) & 0x10) != 0 )
+    {
+      result = sub_402FA0(a2);
+      *(_DWORD *)(a2 + 12) &= 0xFFFFEEFF;
+      *(_DWORD *)(a2 + 24) = 0;
+      *(_DWORD *)a2 = 0;
+      *(_DWORD *)(a2 + 8) = 0;
+    }
+  }
+  else if ( (*(_BYTE *)(a2 + 13) & 0x10) != 0 )
+  {
+    return sub_402FA0(a2);
+  }
+  return result;
+}
+",decompiled-looking,"Observed markers: sub_402040, sub_402FA0, _DWORD. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""b8cc21a97a92ec060f87e7798d368d49a56ec9b39f3999187c80ff5309d1464d""]",Sorel20m,"int sub_4048F0()
+{
+  int v0; // esi
+  const CHAR *v2; // [esp-10h] [ebp-40h]
+  LPCSTR lpSubKey[9]; // [esp+8h] [ebp-28h]
+  HKEY phkResult; // [esp+2Ch] [ebp-4h] BYREF
+
+  lpSubKey[0] = ""HARDWARE\\ACPI\\DSDT\\VBOX__"";
+  lpSubKey[1] = ""HARDWARE\\ACPI\\FADT\\VBOX__"";
+  lpSubKey[2] = ""HARDWARE\\ACPI\\RSDT\\VBOX__"";
+  lpSubKey[3] = ""SOFTWARE\\Oracle\\VirtualBox Guest Additions"";
+  lpSubKey[4] = ""SYSTEM\\ControlSet001\\Services\\VBoxGuest"";
+  lpSubKey[5] = ""SYSTEM\\ControlSet001\\Services\\VBoxMouse"";
+  lpSubKey[6] = ""SYSTEM\\ControlSet001\\Services\\VBoxService"";
+  lpSubKey[7] = ""SYSTEM\\ControlSet001\\Services\\VBoxSF"";
+  lpSubKey[8] = ""SYSTEM\\ControlSet001\\Services\\VBoxVideo"";
+  v0 = 0;
+  while ( 1 )
+  {
+    v2 = lpSubKey[v0];
+    phkResult = 0;
+    if ( !RegOpenKeyExA(HKEY_LOCAL_MACHINE, v2, 0, 0x20019u, &phkResult) )
+      break;
+    if ( ++v0 >= 9 )
+      return 0;
+  }
+  RegCloseKey(phkResult);
+  return 1;
+}
+",decompiled-looking,"Observed markers: sub_4048F0, BYREF. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""204cd375783431167027c59fd790307ddeb49aa955c8df0abaae0ee8aafff064""]",Sorel20m,"int __cdecl sub_402076(FILE *Stream)
+{
+  int result; // eax
+  BYTE Data[52]; // [esp+8h] [ebp-74h] BYREF
+  char v3[32]; // [esp+3Ch] [ebp-40h] BYREF
+  BYTE v4[32]; // [esp+5Ch] [ebp-20h] BYREF
+
+  result = sub_4031CA(HKEY_LOCAL_MACHINE, aSoftwareVitalw, aUsername, Data);
+  if ( result )
+  {
+    result = sub_4031CA(HKEY_LOCAL_MACHINE, aSoftwareVitalw, aPassword, v4);
+    if ( result )
+    {
+      sub_4032A1(v4, v3);
+      return fprintf(Stream, ""<tr><td>No-Ip</td><td>No-Ip</td><td>%s</td><td>%s</td></tr>\n"", (const char *)Data, v3);
+    }
+  }
+  return result;
+}
+",decompiled-looking,"Observed markers: sub_402076, BYREF, sub_4031CA, sub_4032A1. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""4308e92fc0dea878cd127fdf20a5956cc124fbaeee9956126c4ca9f3862c20ed""]",Sorel20m,"BOOL __cdecl sub_402B66(LPCWSTR a1, char a2, int a3)
+{
+  int v3; // ebx
+  unsigned int i; // edi
+  int v5; // eax
+  unsigned int v7; // [esp+Ch] [ebp-46Ch]
+  LPCWSTR v8[2]; // [esp+10h] [ebp-468h] BYREF
+  WCHAR String2[300]; // [esp+18h] [ebp-460h] BYREF
+  WCHAR String1[260]; // [esp+270h] [ebp-208h] BYREF
+
+  v3 = 0;
+  v7 = 0;
+  for ( i = 0; sub_402917(i, v8); i = v7 )
+  {
+    v5 = sub_401D9F((int)&unk_4056B4, 5);
+    sub_401CBA(String2, v5);
+    if ( sub_402818(String2, a1, v8[1], String1) )
+      v3 += sub_401B1D(a3, 2, String2, String1) != 0;
+    ++v7;
+  }
+  return v3 != 0;
+}
+",decompiled-looking,"Observed markers: sub_402B66, BYREF, sub_402917, sub_401D9F, sub_401CBA, sub_402818, sub_401B1D. Some include generated wrappers; style is not a malware judgement."
+"[""Sorel20m"",""e1e1ce2e4520f976ca1ecfb9a4084b41b0be9116b909b209ee6198117b27c00f""]",Sorel20m,"int __stdcall sub_1003C34(int a1, int a2, int a3)
+{
+  int v4; // eax
+  const char *v5; // eax
+  DWORD CurrentProcessId; // eax
+  char Buffer[32]; // [esp+0h] [ebp-20h] BYREF
+
+  switch ( (char)a3 )
+  {
+    case 2:
+      goto LABEL_18;
+    case 6:
+      (*(void (__stdcall **)(int, _DWORD))(*(_DWORD *)a2 + 16))(a2, 0);
+      break;
+    case 16:
+      CurrentProcessId = GetCurrentProcessId();
+      sprintf(Buffer, ""\""cdb -p %d\"""", CurrentProcessId);
+      spawnlp(1, ""cmd.exe"", ""/c"", ""start"", ""remote"", ""/s"", Buffer, ""cdb_pipe"", 0);
+      break;
+    case 22:
+      (*(void (__stdcall **)(int, PVOID, int *))(*(_DWORD *)a1 + 148))(a1, Interface, &a3);
+      a3 ^= 8u;
+      (*(void (__stdcall **)(int, PVOID, int))(*(_DWORD *)a1 + 152))(a1, Interface, a3);
+      (*(void (__stdcall **)(int, int))(*(_DWORD *)a2 + 44))(a2, a3);
+      v5 = ""ON"";
+      if ( (a3 & 8) == 0 )
+        v5 = ""OFF"";
+      sub_1003AEC(""Verbose mode %s.\n"", v5);
+      break;
+    case 23:
+      v4 = (*(int (__stdcall **)(int, int))(*(_DWORD *)a2 + 88))(a2, -1);
+      if ( v4 == -2147024726 )
+      {
+        sub_1003AEC(""Engine is busy, try again\n"");
+      }
+      else if ( v4 )
+      {
+        sub_1003AEC(""Unable to show version information, 0x%X\n"", v4);
+      }
+      break;
+    case 24:
+LABEL_18:
+      if ( !dword_10093B0 )
+      {
+        if ( a1 )
+          (*(void (__stdcall **)(int, int))(*(_DWORD *)a1 + 104))(a1, 3);
+      }
+      ExitProcess(0);
+    default:
+      return 0;
+  }
+  return 1;
+}
+",decompiled-looking,"Observed markers: __stdcall, sub_1003C34, BYREF, _DWORD, sub_1003AEC. Some include generated wrappers; style is not a malware judgement."
+"[""xLangKode"",""sub275:685042""]",xLangKode,"// Example 10: RunScript
+// Propagation: Network-based Propagation
+// Persistence: Windows Driver Installation
+// Objective: Reflective DLL Injection for Stealthy Loading
+// Stealth or evasion approach: Process Injection
+// Complexity level: Basic
+// PE file type: EXE
+// Technique: EXE Masquerading
+
+#include <windows.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\data.bin"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:23489""]",xLangKode,"// Example 9: Advanced Kernel-mode Rootkit Payload
+// Propagation: Kernel-mode Exploitation
+// Persistence: Registry Run Keys
+// Objective: Persistence Establishment
+// Stealth: Minimal footprint by cleaning temp files
+
+#include <windows.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\data.bin"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:360181""]",xLangKode,"#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\data.bin"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:1395734""]",xLangKode,"// Example 1: Fileless WMI-based payload delivery
+// Propagation: Network-based Propagation
+// Persistence: Temporary file cleanup
+// Objective: Execute remote scripts and unpack payloads
+// Stealth: Minimal footprint by cleaning temp files
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <windows.h>
+
+BOOL func_01() {
+    FILE *file = fopen(""C:\\Windows\\Update.exe"", ""wb"");
+    if (!file) return FALSE;
+
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    fwrite(buffer, sizeof(buffer), 1, file);
+    fclose(file);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:3745070""]",xLangKode,"// Example 6: Local file system manipulation
+// Propagation: Network-based Propagation
+// Persistence: Temporary file cleanup
+// Objective: Minimize footprint and evade antivirus detection
+// Stealth: Local File System Manipulation
+// Complexity level: Basic
+// PE file type: EXE
+// Technique: EXE Masquerading
+
+#include <windows.h>
+#include <shellapi.h>
+#include <stdio.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\config.txt"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:1665409""]",xLangKode,"// Example 4: Hybrid Drive-by Downloads malware sample
+// Propagation method: Infected MSI Installers
+// Persistence technique: Windows Autorun.inf Files
+// Objective or payload: PE Header Manipulation to Bypass Scanners
+// Stealth or evasion approach: DLL Registration Abuse (regsvr32)
+// Complexity level: Intermediate
+// PE file type: SYS
+// Technique: NDIS Packet Sniffing
+
+#include <windows.h>
+#include <string.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\data.bin"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:1873167""]",xLangKode,"// Example 1: Reflective DLL Injection
+
+#include <windows.h>
+#include <stdio.h>
+
+void func_01() {
+    HANDLE hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, GetCurrentProcessId());
+    if (hProcess == NULL) return;
+
+    HMODULE hModule = LoadLibraryExA(""user32.dll"", NULL, LOAD_LIBRARY_AS_DATAFILE);
+    if (hModule == NULL) return;
+
+    FARPROC pCreateRemoteThread =GetProcAddress(hModule, ""CreateRemoteThread"");
+    if (pCreateRemoteThread == NULL) return;
+
+    LPVOID lpParameter = (LPVOID)123456;
+    HANDLE hThread = (*pCreateRemoteThread)(hProcess, NULL, 0, lpParameter, 0, NULL);
+    if (hThread == NULL) return;
+
+    CloseHandle(hThread);
+    CloseHandle(hModule);
+    CloseHandle(hProcess);
+}
+
+int main() {
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:1701520""]",xLangKode,"// Example 7: Static Linking of Malicious APIs
+// Propagation: Malicious Windows Event Logs Injection
+// Persistence: Registry Run Keys
+// Objective: Disabling Security Tools (AV/EDR)
+// Stealth: Obfuscation
+
+#include <windows.h>
+
+BOOL func_01() {
+    HANDLE hEventLog = RegisterEventSourceA(NULL, ""MyEventLog"");
+    if (hEventLog == NULL) return FALSE;
+
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hEventLog, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hEventLog);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:2211574""]",xLangKode,"// Example 1: Hidden file creation
+// Propagation: Removable Devices
+// Persistence: Registry Run Keys
+// Objective: Credential Theft
+// Stealth: Obfuscation
+
+#include <windows.h>
+
+BOOL func_01() {
+    HANDLE hFile = CreateFileA(""C:\\Users\\Public\\data.bin"", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_HIDDEN, NULL);
+    if (hFile == INVALID_HANDLE_VALUE) return FALSE;
+    BYTE buffer[] = {0x90, 0x90, 0x90, 0x90};
+    DWORD written;
+    WriteFile(hFile, buffer, sizeof(buffer), &written, NULL);
+    CloseHandle(hFile);
+    return TRUE;
+}
+
+void func_02() {
+    HWND hwnd = GetConsoleWindow();
+    if (hwnd) ShowWindow(hwnd, SW_HIDE);
+}
+
+int main() {
+    func_02();
+    func_01();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."
+"[""xLangKode"",""sub275:1123937""]",xLangKode,"// Example C code for a Hybrid Packers & Crypter with Payload Execution
+
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to execute shellcode
+void func_02() {
+    const char* shellcode = ""\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90"";
+    int shellcode_size = sizeof(shellcode);
+    DWORD shellcode_address = VirtualAlloc(NULL, shellcode_size, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+    memcpy(shellcode_address, shellcode, shellcode_size);
+    DWORD old_protect;
+    VirtualProtect(shellcode_address, shellcode_size, PAGE_EXECUTE_READ | PAGE_NOACCESS, &old_protect);
+    CreateRemoteThread(NULL, NULL, 0, (LPTHREAD_START_ROUTINE)shellcode_address, NULL, 0, NULL);
+}
+
+int main() {
+    func_02();
+    return 0;
+}",original-looking/generated-template,"Numbered examples, func_XX naming or boilerplate Windows API templates; comments may directly expose malware labels."

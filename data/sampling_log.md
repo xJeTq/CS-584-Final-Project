@@ -1,0 +1,12 @@
+# Actual sampling log — 2026-10-26
+Seed 42. Full source scans: 3,742,729 rows across seven sources (xLangKode has two subsets); 16 whitespace-empty rows were excluded before sampling.
+
+Select at most 3,000 rows per source by SHA-256 priority of seed plus source-qualified ID. For xLangKode this cap initially spans sub275 and sub300. The selected malformed sub300 release (1,594 rows) is quarantined as a whole; retained sub275 has 1,406 sampled rows. Do not backfill from excluded data. This is a documented quality reduction, not a claim that xLangKode has only 1,406 records. Filtered alternate releases are never pooled. Original index and archive remain unchanged.
+
+After quality filtering, remove 126 comment-only records with no lexical tokens; the model-ready sample has 19,280 rows and the pilot has 490 (70 per source). Placeholder functions with actual tokens are retained and flagged as a dataset-quality limitation. The evidence-code mismatch policy and ID mapping are in inventory.md.
+
+C/C++ lexical hashes remove comments/whitespace and preserve literal contents and token boundaries. Among retained rows: 17,818 distinct hashes and 1,462 redundant rows beyond the first per group. No conflicting target labels occurred within a hash group. This detects lexical, not semantic equivalence, and does not remove near duplicates.
+
+Stratify unique groups by class; divide groups 80/10/10 with seed 42. Main row counts: {'train': 14827, 'validation': 2267, 'test': 2186}. Duplicate groups vary in size, so row proportions differ from group proportions. Held-out sources are ExeBench (BENIGN) and Dike (MALICIOUS); any group touching either source goes entirely to test, including overlapping rows from other sources. Remaining groups divide 8:1 into train/validation. Held-out row counts: {'train': 11107, 'test': 6400, 'validation': 1773}.
+
+Both manifests passed ID and group-isolation checks. Status: **candidate, awaiting team review**. Freeze by recording the manifest checksum `07c9756b48b0aeed62107b551368ae7556a69e49958f9339f0069db3cc3f9890` in the team log; do not claim a sync or notification has taken place. All raw metadata file scans completed and ZIP CRC verification occurred as each selected source/metadata member was read to EOF. Archive fingerprint is in A_ingestion.json. Raw files and generated text datasets remain outside Git; tracked manifests and scripts reproduce the handoff.

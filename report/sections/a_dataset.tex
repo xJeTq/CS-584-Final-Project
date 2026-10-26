@@ -1,0 +1,53 @@
+The archive contains 3,742,729 source records across seven collections and two xLangKode subsets. Sixteen whitespace-empty CodeNet rows were removed before capped sampling. After excluding 1,594 selected sub300 records and 126 comment-only rows, the sample contains 19,280 rows: 6,000 BENIGN and 13,280 MALICIOUS cohort targets. The pilot has 490 rows, 70 per source. These are measured outputs, not fixture counts. Table~\ref{tab:status} reports the final source profile.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}\toprule
+Source & BENIGN & MALICIOUS\\\midrule
+BODMAS & 0 & 3000\\
+CodeNet & 3000 & 0\\
+Dike & 0 & 2941\\
+ExeBench & 3000 & 0\\
+MalwareBazzar & 0 & 2933\\
+Sorel20m & 0 & 3000\\
+xLangKode & 0 & 1406\\
+\bottomrule\end{tabular}
+\caption{Model-ready sample counts after quality filtering. Labels denote source cohorts.}\label{tab:status}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}\toprule
+Source & NLD missing (\%) & Evidence missing (\%)\\\midrule
+BODMAS & 0.0 & 100.0\\
+CodeNet & 4.2 & 100.0\\
+Dike & 0.0 & 15.6\\
+ExeBench & 0.0 & 100.0\\
+MalwareBazzar & 0.0 & 15.2\\
+Sorel20m & 0.0 & 100.0\\
+xLangKode & 0.0 & 100.0\\
+\bottomrule\end{tabular}
+\caption{Missing rates after conservative joins. Candidate mismatches are not treated as usable evidence.}\label{tab:missing}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}\toprule
+Cohort & Mean chars & Median chars & Max chars\\\midrule
+BENIGN & 977.8 & 521.0 & 44644\\
+MALICIOUS & 727.5 & 474.5 & 61353\\
+\bottomrule\end{tabular}
+\caption{Code-length summaries from the final sample.}\label{tab:length}
+\end{table}
+There are 17,818 unique normalized hashes and 1,462 redundant rows beyond the first occurrence. No retained hash group has conflicting target labels. Main row counts are 14,827 train, 2,267 validation and 2,186 test. Source-held-out counts are 11,107, 1,773 and 6,400, respectively. The latter test includes duplicate-group overlaps outside the two named held-out sources.
+
+Among selected BODMAS and Sorel20m ID matches, all embedded evidence code differs from the source code; those texts remain quarantined. CodeNet also has 127 NLD/code mismatches. The retained xLangKode sub275 subset has no per-record LLM evidence. Aggregate antivirus reports cannot supply a guessed row-level join. This constrains Task 2 coverage and prevents claiming evidence availability for all malware-source snippets.
+
+We inspected ten style examples per source and recorded cues in \texttt{A\_style\_review.csv}. CodeNet and ExeBench look predominantly like ordinary source; BODMAS and Sorel20m show decompiler conventions; Dike and MalwareBazzar mix decompiler artifacts and generated wrappers/placeholders; xLangKode shows generated templates and label-revealing comments. These are visual assessments assisted by Codex, not verified provenance or malware judgments. B and C must test shortcut sensitivity before interpreting classification as malicious-behavior detection.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.86\linewidth]{../results/A_label_distribution.png}
+\caption{Label distribution by source in the final sample.}\label{fig:labels}
+\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=.80\linewidth]{../results/A_code_lengths.png}
+\caption{Code length by cohort, measured in characters. Long tails compress the lower range; token truncation analysis belongs to Member C.}\label{fig:length}
+\end{figure}

@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "cap_per_source": 3000,
+  "input_sha256": "a3b5abcc210a0fd5843cb94cce39e0be037d2ad57867298ab18dabc7e9a4d1dd",
+  "input_rows": 19406,
+  "empty_rows_dropped": 126,
+  "whitespace_empty_rows": 0,
+  "comment_only_rows": 126,
+  "sampled_rows": 19280,
+  "duplicate_rows": 1462,
+  "unique_hashes": 17818,
+  "held_out_sources": [
+    "ExeBench",
+    "Dike"
+  ],
+  "split_counts": {
+    "train": 14827,
+    "validation": 2267,
+    "test": 2186
+  },
+  "held_out_split_counts": {
+    "train": 11107,
+    "test": 6400,
+    "validation": 1773
+  },
+  "status": "candidate; requires team review",
+  "artifact_sha256": {
+    "data/sample.parquet": "f33acec4dd9255ddf6f003d6cfa34e7373ae2e613b185f93a7d4438875a983c7",
+    "data/pilot.parquet": "064066f499e46241b396277105070f2ee0906e2c787a68b6b8ca153ee641d534",
+    "data/split_manifest.csv": "07c9756b48b0aeed62107b551368ae7556a69e49958f9339f0069db3cc3f9890",
+    "results/A_source_counts.csv": "f3926cf2c86c24b375c54d640fb38a318ac577aebb97625326b2ce9ad3acc189",
+    "results/A_label_counts.csv": "9cf0a5832761138ab9272cc4cab2a4ded3ede0ffebafa654e5cff44b7a513c68",
+    "results/A_code_lengths.csv": "ebfd6e183add013e2fb66dac8ecbcd98038bf88f1bb6c78e1f9575a7dbfb1ed2",
+    "results/A_missing_rates.csv": "42421d829a0565cd4f7dfe344267ba3df339a0b8b1d87c9f7785ac8c85621e33",
+    "results/A_label_distribution.png": "8b90c40d3098f46a5a13221683ee10020ee43de1702323b639eef4b160449cc8",
+    "results/A_code_lengths.png": "2aa70f861120e450b32fcaeb3434403ecac425227afc73ab36f8f4fb061855b9",
+    "results/A_style_review.csv": "299028a8deb917c18189a673ce5adb126f8d4bad87a62e4cc101142623e3842e"
+  }
+}
