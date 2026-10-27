@@ -1,0 +1,94 @@
+{
+  "version": "model-input-v3",
+  "date": "2026-10-26",
+  "seed": 42,
+  "previous_version": "member-a-core-v2",
+  "input_sha256": "aa66dea2087cd8a9251d693ae7677572c9ffecbe90218aa0c3b115a867b0ca5c",
+  "previous_manifest_sha256": "ec92f7f78de0ff1fcaa33030f0e030073c2c73e99dceac222544e2b5c32630ca",
+  "input_rows": 13112,
+  "rows": 12506,
+  "lexical_duplicates_removed": 606,
+  "legacy_whitespace_duplicates_previously_removed": 807,
+  "conflicting_lexical_or_neutralized_groups": 0,
+  "unique_lexical_hashes": 12506,
+  "neutralized_groups": 12503,
+  "pilot_rows": 490,
+  "source_counts": {
+    "BODMAS": 2000,
+    "ExeBench": 2000,
+    "Sorel20m": 2000,
+    "CodeNet": 1997,
+    "Dike": 1718,
+    "MalwareBazzar": 1671,
+    "xLangKode": 1120
+  },
+  "label_counts": {
+    "1": 8509,
+    "0": 3997
+  },
+  "split_counts": {
+    "train": 9964,
+    "validation": 1279,
+    "test": 1263
+  },
+  "split_class_counts": {
+    "0": {
+      "test": 400,
+      "train": 3197,
+      "validation": 400
+    },
+    "1": {
+      "test": 863,
+      "train": 6767,
+      "validation": 879
+    }
+  },
+  "held_out_split_counts": {
+    "train": 7802,
+    "test": 3728,
+    "validation": 976
+  },
+  "held_out_sources": [
+    "ExeBench",
+    "Dike"
+  ],
+  "leakage_checks": {
+    "code_hash_split_crossing_groups": 0,
+    "code_hash_held_out_split_crossing_groups": 0,
+    "lexical_hash_split_crossing_groups": 0,
+    "lexical_hash_held_out_split_crossing_groups": 0,
+    "split_group_split_crossing_groups": 0,
+    "split_group_held_out_split_crossing_groups": 0
+  },
+  "former_validation_rows_assigned_to_test": 0,
+  "retained_raw_code_unchanged": true,
+  "raw_archive_reingested": false,
+  "limitations": [
+    "Migration begins from A v2 representatives, not the original archive; its earlier whitespace-inside-literal equivalence cannot be undone here.",
+    "Token/neutralized-identifier equivalence is not semantic clone detection.",
+    "Cohort labels and source/style confounding remain unchanged.",
+    "Old models/results are superseded; new CV and training are required."
+  ],
+  "artifact_sha256": {
+    "data/sample.parquet": "8b922414a35663e0cf338480deb9e5ddc1520ec499749d845129ad05b16a7f9e",
+    "data/pilot.parquet": "63a5d0f6c261288d5ce150d36521d6d3d81918357d717b8d53f95607ccd4f5ff",
+    "data/split_manifest.csv": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3",
+    "results/data_v3/D_code_lengths.csv": "adcaa3e0025d62bb4b3e24caa1f64fe4c945772de25f754cdbe9b179800d1a20",
+    "results/data_v3/D_code_lengths.png": "c487dc57f7ea2965df1e91f6a786674d1c697e6d88c512560899b6c266d9a9b0",
+    "results/data_v3/D_duplicate_exclusions.csv": "50f009fb73e1cefd839649477df91b264348e438f950af6956dd44a6bac653b7",
+    "results/data_v3/D_id_mapping.csv": "37abf54c44f6a28e738490729e5801c295db76db0aa9dd15bcdb8bdaa8e1968d",
+    "results/data_v3/D_join_coverage.csv": "ed02bdf6219f41e8502b879c4b9bc60d9a29b8d494a5c0de6d49842d692d11f7",
+    "results/data_v3/D_label_counts.csv": "2c533108dae1d1457a2aa7150fbe398efcbadbb2416a12e8ab7659d060883bca",
+    "results/data_v3/D_label_distribution.png": "e40ee47591d1bd85437b287bd4a8448f4707524f213539514c75a6cfc3dc436d",
+    "results/data_v3/D_missing_rates.csv": "a7f36bd15d1a2895818c8c2267d15e0bae7a2152ba9b7a9e7e5e193dc93b22a9",
+    "results/data_v3/D_prior_duplicate_mapping.csv": "b0ede849d9469db2068df91cd4f3461b6b7b72548ec8ca4213cbceed1628dbca",
+    "results/data_v3/D_source_counts.csv": "9f604063f3ff0c47b057d0f6121ef38803774f246b052fa9587679b6a5c4e856",
+    "results/data_v3/D_token_lengths.csv": "1756995961ae550464c18ff6edef8b4091ef7a46cd7d746965cc32e07d76f08d",
+    "data/V3_code_lengths.csv": "adcaa3e0025d62bb4b3e24caa1f64fe4c945772de25f754cdbe9b179800d1a20",
+    "data/V3_join_coverage.csv": "ed02bdf6219f41e8502b879c4b9bc60d9a29b8d494a5c0de6d49842d692d11f7",
+    "data/V3_label_counts.csv": "2c533108dae1d1457a2aa7150fbe398efcbadbb2416a12e8ab7659d060883bca",
+    "data/V3_missing_rates.csv": "a7f36bd15d1a2895818c8c2267d15e0bae7a2152ba9b7a9e7e5e193dc93b22a9",
+    "data/V3_source_counts.csv": "9f604063f3ff0c47b057d0f6121ef38803774f246b052fa9587679b6a5c4e856",
+    "data/V3_token_lengths.csv": "1756995961ae550464c18ff6edef8b4091ef7a46cd7d746965cc32e07d76f08d"
+  }
+}

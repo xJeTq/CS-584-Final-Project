@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-26",
+  "lock_sha256": "ee63f36bc7a59d8816c1d81b4f9012de9cec3f4af4ed67b73c0b7de4cdbd94c2",
+  "manifest_sha256": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3",
+  "status": "complete",
+  "models": {
+    "token": {
+      "status": "complete",
+      "metric_evaluations": 1,
+      "model_sha256": "5bfd3a46eeb331fe6532755ad60c001863ecab41233633f13a10658e83e036bb",
+      "predictions_sha256": "2345427f72eae5bbf81eb494d95afd350457b19f92a625c32873445ad737836b"
+    },
+    "char": {
+      "status": "complete",
+      "metric_evaluations": 1,
+      "model_sha256": "1b44b1e274983eec2094d5f8448445c861aa498a12ff7ef3c0fea870ab1f82c5",
+      "predictions_sha256": "347eb2f01cf6cdce952186d56d62a5041f658e49d8f55837b316eb86d27e258d"
+    },
+    "char_neutralized": {
+      "status": "complete",
+      "metric_evaluations": 1,
+      "model_sha256": "91c7fa8ba37413cbeb5049128a4c565383ad7aa8afd39b9fbcdd75aa652f2473",
+      "predictions_sha256": "51f8ba6d55b5324a4f026ed0de5461a8681e1421e36fffab99101d0db875fe36"
+    }
+  },
+  "primary_model_selected_before_test": "char"
+}

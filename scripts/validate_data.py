@@ -8,6 +8,11 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.load_sban import normalized_hash, token_count
 R=Path(__file__).resolve().parents[1]
+version=json.loads((R/'data/DATA_VERSION.json').read_text())
+if version['version']=='model-input-v3':
+ from src.validate_current_data import validate
+ validate(R)
+ raise SystemExit(0)
 a=json.loads((R/'results/A_audit.json').read_text());ing=json.loads((R/'results/A_ingestion.json').read_text())
 df=pd.read_parquet(R/'data/sample.parquet');p=pd.read_parquet(R/'data/pilot.parquet');m=pd.read_csv(R/'data/split_manifest.csv')
 assert df.id.is_unique and m.id.is_unique and set(df.id)==set(m.id)

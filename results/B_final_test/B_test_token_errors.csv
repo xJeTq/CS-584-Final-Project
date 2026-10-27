@@ -1,0 +1,26 @@
+id,source_dataset,label,probability_malicious,prediction,error_type,confidence,code_excerpt,review_reason
+"[""ExeBench"",""1386947""]",ExeBench,0,0.7516900292031339,1,false_positive,0.7516900292031339,"uint LoadRawHeightValue(int3 coord)
+{
+    uint result = HeightsTileSet.Load(int4(coord, 0));
+    if (RawHeightMask != 0xffff)
+        result &= RawHeightMask;
+    return result;
+}",
+"[""MalwareBazzar"",""b257536df03f7f6341365c7c0dcde27d462afe16bd6ed503aac02bd87dec4a0f""]",MalwareBazzar,1,0.11767466501218088,0,false_negative,0.8823253349878191,"int main(void)
+{
+    // Your code here
+    return 0;
+}",
+"[""ExeBench"",""564954""]",ExeBench,0,0.69036753243288,1,false_positive,0.69036753243288,bool isEnd() { return isend; },
+"[""Sorel20m"",""d899a5f0642ee6cf843bdd919bc6b44815e3a59f29c0153ef59c7f50d0eb7a31""]",Sorel20m,1,0.14911105445575987,0,false_negative,0.8508889455442401,"void sub_405EA1()
+{
+  sub_404E81(byte_408398);
+}
+",
+"[""ExeBench"",""1755224""]",ExeBench,0,0.5151050487266714,1,false_positive,0.5151050487266714,"int main(void)
+{
+  test1();
+  test2();
+  test3();
+  return 0;
+}",

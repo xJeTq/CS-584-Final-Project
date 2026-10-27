@@ -1,0 +1,27 @@
+[
+  {
+    "model": "char",
+    "id": "[\"MalwareBazzar\",\"b257536df03f7f6341365c7c0dcde27d462afe16bd6ed503aac02bd87dec4a0f\"]",
+    "reason": "The cohort-positive sample is an empty main returning zero; negative signature fragments and the negative intercept dominate, and the snippet supplies no visible malicious behavior."
+  },
+  {
+    "model": "char",
+    "id": "[\"xLangKode\",\"sub275:3217855\"]",
+    "reason": "The template only prints a persistence message; print-related fragments and the negative intercept outweigh generic function-shape cues, producing a near-threshold FN against the source-cohort target."
+  },
+  {
+    "model": "token",
+    "id": "[\"ExeBench\",\"1386947\"]",
+    "reason": "Height-reader identifiers such as HeightsTileSet and RawHeightMask are OOV; positive weights on result and its bigrams outweigh ordinary punctuation, causing a cohort-label FP."
+  },
+  {
+    "model": "token",
+    "id": "[\"Sorel20m\",\"d899a5f0642ee6cf843bdd919bc6b44815e3a59f29c0153ef59c7f50d0eb7a31\"]",
+    "reason": "All three decompiler-style identifiers are OOV; void and call punctuation dominate this short external-call stub, producing a benign prediction despite its malware-source target."
+  },
+  {
+    "model": "token",
+    "id": "[\"ExeBench\",\"564954\"]",
+    "reason": "Both isEnd and isend are OOV; positive empty-parameter, bool and return features outweigh negative syntax features, so a simple flag accessor receives a cohort-label FP."
+  }
+]

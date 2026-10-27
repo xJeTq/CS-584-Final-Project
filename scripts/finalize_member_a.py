@@ -5,6 +5,9 @@ import pandas as pd
 import argparse
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--review-style',action='store_true');args=p.parse_args()
 r=Path(__file__).resolve().parents[1];o=r/'results';d=r/'data'
+if json.loads((d/'DATA_VERSION.json').read_text())['version']=='model-input-v3':
+    raise SystemExit('Legacy v2 finalizer: current v3 profiles are in results/data_v3. '
+                     'Use scripts/fix_duplicate_leakage.py --snapshot with a fresh --destination.')
 a=json.loads((o/'A_audit.json').read_text());ing=json.loads((o/'A_ingestion.json').read_text());df=pd.read_parquet(d/'sample.parquet')
 if args.review_style:
     review=pd.read_csv(o/'A_style_review.csv').fillna('')

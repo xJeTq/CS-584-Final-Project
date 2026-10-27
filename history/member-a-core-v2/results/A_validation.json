@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-26",
+  "python": "3.12.14",
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "scope": "Revised core: unit/integration tests plus checked-in real-data invariants; zero whitespace-normalized duplicates; numeric targets; representative provenance; row-stratified main splits; lengths/missingness; checksums",
+  "sample_rows": 13112,
+  "pilot_rows": 490,
+  "report_pages": 6,
+  "report_sha256": "81035e818d74f5dcc9a795132c593d83b3162321f1859a8de4bb052f57d9deb9",
+  "dependency_check": "pip check passed",
+  "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13",
+  "limitations": [
+    "Team schema review, notifications and scheduled freeze remain pending",
+    "B/C/D names and actual contribution details await confirmation",
+    "No GPU exposed; C compute/fallback decision pending",
+    "B/C/D experiments and independent team proofreading incomplete",
+    "Whitespace-only deduplication is not semantic deduplication"
+  ],
+  "member_a": "Anthony Curcio-Petraccoro",
+  "repeatability": "Independent second output tree reproduced sample.parquet, pilot.parquet and split_manifest.csv byte-for-byte"
+}

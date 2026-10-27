@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-26",
+  "scope": "B1-B5 experiments; B6 compilation tracked in report/B6_validation.json",
+  "status": "PASS",
+  "data_version": "model-input-v3",
+  "requirements": {
+    "B1": "PASS: shared preprocessing/metrics and pilot",
+    "B2": "PASS: frozen configurations; two one-pass test baselines",
+    "B3": "PASS: all 24 grouped five-fold settings and plot",
+    "B4": "PASS: seven sources, shared regex and locked neutralized retraining",
+    "B5": "PASS: 40 classified coefficients per model; five real FP/FN cases; confusion matrix"
+  },
+  "model_test_evaluation_counts": {
+    "token": 1,
+    "char": 1,
+    "char_neutralized": 1
+  },
+  "metrics_recomputed_from_saved_predictions": true,
+  "model_inference_repeated": false,
+  "primary_model_locked_before_test": "char",
+  "cv_group_crossings": 0,
+  "reports_unchanged": false,
+  "external_notifications_sent": false,
+  "git_commit_or_push_performed": false,
+  "formal_team_signoff_claimed": false,
+  "outside_experiment_scope": [
+    "B6 independently validated in report/B6_validation.json",
+    "Actual C/A notification and remote publication",
+    "Independent D gold annotation and cross-member proofreading"
+  ],
+  "optional_not_run": [
+    "Combined token+character features",
+    "Source-held-out model experiment"
+  ],
+  "lock_sha256": "ee63f36bc7a59d8816c1d81b4f9012de9cec3f4af4ed67b73c0b7de4cdbd94c2",
+  "ledger_sha256": "3f4a11403fbe699b52f1e6a842aadc3711cc77809844cc35526d9f5b93594685",
+  "deliverable_sha256": {
+    "results/B_baselines.csv": "a01346106d3b80d0a9f9d1eb833ca65da50c2fdd16c0d890fe214498cbe39e70",
+    "results/B_sensitivity.csv": "5c9d16565623ff74a01f2482b337672b9d7df2a6a1251e415c461e8981aae3ad",
+    "results/B_sensitivity.png": "99312adc21cad68a078d0b680563466e4b7d4b2ba187f74c535d56ed7a1d0dd6",
+    "results/B_shortcut.csv": "bb717dfd455611c9f5317d3efb60dce06c4c73999dc97bc6c3e7dc8491e904c9",
+    "results/B_per_source.csv": "7fe734a43c52d130a3818103411e81af862afb2e68973e8a48c1a0ef12c28340",
+    "results/B_coefficients.csv": "507f5807d3cff7a19c38ead010076d9d3b2945591320393b1659c4a80a6e32c6",
+    "results/B_coefficients_token.csv": "05b2ad38e5d5d7b4fe8e40ee9d4ce5fec773d7992f2b35cc9cbc0d172b1dac4b",
+    "results/B_coefficients_neutralized.csv": "fc2ab69c9a9e2882b202c38da913198057d855153798d24e76cbe334c2f725b2",
+    "results/B_error_examples.csv": "a8cacfc450f474fdf562746736fc4dbc5aa17161f877adb7539764b55473b083",
+    "results/B_confusion_matrix.png": "a7623b35b5a687052259c49ca8f5d447f4c49579af982f2b22390f6f737c5fe0",
+    "docs/B_ANALYSIS.md": "04199595a183dde659d0918a27355f44c8bda0dc79c5052d4f534357c172670d",
+    "docs/B_HANDOFF.md": "6bc034fae0ea88ebb62f5e405ebd751a240cee5c1f98bf410621c8a4e6206c66",
+    "docs/B_EXPERIMENT_CHECKLIST.md": "b79185242d26e93b5aa958f6615f5aa51737ab31dac386fbae252e2304a7103e"
+  },
+  "evaluated_source_snapshot": {
+    "path": "history/B_final_source/SNAPSHOT.json",
+    "sha256": "ff5dcbbd0a394cad6fe1723dd0b94df2bf765c708aef71ad8da0807abdf4d755",
+    "archived_inputs_verified": [
+      "scripts/finalize_b_experiments.py",
+      "src/train_baselines.py"
+    ]
+  }
+}

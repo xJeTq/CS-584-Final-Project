@@ -1,0 +1,16 @@
+{
+  "version": "member-a-core-v2",
+  "date": "2026-10-26",
+  "status": "technical validation passed; team freeze pending",
+  "supersedes_commit": "28ba42c",
+  "seed": 42,
+  "cap": 2000,
+  "label_mapping": {
+    "BENIGN": 0,
+    "MALICIOUS": 1
+  },
+  "rows": 13112,
+  "pilot_rows": 490,
+  "manifest_sha256": "ec92f7f78de0ff1fcaa33030f0e030073c2c73e99dceac222544e2b5c32630ca",
+  "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13"
+}

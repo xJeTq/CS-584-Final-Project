@@ -3,6 +3,9 @@ from pathlib import Path
 import json
 import pandas as pd
 R=Path(__file__).resolve().parents[1];S=R/'report/sections';D=R/'data';O=R/'results'
+if json.loads((D/'DATA_VERSION.json').read_text())['version']=='model-input-v3':
+    raise SystemExit('Legacy v2 report renderer: v3 requires the corrected profiles. '
+                     'Report updates are deferred; this command would restore stale v2 statements.')
 a=json.loads((O/'A_audit.json').read_text());ing=json.loads((O/'A_ingestion.json').read_text())
 c=pd.read_csv(O/'A_source_counts.csv').set_index('source_dataset');miss=pd.read_csv(O/'A_missing_rates.csv').set_index('source_dataset');chars=pd.read_csv(O/'A_code_lengths.csv').set_index('label');tokens=pd.read_csv(O/'A_token_lengths.csv').set_index('label');join=pd.read_csv(O/'A_join_coverage.csv').set_index('source_dataset')
 labels=pd.read_csv(O/'A_label_counts.csv').set_index('label')['count'].to_dict()

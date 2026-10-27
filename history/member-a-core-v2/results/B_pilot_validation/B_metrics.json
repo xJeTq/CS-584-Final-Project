@@ -1,0 +1,50 @@
+{
+  "token": {
+    "n_samples": 43,
+    "accuracy": 0.9767441860465116,
+    "macro_f1": 0.9754145225843339,
+    "auroc": 1.0,
+    "confusion_matrix": [
+      [
+        16,
+        1
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "benign_precision": 1.0,
+    "benign_recall": 0.9411764705882353,
+    "benign_f1": 0.9696969696969697,
+    "benign_support": 17,
+    "malicious_precision": 0.9629629629629629,
+    "malicious_recall": 1.0,
+    "malicious_f1": 0.9811320754716981,
+    "malicious_support": 26
+  },
+  "char": {
+    "n_samples": 43,
+    "accuracy": 0.9767441860465116,
+    "macro_f1": 0.9754145225843339,
+    "auroc": 1.0,
+    "confusion_matrix": [
+      [
+        16,
+        1
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "benign_precision": 1.0,
+    "benign_recall": 0.9411764705882353,
+    "benign_f1": 0.9696969696969697,
+    "benign_support": 17,
+    "malicious_precision": 0.9629629629629629,
+    "malicious_recall": 1.0,
+    "malicious_f1": 0.9811320754716981,
+    "malicious_support": 26
+  }
+}

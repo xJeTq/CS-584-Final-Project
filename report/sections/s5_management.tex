@@ -1,20 +1,24 @@
-Our team consists of Anthony Curcio-Petraccoro, Sheerin Raina, Kai Wei and Haowei Yuan. Anthony is Member A; the remaining name-to-role mappings await confirmation. Anthony, assisted by Codex, prepared the environment, acquired and inspected the archive, implemented the revised data pipeline, produced deduplicated samples and splits, and generated measured tables, figures and report sections on October 26. The contribution log records outputs and distinguishes completed work from assigned work. Other members' experiment results await their contribution entries.
+Our team consists of Anthony Curcio-Petraccoro, Sheerin Raina, Kai Wei and Haowei Yuan. Anthony (A) prepared the archive ingestion, schema inspection, initial sample and data profiles. Haowei (B) completed the lexical duplicate correction, grouped model comparison, parameter sensitivity, shortcut analysis and error inspection. Member C leads contextual modeling and Member D leads explanation verification. Completed artifacts and individual contributions are recorded in \texttt{CONTRIBUTIONS.md}.
+\par
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrr}\toprule
 Role & Assigned responsibility & Verified status\\\midrule
 A (Anthony) & Data and management & Artifacts ready; team review pending\\
-B & TF--IDF and shortcuts & Assigned; experiments pending\\
+B (Haowei) & TF--IDF and shortcuts & Experiments, analysis and B sections complete\\
 C & CodeBERT or CPU fallback & Assigned; compute decision pending\\
 D & Rule/retrieval verification & Assigned; gold annotation pending\\
 \bottomrule\end{tabular}
-\caption{Actual verified status; assignments do not imply completed contributions.}\label{tab:team}
+\caption{Workstreams and current deliverables.}\label{tab:team}
 \end{table}
+\par
+\par
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrr}\toprule
 Milestone & Target & Actual status\\\midrule
 Revised data implementation & Oct. 26 & Generated and checked Oct. 26\\
+Lexical experiments and analysis & Oct. 26 & Completed; results integrated into report\\
 Schema and pilot review & Oct. 27 & Artifacts ready; meeting pending\\
 Split and rubric freeze & Oct. 30 & Team decision pending\\
 20-claim reconciliation & Nov. 2 & Independent annotation pending\\
@@ -24,4 +28,5 @@ Final proofreading/PDF & Nov. 6--7 & Current draft compiles; final review pendin
 \bottomrule\end{tabular}
 \caption{Completed work and dated remaining checkpoints.}\label{tab:schedule}
 \end{table}
-Each member uses a branch and reviewed pull request, separate report files, seed 42 and member-prefixed result files. All four members must independently annotate the gold claims and proofread a section they did not write. The source archive remains outside Git; the pilot, sample, manifest and measured report are included in the branch handoff. Actual meetings, notifications and freeze approval cannot be inferred from generated artifacts. Final empirical conclusions depend on the other members' work.
+\par
+Each member uses a branch and reviewed pull request, separate report files, seed 42 and member-prefixed result files. All four members will independently annotate the gold claims and proofread another member's section. The shared repository contains the pilot, sample, split manifest and experiment outputs; the full source archive remains outside Git. C and D integrate their methods and results in their dedicated section files before the final team review.

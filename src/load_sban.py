@@ -92,14 +92,15 @@ def sample_sources(df, cap=2000, seed=SEED):
 
 
 def make_splits(df, benign, malware, seed=SEED):
-    groups = df[['code_hash', 'label']].drop_duplicates()
-    if groups.code_hash.duplicated().any():
+    group_column = 'split_group' if 'split_group' in df else 'code_hash'
+    groups = df[[group_column, 'label']].rename(columns={group_column: 'group_hash'}).drop_duplicates()
+    if groups.group_hash.duplicated().any():
         raise ValueError('Normalized duplicate group has conflicting labels')
-    groups = groups.sort_values('code_hash')
+    groups = groups.sort_values('group_hash')
     mapping = {}
     try:
         for label, part in groups.groupby('label'):
-            train, rest = train_test_split(part.code_hash.tolist(), test_size=.2, random_state=seed)
+            train, rest = train_test_split(part.group_hash.tolist(), test_size=.2, random_state=seed)
             val, test = train_test_split(rest, test_size=.5, random_state=seed)
             mapping.update({h: s for s, hs in [('train', train), ('validation', val), ('test', test)] for h in hs})
         for source, label in ((benign, 0), (malware, 1)):
@@ -107,24 +108,27 @@ def make_splits(df, benign, malware, seed=SEED):
             if part.empty or set(part.label) != {label}:
                 raise ValueError(f'Held-out source {source!r} must exist and have label {label}')
         touched = df.source_memberships.map(lambda x: bool(set(json.loads(x)) & {benign, malware})) if 'source_memberships' in df else df.source_dataset.isin([benign, malware])
-        held = set(df.loc[touched, 'code_hash'])
+        held = set(df.loc[touched, group_column])
         held_mapping = {h: 'test' for h in held}
-        for label, part in groups[~groups.code_hash.isin(held)].groupby('label'):
-            train, val = train_test_split(part.code_hash.tolist(), test_size=1/9, random_state=seed)
+        for label, part in groups[~groups.group_hash.isin(held)].groupby('label'):
+            train, val = train_test_split(part.group_hash.tolist(), test_size=1/9, random_state=seed)
             held_mapping.update({h: s for s, hs in [('train', train), ('validation', val)] for h in hs})
-        if set(groups[~groups.code_hash.isin(held)].label) != {0, 1}:
+        if set(groups[~groups.group_hash.isin(held)].label) != {0, 1}:
             raise ValueError('Held-out experiment leaves no training groups for one class')
     except ValueError as exc:
         raise ValueError(f'Cannot create reviewed splits: {exc}') from exc
     out = df[['id', 'source_dataset', 'label', 'label_name', 'code_hash']].copy()
     if 'source_memberships' in df:
         out['source_memberships'] = df.source_memberships
-    out['split'] = out.code_hash.map(mapping)
-    out['held_out_split'] = out.code_hash.map(held_mapping)
+    for column in ('lexical_hash', 'split_group'):
+        if column in df:
+            out[column] = df[column]
+    out['split'] = df[group_column].map(mapping)
+    out['held_out_split'] = df[group_column].map(held_mapping)
     return out
 
 
-def profile(df, results):
+def profile(df, results, write_style_review=True):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -142,15 +146,20 @@ def profile(df, results):
         ax.hist(part.code.str.len(), bins=30, alpha=.5, label=label)
     ax.set(xlabel='Code length (characters)', ylabel='Samples'); ax.legend(); fig.tight_layout()
     fig.savefig(results / 'A_code_lengths.png'); plt.close(fig)
-    review = sample_sources(df, cap=10)[['id', 'source_dataset', 'code']].copy()
-    review['style_assessment'] = ''; review['notes'] = ''
-    review.to_csv(results / 'A_style_review.csv', index=False)
+    if write_style_review:
+        review = sample_sources(df, cap=10)[['id', 'source_dataset', 'code']].copy()
+        review['style_assessment'] = ''; review['notes'] = ''
+        review.to_csv(results / 'A_style_review.csv', index=False)
 
 
 def run(input_path, output, results, benign, malware, cap=2000, seed=SEED, overwrite=False):
     if cap < 1:
         raise ValueError('cap must be positive')
     output, results = Path(output), Path(results)
+    version_file = output / 'DATA_VERSION.json'
+    if version_file.exists() and json.loads(version_file.read_text()).get('version') == 'model-input-v3':
+        raise ValueError('This is the legacy whitespace-stage loader; do not overwrite corrected v3 '
+                         'data. Use a fresh output directory, then the leakage-correction stage.')
     artifacts = [output / n for n in ['sample.parquet', 'pilot.parquet', 'split_manifest.csv']] + [results / n for n in ['A_audit.json','A_source_counts.csv','A_label_counts.csv','A_code_lengths.csv','A_missing_rates.csv','A_label_distribution.png','A_code_lengths.png','A_style_review.csv','A_token_lengths.csv','A_duplicate_exclusions.csv','A_duplicates_per_source.csv','A_empty_code_exclusions.csv']]
     if not overwrite and any(p.exists() for p in artifacts):
         raise FileExistsError('Output exists; review before using --overwrite')

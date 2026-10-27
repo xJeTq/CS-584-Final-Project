@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 .pytest_cache/
+/artifacts/B_models/
 data/raw/
 data/*.parquet
 report/*.aux

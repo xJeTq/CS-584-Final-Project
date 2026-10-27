@@ -1,4 +1,9 @@
 \subsection{Malware classification}
-Given source code $x_i$, predict $y_i\in\{\mathrm{BENIGN},\mathrm{MALICIOUS}\}$. Only code is an input to the classifier. Macro-F1 is the proposed primary metric; accuracy, AUROC and per-class precision and recall complement it. Member B will document final metric and class-weight choices.
+Given a source-code snippet $x_i$, predict the dataset target $y_i\in\{0,1\}$, where 0 denotes BENIGN and 1 denotes MALICIOUS. Targets follow the SBAN source cohorts. For a fitted TF--IDF transformation $\phi$ and logistic-regression parameters $(w,b)$, our classifier is
+\begin{equation}
+ p_i=\sigma\!\left(w^\top\phi(x_i)+b\right),\qquad
+ \widehat y_i=\mathbf{1}[p_i\geq 0.5].
+\end{equation}
+Only code enters the classifier. Macro-F1, the mean of the two class-wise F1 scores, is the primary selection metric; accuracy, AUROC, per-class precision/recall/F1 and confusion matrices provide complementary views. We compared unweighted and balanced class weights in training-only cross-validation. Unweighted L2 logistic regression was selected for both representations because it achieved the highest mean CV macro-F1, despite a training-cohort ratio of approximately 2.12 malicious samples per benign sample.
 \subsection{Claim verification}
 For each explanation claim $c_{ij}$, a verifier examines $x_i$ and candidate evidence and assigns supported, partially supported, unsupported, or insufficient evidence. Member D will formalize the rubric and annotation rules before collecting gold labels.

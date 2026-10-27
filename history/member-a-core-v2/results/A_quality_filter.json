@@ -1,0 +1,6 @@
+{
+  "kept_rows": 14000,
+  "excluded_rows": 0,
+  "excluded_ids": [],
+  "reason": "xLangKode sub300 has doubly escaped line breaks and damaged quote representation; excluded as a whole release, not repaired. Original selected records remain in index.jsonl. Other seven-source coverage preserved via sub275."
+}

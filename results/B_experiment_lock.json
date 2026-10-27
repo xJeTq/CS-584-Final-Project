@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-26",
+  "scope": "B local final experiment freeze",
+  "authorization": "User requested completion of remaining B experiments and analysis in this chat.",
+  "formal_team_signoff_claimed": false,
+  "data_version": "model-input-v3",
+  "seed": 42,
+  "threshold": 0.5,
+  "primary_model": "char",
+  "selection_rule": "Each family: highest mean grouped training-CV macro-F1; primary family: highest validation macro-F1; no test-based selection.",
+  "training_rows": 9964,
+  "validation_rows": 1279,
+  "test_rows": 1263,
+  "train_plus_validation_refit": false,
+  "input_sha256": {
+    "data/sample.parquet": "8b922414a35663e0cf338480deb9e5ddc1520ec499749d845129ad05b16a7f9e",
+    "data/split_manifest.csv": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3",
+    "data/DATA_VERSION.json": "aabcdd1eef975b5ac4131c63de609620fe4f97e91105aa0fe88d121f5ff4dc88",
+    "results/B_tune_validation/B_selection.json": "f22254c6f9493cb1700a9c9a9a50dab25d50a509f1aba77040af737659f86798",
+    "results/B_baselines_validation/B_metrics.json": "cdc32945eff3396b6888da8af2a328baa523b2c538fdd67f867480c827256b99",
+    "results/B_tune_validation/B_cv_manifest.csv": "502f64932f29a967fb41b835f625d993ec957c2481fa4b1d29c429d9aecde885",
+    "scripts/finalize_b_experiments.py": "1839fcf39bec95b32aa677c6829a111d9161d57984d2b21e4dfa6e610071152f",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/eval.py": "102aa11226d3e8255806b3dcaec6a18483c9193753451f4c187c6041e2347da3",
+    "src/features.py": "60632f0ef880238c452b1509adfb710b0024992731ca9d1e55b99f6cf7dd829a",
+    "src/filter_quality.py": "a8c4e9bf0ee6885001a316ecbf1a798edaa684a4ec43affcd6168b097c83c090",
+    "src/ingest_archive.py": "f18e2e5bbd0766db3545bd997f1514f13385ac4c3107edb22501e24d0088d07d",
+    "src/load_sban.py": "57c322bca49facba533a1cd49bb95ddc6fc6157040d0810d0961703660bc8bc1",
+    "src/normalize.py": "182f5fa696e0f9cbc6bc512d02cfca1bb6731e8a2fe071650c13803e261a4ccb",
+    "src/prepare_splits.py": "a4b3c8b4f123e9964a1c5212903989079371e9827983892fc66abe23bc92c2c7",
+    "src/train_baselines.py": "e22833a2329613cf155dafefdc5fb5e4a8a7e60138c57f4ee1aaabf23262baca",
+    "src/validate_current_data.py": "e3de4541d9921b2c508036f14585efaba63097c28bb9a4eb6e84b9b370f13945"
+  },
+  "models": {
+    "token": {
+      "path": "artifacts/B_models/token.joblib",
+      "sha256": "5bfd3a46eeb331fe6532755ad60c001863ecab41233633f13a10658e83e036bb",
+      "feature_kind": "token",
+      "neutralized": false,
+      "config": {
+        "C": 10.0,
+        "class_weight": null,
+        "penalty": "l2"
+      },
+      "n_features": 52947,
+      "fit_seconds": 1.5312150409445167,
+      "validation_metrics": {
+        "n_samples": 1279,
+        "accuracy": 0.9945269741985927,
+        "macro_f1": 0.9936470429621114,
+        "auroc": 0.9999146757679181,
+        "confusion_matrix": [
+          [
+            398,
+            2
+          ],
+          [
+            5,
+            874
+          ]
+        ],
+        "benign_precision": 0.9875930521091811,
+        "benign_recall": 0.995,
+        "benign_f1": 0.9912826899128269,
+        "benign_support": 400,
+        "malicious_precision": 0.997716894977169,
+        "malicious_recall": 0.9943117178612059,
+        "malicious_f1": 0.996011396011396,
+        "malicious_support": 879
+      }
+    },
+    "char": {
+      "path": "artifacts/B_models/char.joblib",
+      "sha256": "1b44b1e274983eec2094d5f8448445c861aa498a12ff7ef3c0fea870ab1f82c5",
+      "feature_kind": "char",
+      "neutralized": false,
+      "config": {
+        "C": 10.0,
+        "class_weight": null,
+        "penalty": "l2"
+      },
+      "n_features": 100000,
+      "fit_seconds": 4.9299154579639435,
+      "validation_metrics": {
+        "n_samples": 1279,
+        "accuracy": 0.9984362783424551,
+        "macro_f1": 0.9981811717861206,
+        "auroc": 0.9999516496018203,
+        "confusion_matrix": [
+          [
+            399,
+            1
+          ],
+          [
+            1,
+            878
+          ]
+        ],
+        "benign_precision": 0.9975,
+        "benign_recall": 0.9975,
+        "benign_f1": 0.9975,
+        "benign_support": 400,
+        "malicious_precision": 0.9988623435722411,
+        "malicious_recall": 0.9988623435722411,
+        "malicious_f1": 0.9988623435722411,
+        "malicious_support": 879
+      }
+    },
+    "char_neutralized": {
+      "path": "artifacts/B_models/char_neutralized.joblib",
+      "sha256": "91c7fa8ba37413cbeb5049128a4c565383ad7aa8afd39b9fbcdd75aa652f2473",
+      "feature_kind": "char",
+      "neutralized": true,
+      "config": {
+        "C": 10.0,
+        "class_weight": null,
+        "penalty": "l2"
+      },
+      "n_features": 100000,
+      "fit_seconds": 5.413583708927035,
+      "validation_metrics": {
+        "n_samples": 1279,
+        "accuracy": 0.9976544175136826,
+        "macro_f1": 0.9972736128786086,
+        "auroc": 0.9999601820250285,
+        "confusion_matrix": [
+          [
+            399,
+            1
+          ],
+          [
+            2,
+            877
+          ]
+        ],
+        "benign_precision": 0.9950124688279302,
+        "benign_recall": 0.9975,
+        "benign_f1": 0.9962546816479401,
+        "benign_support": 400,
+        "malicious_precision": 0.9988610478359908,
+        "malicious_recall": 0.9977246871444824,
+        "malicious_f1": 0.9982925441092771,
+        "malicious_support": 879
+      }
+    }
+  },
+  "error_sampling_rule": "Use primary-model test errors, alternating FP/FN by confidence; supplement with distinct token-model test errors, then validation errors if necessary; annotate model/partition for every example.",
+  "test_evaluated": false
+}

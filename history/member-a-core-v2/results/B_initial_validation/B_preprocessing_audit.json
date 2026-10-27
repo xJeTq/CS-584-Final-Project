@@ -1,0 +1,38 @@
+{
+  "manifest_sha256": "ec92f7f78de0ff1fcaa33030f0e030073c2c73e99dceac222544e2b5c32630ca",
+  "predictions": "results/B_initial_validation/B_validation_best_predictions.csv",
+  "predictions_sha256": "6e984b7ce2d668582a06543861b4b7f3f565f5d1de61c5e4ff5ebe9e049143eb",
+  "train_rows": 10489,
+  "validation_rows": 1311,
+  "redundant_normalized_train_rows": 489,
+  "conflicting_normalized_train_groups": 0,
+  "normalized_validation_overlap_rows": 61,
+  "normalized_validation_overlap_rate": 0.04652936689549962,
+  "overlapping_validation_rows_without_same_label_in_train": 0,
+  "nonoverlap_validation_metrics": {
+    "n_samples": 1250,
+    "accuracy": 0.9976,
+    "macro_f1": 0.9972444685461596,
+    "auroc": 0.9999058823529412,
+    "confusion_matrix": [
+      [
+        399,
+        1
+      ],
+      [
+        2,
+        848
+      ]
+    ],
+    "benign_precision": 0.9950124688279302,
+    "benign_recall": 0.9975,
+    "benign_f1": 0.9962546816479401,
+    "benign_support": 400,
+    "malicious_precision": 0.9988221436984688,
+    "malicious_recall": 0.9976470588235294,
+    "malicious_f1": 0.998234255444379,
+    "malicious_support": 850
+  },
+  "test_evaluated": false,
+  "limitations": "Exact B-normalized input equality only; near duplicates remain. Excluding validation overlap diagnostically does not change the official split or remove equivalent rows from CV folds. Source/style confounding remains."
+}

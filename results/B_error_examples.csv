@@ -1,0 +1,31 @@
+example,id,source_dataset,label,probability_malicious,prediction,confidence,model,partition,error_type,code_excerpt,review_reason,top_malicious_contributions,top_benign_contributions,intercept,reconstructed_logit,oov_identifiers,label_scope,review_method
+1,"[""MalwareBazzar"",""b257536df03f7f6341365c7c0dcde27d462afe16bd6ed503aac02bd87dec4a0f""]",MalwareBazzar,1,0.1699261757510712,0,0.8300738242489288,char,test,false_negative,"int main(void)
+{
+    // Your code here
+    return 0;
+}","The cohort-positive sample is an empty main returning zero; negative signature fragments and the negative intercept dominate, and the snippet supplies no visible malicious behavior.","[[""n 0; "", 0.10056977029714119], [""rn 0;"", 0.0960607236917174], [""n 0;"", 0.09602176849891071], ["" 0; }"", 0.09495204948761585], [""urn 0"", 0.0922239668188959]]","[[""id) {"", -0.26733196930797476], [""id) "", -0.25318376539838466], [""oid) "", -0.2500097388472398], [""d) { "", -0.22794639899572855], [""d) {"", -0.22636144621861978]]",-1.5338024431263924,-1.5861505592693703,[],SBAN source-cohort target; actual snippet maliciousness is not adjudicated,Codex-assisted inspection of complete raw snippet and locked-model linear contributions
+2,"[""xLangKode"",""sub275:3217855""]",xLangKode,1,0.4734447063606767,0,0.5265552936393233,char,test,false_negative,"// Persistence
+void persist() {
+    // Simulate persistence
+    printf(""Persistence achieved.\n"");
+}
+
+// Main function
+int main() {
+    // Persist
+    persist();
+    return 0;
+}","The template only prints a persistence message; print-related fragments and the negative intercept outweigh generic function-shape cues, producing a near-threshold FN against the source-cohort target.","[[""() {"", 0.1377949771531798], [""() { "", 0.13772230415471284], [""() "", 0.13016138407103048], [""ersi"", 0.10092511964733679], [""rsi"", 0.09314663683951785]]","[[""ist"", -0.057057109751182326], [""pri"", -0.05307515849762225], [""prin"", -0.047075770052539496], [""print"", -0.04702978103789817], ["" pr"", -0.04552526900722118]]",-1.5338024431263924,-0.10632121783917503,[],SBAN source-cohort target; actual snippet maliciousness is not adjudicated,Codex-assisted inspection of complete raw snippet and locked-model linear contributions
+3,"[""ExeBench"",""1386947""]",ExeBench,0,0.7516900292031339,1,0.7516900292031339,token,test,false_positive,"uint LoadRawHeightValue(int3 coord)
+{
+    uint result = HeightsTileSet.Load(int4(coord, 0));
+    if (RawHeightMask != 0xffff)
+        result &= RawHeightMask;
+    return result;
+}","Height-reader identifiers such as HeightsTileSet and RawHeightMask are OOV; positive weights on result and its bigrams outweigh ordinary punctuation, causing a cohort-label FP.","[[""result"", 0.8863763914457102], [""result ;"", 0.38130792400474933], ["", 0"", 0.35400400851479125], [""return result"", 0.2612733168675673], [""result ="", 0.22046625162693603]]","[["") )"", -0.24507437742535165], ["","", -0.19471261348145955], [""uint"", -0.16629174629681534], [""("", -0.142826526713943], ["")"", -0.14279759240134912]]",-0.020952864311806166,1.1076461958076003,"[""HeightsTileSet"", ""LoadRawHeightValue"", ""RawHeightMask"", ""coord"", ""int3"", ""int4""]",SBAN source-cohort target; actual snippet maliciousness is not adjudicated,Codex-assisted inspection of complete raw snippet and locked-model linear contributions
+4,"[""Sorel20m"",""d899a5f0642ee6cf843bdd919bc6b44815e3a59f29c0153ef59c7f50d0eb7a31""]",Sorel20m,1,0.1491110544557598,0,0.8508889455442402,token,test,false_negative,"void sub_405EA1()
+{
+  sub_404E81(byte_408398);
+}
+","All three decompiler-style identifiers are OOV; void and call punctuation dominate this short external-call stub, producing a benign prediction despite its malware-source target.","[[""( )"", 2.2009535266841547]]","[[""void"", -1.3285784200325281], [""("", -0.6359786607391802], ["")"", -0.6358498218897295], ["";"", -0.33569207549779234], [""; }"", -0.2685110973921903]]",-0.020952864311806166,-1.7415902610433271,"[""byte_408398"", ""sub_404E81"", ""sub_405EA1""]",SBAN source-cohort target; actual snippet maliciousness is not adjudicated,Codex-assisted inspection of complete raw snippet and locked-model linear contributions
+5,"[""ExeBench"",""564954""]",ExeBench,0,0.69036753243288,1,0.69036753243288,token,test,false_positive,bool isEnd() { return isend; },"Both isEnd and isend are OOV; positive empty-parameter, bool and return features outweigh negative syntax features, so a simple flag accessor receives a cohort-label FP.","[[""( )"", 1.6969787816346695], [""bool"", 0.5530168745424803], [""return"", 0.4634058181420217]]","[[""{ return"", -0.43954891184911593], [""("", -0.2896098750153284], ["")"", -0.2895512048029613], ["";"", -0.25882524753711234], [""; }"", -0.2070273824752645]]",-0.020952864311806166,0.8018381058604357,"[""isEnd"", ""isend""]",SBAN source-cohort target; actual snippet maliciousness is not adjudicated,Codex-assisted inspection of complete raw snippet and locked-model linear contributions

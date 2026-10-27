@@ -1,0 +1,18 @@
+id,source_dataset,label,probability_malicious,prediction,error_type,confidence,code_excerpt,review_reason
+"[""MalwareBazzar"",""b257536df03f7f6341365c7c0dcde27d462afe16bd6ed503aac02bd87dec4a0f""]",MalwareBazzar,1,0.1908418739422203,0,false_negative,0.8091581260577797,"int main(void)
+{
+    // Your code here
+    return 0;
+}",
+"[""xLangKode"",""sub275:3217855""]",xLangKode,1,0.40807420955356327,0,false_negative,0.5919257904464368,"// Persistence
+void persist() {
+    // Simulate persistence
+    printf(""Persistence achieved.\n"");
+}
+
+// Main function
+int main() {
+    // Persist
+    persist();
+    return 0;
+}",

@@ -1,5 +1,10 @@
 # Revised Member A compliance checklist
 
+Historical v2 checklist. The user authorized the model-input-v3 leakage correction
+on October 26; see `docs/DATA_CHANGELOG.md` and `data/DATA_VERSION.json` for current
+counts, grouped partitions/CV and validation. A's reported whitespace-stage
+results below remain a record of that earlier delivery, not v3 dataset statistics.
+
 Basis: the latest attached **Midterm Execution Plan: Members A–D (core scope)** and the Candidate Project 4 malware writeup. This distinguishes verified technical delivery from actual team events. It does not certify a completed team project or guarantee absence of all defects.
 
 | Requirement | Delivered evidence / status |

@@ -1,16 +1,24 @@
 {
-  "version": "member-a-core-v2",
+  "version": "model-input-v3",
   "date": "2026-10-26",
-  "status": "technical validation passed; team freeze pending",
-  "supersedes_commit": "28ba42c",
+  "status": "duplicate leakage corrected; team review pending",
+  "previous_version": "member-a-core-v2",
+  "snapshot": "history/member-a-core-v2",
   "seed": 42,
   "cap": 2000,
   "label_mapping": {
     "BENIGN": 0,
     "MALICIOUS": 1
   },
-  "rows": 13112,
+  "rows": 12506,
   "pilot_rows": 490,
-  "manifest_sha256": "ec92f7f78de0ff1fcaa33030f0e030073c2c73e99dceac222544e2b5c32630ca",
-  "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13"
+  "manifest_sha256": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3",
+  "archive_sha256": "51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13",
+  "audit": "results/data_v3/D_repair.json",
+  "profiles": "results/data_v3",
+  "deduplication": "SHA-256 of comment-free C/C++ token sequences; literals preserved",
+  "split_group": "SHA-256 of neutralized comment-free token sequences",
+  "split_policy": "Preserve existing holdout groups: validation > test > train; seed-42 representatives",
+  "cv_policy": "StratifiedGroupKFold, 5 folds, seed 42, split_group",
+  "formal_team_freeze_recorded": false
 }

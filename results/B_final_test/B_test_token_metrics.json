@@ -1,0 +1,24 @@
+{
+  "n_samples": 1263,
+  "accuracy": 0.9944576405384006,
+  "macro_f1": 0.9936014764153503,
+  "auroc": 0.9998493626882966,
+  "confusion_matrix": [
+    [
+      397,
+      3
+    ],
+    [
+      4,
+      859
+    ]
+  ],
+  "benign_precision": 0.9900249376558603,
+  "benign_recall": 0.9925,
+  "benign_f1": 0.9912609238451935,
+  "benign_support": 400,
+  "malicious_precision": 0.9965197215777262,
+  "malicious_recall": 0.9953650057937428,
+  "malicious_f1": 0.9959420289855072,
+  "malicious_support": 863
+}
