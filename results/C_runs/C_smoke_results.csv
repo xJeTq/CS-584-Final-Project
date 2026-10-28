@@ -1,0 +1,2 @@
+run,model,view,partition,max_length,truncation,lr,epochs_max,best_epoch,effective_batch,train_rows,seed,train_runtime_s,eval_runtime_s,checkpoint,n_samples,accuracy,macro_f1,auroc,benign_precision,benign_recall,benign_f1,benign_support,malicious_precision,malicious_recall,malicious_f1,malicious_support,tn,fp,fn,tp
+C_smoke,CodeBERT,normalized,validation,512,head,2e-05,1,1.0,8,300,42,20.2,0.5,artifacts/C_models/C_smoke/best,54,0.6851851851851852,0.4065934065934066,0.9507154213036566,0.0,0.0,0.0,17,0.6851851851851852,1.0,0.8131868131868132,37,0,17,0,37
