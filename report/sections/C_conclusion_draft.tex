@@ -1,0 +1,7 @@
+% Member C draft for s6_conclusion.tex. Add D's sentences, then paste over the body of
+% s6_conclusion.tex (shared file; coordinate with A first).
+On the corrected SBAN subset, both classifier families separate the benign and malicious cohorts almost perfectly. Character TF--IDF with logistic regression and fine-tuned CodeBERT both reach 0.9982 test macro-F1, each with two false negatives among 1,263 test snippets, so the contextual model does not improve on a far cheaper lexical baseline. Our controls suggest why scores are this high. Decompiler naming conventions, formatting and generated templates differ by source. The retrained lexical model is unaffected by name replacement, while CodeBERT's false negatives rise from 2 to 15 when the same names are removed from its input. Shortening the context window to 256 tokens costs only two validation errors, which also points to cues that appear early in a snippet. Because labels mark the source collection rather than adjudicated behavior, these results measure cohort separation, not behavioral malware detection.
+
+\textbf{[C-FILL from D: two or three sentences on claim-verification results and what they say about explanation grounding.]}
+
+The main limitations are cohort-level labels, a single seed, a 5,000-snippet training subsample for CodeBERT, and a pretraining corpus without C. The most informative next steps are a source-held-out evaluation using the manifest's \texttt{held\_out\_split} column, which tests whether models transfer to unseen collections, and the remaining items in Section~4.5.

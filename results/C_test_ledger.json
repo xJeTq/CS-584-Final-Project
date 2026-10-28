@@ -1,0 +1,10 @@
+{
+  "evaluations": {
+    "C_main_L512|normalized": {
+      "manifest_sha256": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3"
+    },
+    "C_main_L512|neutralized": {
+      "manifest_sha256": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3"
+    }
+  }
+}
