@@ -19,7 +19,8 @@ int main() {
     return 0;
 }
 ```
-Reason: ____
+Reason 1: Clean printf/main style looks like CodeNet to TF-IDF; CodeBERT likely keyed on the word "persistence".
+
 
 ## ["Sorel20m","c7f5ece87d784440a215094a0a375f9c7242759fa37ab6d5411c3cffad267274"] (Sorel20m); true label MALICIOUS
 - TF-IDF (char): MALICIOUS, p(malicious)=0.895
@@ -30,4 +31,4 @@ int main()
   return __main();
 }
 ```
-Reason: ____
+Reason 2: Two-line stub with no behavior; TF-IDF likely used decompiler formatting and __main; malicious label comes only from the Sorel20m source.
