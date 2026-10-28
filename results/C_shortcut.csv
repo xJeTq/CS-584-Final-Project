@@ -1,0 +1,3 @@
+model,protocol,original_macro_f1,neutralized_macro_f1,delta_macro_f1
+Character TF--IDF + LR,retrained on neutralized code,0.9981730708032704,0.9981730708032704,0.0
+CodeBERT,"same checkpoint, neutralized test input",0.9981730708032704,0.9864141444926908,-0.01175892631057962
