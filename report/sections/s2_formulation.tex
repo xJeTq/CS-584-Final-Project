@@ -6,4 +6,13 @@ Given a source-code snippet $x_i$, predict the dataset target $y_i\in\{0,1\}$, w
 \end{equation}
 Only code enters the classifier. Macro-F1, the mean of the two class-wise F1 scores, is the primary selection metric; accuracy, AUROC, per-class precision/recall/F1 and confusion matrices provide complementary views. We compared unweighted and balanced class weights in training-only cross-validation. Unweighted L2 logistic regression was selected for both representations because it achieved the highest mean CV macro-F1, despite a training-cohort ratio of approximately 2.12 malicious samples per benign sample.
 \subsection{Claim verification}
-For each explanation claim $c_{ij}$, a verifier examines $x_i$ and candidate evidence and assigns supported, partially supported, unsupported, or insufficient evidence. Member D will formalize the rubric and annotation rules before collecting gold labels.
+For explanation $r_i$ accompanying snippet $x_i$, let $c_{ij}$ be its $j$th
+claim and let $E_{ij}$ be the supporting or contradicting lines in the original
+snippet. We assign one of four labels. \emph{Supported} means the visible code
+establishes every material part of the claim. \emph{Partially Supported} means
+at least one material part is established and another is contradicted or
+unresolved. \emph{Unsupported} means the visible code contradicts the claim
+or lacks a specific operation asserted to occur directly in the snippet, with
+no material part supported. \emph{Insufficient Evidence} means the claim
+requires missing context, such as an external function body or runtime state.
+We record original, one-based line numbers and note any missing context.

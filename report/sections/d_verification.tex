@@ -1,1 +1,24 @@
-Member D owns the four-label rubric, sentence/regex claim extraction, rule-based line matcher and TF--IDF cosine retrieval of the top three candidate lines. The core gold set contains 20 claims from at least 10 explanations, independently labeled by all four members and reconciled before evaluation. Raw agreement, label accuracy, annotated-line retrieval coverage, evidence-presence rates on at least 100 malware samples, and three to four case studies remain outstanding. The LLM verifier, NLI model and optional kappa are future work in Section 4.5.
+We selected 20 verbatim claims from 16 distinct pilot snippets from Dike
+and MalwareBazzar. The set mixes concrete claims about visible operations
+with claims about purpose and behavior. Evaluating individual claims lets us
+cite the smallest relevant set of original source lines and distinguish
+supported parts of compound statements. We documented the four labels in an
+annotation rubric and recorded one pilot reference annotation per claim.
+Comments and literals can establish that text is present. Claims about an
+operation require an executable use, and a visible call establishes only the
+call site when the callee's body is unavailable.
+
+The rule verifier extracts backtick-delimited identifiers from the claim and
+matches their unqualified names against code tokens, skipping comments and
+string or character literals. It returns all matching line numbers. It predicts
+\emph{Supported} if all extracted identifiers match, \emph{Partially Supported}
+if some match, \emph{Unsupported} if none match, and \emph{Insufficient
+Evidence} if the claim has no extractable identifiers. These decisions use
+identifier presence as a proxy for support.
+
+The retrieval verifier fits smoothed unigram TF--IDF on tokenized code lines
+within each snippet. It ranks lines by cosine similarity to the claim, breaks
+ties by ascending line number, and returns up to three candidates. We measure
+rule-label agreement with the pilot reference and count a line hit when at least
+one returned line overlaps the reference annotation. Retrieval outputs line
+rankings without support labels.

@@ -1,3 +1,6 @@
-The next core workstreams are contextual classification and claim verification. C will complete the compute decision by October 29 and evaluate CodeBERT, or the BiLSTM/1D-CNN fallback, on the shared v3 partitions. D will finalize the annotation rubric by October 30 and assemble 20 claims from at least ten explanations for independent annotation by all four members. The November 2 reconciliation will support rule-based versus TF--IDF retrieval evaluation, raw agreement and code-evidence case studies.
-
-The November 4 status collection and November 5 draft merge will combine these results with the completed lexical analysis. Optional extensions include combined token/character features, additional seeds, source-held-out modeling, an LLM/NLI verifier and an appropriate multi-rater agreement statistic. Numerical cross-checks, independent proofreading and the final course-template compilation are scheduled for November 6--7.
+The next verification milestone is to have all four members independently
+annotate the 20 pilot claims, calculate raw agreement, and reconcile
+disagreements. We will then rerun both verifiers against the reconciled labels.
+Optional extensions include a multi-rater agreement statistic and LLM or NLI
+verification. Source-held-out modeling and additional seeds remain extensions
+for the classification experiments.

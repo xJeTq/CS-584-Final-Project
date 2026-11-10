@@ -1,0 +1,7 @@
+source_dataset,malicious_samples,samples_with_evidence,samples_with_items,evidence_items,matched_items,grounding_rate
+Overall,8509,2888,1914,6630,4425,0.66742081
+BODMAS,2000,0,0,0,0,
+Dike,1718,1459,981,3458,2318,0.67032967
+MalwareBazzar,1671,1429,933,3172,2107,0.66424968
+Sorel20m,2000,0,0,0,0,
+xLangKode,1120,0,0,0,0,
