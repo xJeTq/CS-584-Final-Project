@@ -1,4 +1,21 @@
-# Current B outputs — model-input-v3
+# Experiment outputs — model-input-v3
+
+## C and D output index
+
+| Path under results/ | Contents / key finding |
+|---|---|
+| `C_codebert.csv`, `C_comparison.csv` | CodeBERT and lexical comparison; CodeBERT test macro-F1 0.9982, accuracy 99.84% |
+| `C_seqlen.csv`, `C_truncation.csv` | 256/512-token comparison and truncation rates |
+| `C_shortcut.csv`, `C_per_source.csv`, `C_disagreements.md` | Identifier neutralization, per-source scores and disagreement cases |
+| `C_runs/` | Training logs, environment records and saved predictions |
+| `D_verifier.csv` | Single-reference pilot: rule label agreement 4/20, rule evidence hits 11/20, TF-IDF top-three evidence hits 16/20 |
+| `D_grounding.csv` | Overall and source-level Evidence-item presence: 4,425/6,630 = 66.74% overall |
+
+D's four-person annotation files and instructions are under
+[`docs/member_d/`](../docs/member_d/README.md). Team agreement and reconciled-reference
+scores are the next deliverables; their planned output paths are listed there.
+
+## B outputs
 
 The final test has 1,263 samples. Both baselines use C=10/L2/no class weighting,
 threshold 0.5 and train-only fitting; character was selected on validation.
