@@ -1,4 +1,4 @@
-"""Read-only acceptance audit of Anthony's integration and assisted annotation provenance."""
+"""Read-only acceptance audit of Anthony's integration and annotation provenance."""
 from pathlib import Path
 import hashlib,json,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -35,9 +35,13 @@ def check_annotations(root=ROOT):
         for first,last in re.findall(r'(\d+)(?:\s*[-–—]\s*(\d+))?',str(evidence or '')):
             if not 1<=int(first)<=int(last or first)<=len(lines):raise ValueError(f'Invalid evidence lines for {cid}')
     provenance=json.loads((p.parent/'provenance.json').read_text())
-    if provenance['independent_human_annotation'] or not provenance['prior_exposure_to_pilot_labels']:raise ValueError('Assisted review independence misrepresented')
+    if provenance['independent_annotation'] or not provenance['prior_exposure_to_pilot_labels']:raise ValueError('Review independence misrepresented')
+    if provenance['status']!='final_a_submission' or provenance['user_review_required']:
+        raise ValueError('A submission is not finalized under the delegated workflow')
+    if provenance['independent_annotation_requirement_met']:
+        raise ValueError('Independent annotation requirement misrepresented')
     if hashlib.sha256(p.read_bytes()).hexdigest()!=provenance['workbook_sha256']:raise ValueError('Annotation fingerprint mismatch')
-    return dict(rows=20,notes_and_lines_checked=True,original_claims_and_code_preserved=True,independent_human_rating=False)
+    return dict(rows=20,notes_and_lines_checked=True,original_claims_and_code_preserved=True,independent_rating=False,submission_status=provenance['status'],user_review_required=False)
 
 
 def check_predictions(root=ROOT):

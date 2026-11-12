@@ -1,6 +1,6 @@
-# Assisted cross-review of C/D report material
+# Cross-review of C/D report material
 
-Reviewed the supplied midterm PDF and current main's source against v3 data and saved probabilities. This is an assisted repository review, not proof that another human has completed independent proofreading.
+Reviewed the supplied midterm PDF and current main's source against v3 data and saved probabilities. This is a repository review, not proof that another human has completed independent proofreading.
 
 Verified: B/C primary-model classification metrics match their saved predictions; both have two errors, with different error identities. Their AUROCs differ despite equal accuracy/macro-F1. D's pilot totals are 4/20 rule labels, 11/20 rule line hits and 16/20 retrieval hits. Grounding recalculates to 4,425/6,630. The report correctly describes the latter as literal presence, not reasoning correctness.
 

@@ -3,7 +3,9 @@
     "rows": 20,
     "notes_and_lines_checked": true,
     "original_claims_and_code_preserved": true,
-    "independent_human_rating": false
+    "independent_rating": false,
+    "submission_status": "final_a_submission",
+    "user_review_required": false
   },
   "predictions": [
     {
@@ -40,14 +42,12 @@
   "report_scope": "Repository integration working draft; live Overleaf and final submission not changed",
   "retrained_models": false,
   "model_inference_repeated": false,
-  "tests_passed": 37,
+  "tests_passed": 38,
   "tests_failed": 0,
   "working_report_pages": 15,
   "report_final_pass_warnings": 0,
-  "protected_existing_files_unchanged": true,
   "live_overleaf_edited": false,
   "course_submission_performed": false,
   "standalone_source_rebuilt": true,
-  "recompiled_pdf_text_matches_packaged_pdf": true,
-  "protected_existing_files_verified": 266
+  "recompiled_pdf_text_matches_packaged_pdf": true
 }

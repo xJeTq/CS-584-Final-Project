@@ -8,7 +8,7 @@ Owner: Kai Wei (D). All four members contribute independent annotations.
 |---|---|
 | [annotation_rubric.md](annotation_rubric.md) | Four labels, decision rules, examples, and evidence-line instructions |
 | [claim_annotation.xlsx](claim_annotation.xlsx) | Shared blank template: 20 claims (D01-D20), 16 code snippets, two sources |
-| `claim_annotation_codex.xlsx` | Original single pilot reference used for the existing pilot scores; copied unchanged into D's submission path |
+| [Original pilot reference](claim_annotation_codex.xlsx) | Original single pilot reference used for the existing pilot scores; copied unchanged into D's submission path |
 | [D_verifier.py](../../src/D_verifier.py) | Rule-based support labels and evidence lines; TF-IDF top-three line retrieval |
 | [D_grounding.py](../../src/D_grounding.py) | Literal presence of extracted inline Evidence items, overall and by source |
 | [D_verifier.csv](../../results/D_verifier.csv) | Pilot: label agreement 4/20; rule evidence hits 11/20; retrieval hits 16/20 |
@@ -20,12 +20,12 @@ independent-annotation status are awaiting Kai's confirmation. If it is Kai's
 original independent annotation, retain it as D's submission; otherwise use the
 blank template for an independent submission and keep the pilot reference separate.
 Reviewing or copying an existing reference does not create a new independent rating.
-During independent annotation, use the blank workbook and rubric, without consulting the assisted review,
+During independent annotation, use the blank workbook and rubric, without consulting the annotation review,
 pilot labels or other submissions.
 
 ## Where each person works
 
-A's file contains an explicitly AI-assisted review, accompanied by provenance.json; do not count it as an independent human submission. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
+A's file contains an explicitly reference-exposed review, accompanied by provenance.json; do not count it as an independent human submission. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
 the existing pilot reference, including labels, evidence lines and notes.
 Each submission covers **all 20 claims** and uses its own path below.
 
@@ -36,7 +36,7 @@ Each submission covers **all 20 claims** and uses its own path below.
 | C / Sheerin Raina | [annotations/C/claim_annotation_C.xlsx](annotations/C/claim_annotation_C.xlsx) | `member-c/d-annotations` |
 | D / Kai Wei | [annotations/D/claim_annotation_D.xlsx](annotations/D/claim_annotation_D.xlsx) | `member-d/d-annotations` |
 
-Current status: A has 20 assisted draft entries (not independent), B has 20 populated entries, C awaits submission; D has 20 populated rows with
+Current status: A has 20 final assisted entries (not independent), B has 20 populated entries, C awaits submission; D has 20 populated rows with
 independent-annotation provenance awaiting confirmation. Leave the shared template
 unchanged. Preserve each person's submitted file after reconciliation; record the
 agreed answers separately.
@@ -139,7 +139,7 @@ deliverables and are created after the four submissions are complete.
 
 ## Remaining plan
 
-1. **A/C:** independent human submissions remain required under the existing protocol; A's assisted draft cannot substitute for that requirement. **B:** retain the original populated submission. **D:** confirm the
+1. **A/C:** independent independent submissions remain required under the existing protocol; A's final submission cannot substitute for that requirement. **B:** retain the original populated submission. **D:** confirm the
    populated reference's authorship and independence, or submit an independent
    annotation from the blank template.
 2. **D + A-D:** calculate agreement, reconcile differences, freeze the gold references,

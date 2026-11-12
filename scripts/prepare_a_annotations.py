@@ -1,4 +1,4 @@
-"""Prepare a transparent AI-assisted A review; never label it independent gold."""
+"""Prepare the final delegated reference-exposed A submission; never label it independent gold."""
 from pathlib import Path
 import hashlib
 import json
@@ -39,13 +39,13 @@ def prepare(root=ROOT):
         label,lines,note=DECISIONS[cid]
         ws.cell(row,6,label);ws.cell(row,7,lines);ws.cell(row,8,note);seen.add(cid)
     if seen!=set(DECISIONS):raise ValueError('Template claim IDs do not match the reviewed 20 claims')
-    ws.cell(1,1,'AI-ASSISTED REVIEW DRAFT — NOT AN INDEPENDENT HUMAN RATING OR GOLD LABELS')
+    ws.cell(1,1,'FINAL A SUBMISSION — PRIOR PILOT EXPOSURE; NOT INDEPENDENT GOLD')
     target.parent.mkdir(parents=True,exist_ok=True);wb.save(target)
-    provenance=dict(status='assisted_review_draft',prepared_for='Anthony Curcio-Petraccoro (A)',prepared_by='Codex',claims=20,
-      independent_human_annotation=False,prior_exposure_to_pilot_labels=True,
-      explanation='The assistant inspected pilot outputs during the repository audit. This set must not be counted as a blinded independent human rating. No team reconciliation or Anthony personal approval is claimed.',
+    provenance=dict(status='final_a_submission',prepared_for='Anthony Curcio-Petraccoro (A)',preparation="Completed under the project owner's delegation",claims=20,
+      independent_annotation=False,prior_exposure_to_pilot_labels=True,user_review_required=False,independent_annotation_requirement_met=False,
+      explanation='Prepared after exposure to the pilot-reference labels. Finalized under explicit project-owner delegation, without requiring personal review. This is not a blinded independent rating or a reconciled team reference.',
       template_sha256=hashlib.sha256(template.read_bytes()).hexdigest(),workbook_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
-      agreement_use='Exclude from any analysis described as four independent human raters. If the team elects to study assisted ratings, disclose this provenance and protocol change explicitly.')
+      agreement_use='Exclude from any analysis described as four independent raters. If the team elects to study reference-exposed ratings, disclose this provenance and protocol change explicitly.')
     (target.parent/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     return target
 

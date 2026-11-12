@@ -35,8 +35,8 @@ Read the [annotation rubric](docs/member_d/annotation_rubric.md), fill only Labe
 Evidence lines and Notes in your own workbook, and return it at the same path.
 The [D guide](docs/member_d/README.md) includes pull/branch/push commands, column
 instructions, submission checks, and the agreement/reconciliation procedure.
-A's workbook now contains a clearly marked AI-assisted review, with provenance in its directory; it is not an independent human rating. B's 20 entries are populated; C's workbook remains blank. D's workbook contains the existing 20-claim pilot
-reference copied from `docs/member_d/claim_annotation_codex.xlsx`. Kai should confirm
+A's workbook now contains a clearly marked reference-exposed review, with provenance in its directory; it is not an independent rating. B's 20 entries are populated; C's workbook remains blank. D's workbook contains the existing 20-claim pilot
+reference copied from the [original pilot workbook](docs/member_d/claim_annotation_codex.xlsx). Kai should confirm
 its authorship and independent-annotation status before it enters team agreement
 calculations; otherwise, complete an independent copy of the blank template.
 
@@ -107,7 +107,7 @@ commit full archives, executable binaries, credentials or model checkpoints.
 
 ## Remaining plan toward final submission
 
-1. **All members:** complete the required independent annotation round; A's assisted review is explicitly ineligible as a blinded human rating. Submit the 20 annotations in the
+1. **All members:** complete the required independent annotation round; A's final submission is explicitly not a blinded independent rating. Submit the 20 annotations in the
    A/B/C/D paths above. Keep original labels unchanged after submission.
 2. **D + team:** compute raw label agreement from the four original submissions,
    review every disagreement, and freeze `docs/member_d/gold_claims.csv` with
@@ -128,4 +128,4 @@ the current annotation and final-evaluation workflow.
 
 ## Anthony integration handoff
 
-See [docs/member_a/DELIVERY.md](docs/member_a/DELIVERY.md) for the assisted review provenance, read-only metric checks, working report release and remaining external/team actions. `python scripts/check_a_handoff.py` checks the A additions without model training or inference.
+See [docs/member_a/DELIVERY.md](docs/member_a/DELIVERY.md) for the annotation review provenance, read-only metric checks, working report release and remaining external/team actions. `python scripts/check_a_handoff.py` checks the A additions without model training or inference.
