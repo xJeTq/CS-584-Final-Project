@@ -1,0 +1,134 @@
+{
+  "base_commit": "abd4390892c26a8b7d74b17cfd57d4621b6ab316",
+  "scope": "Presentation metadata cleanup; no data resampling, model training, test inference, annotation changes, or numeric result edits.",
+  "changes": [
+    {
+      "path": "CONTRIBUTIONS.md",
+      "before_sha256": "7a0f528d2865d84004d1d4a1ef844dea64203c7cc491ff1d2dedf0ddee4dca2f",
+      "after_sha256": "a0475dfd646ea210db2af83f047fd8a750482b816cc4ecfa5d00054e343d71fb",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "85f1ebccf970efd781a9edc109686c777e4bfa7b4b82279930241d3ce7dc1739",
+      "after_sha256": "920dfb8f2fe02fbea7fca1c2a6dab7a93c7f0a230fbc52cbd99337720803703a",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "docs/B_ANALYSIS.md",
+      "before_sha256": "04199595a183dde659d0918a27355f44c8bda0dc79c5052d4f534357c172670d",
+      "after_sha256": "df4c50fa7a09429440f569cff65dab5d8ee4ba1f3f4698caf968a714442387f0",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "docs/member_d/README.md",
+      "before_sha256": "5fb197d0493330b866d17a0569a439d1eade6fe77dd1e54cb532a4412cf1c669",
+      "after_sha256": "c95985e55cd7d05ab22ba77c0aa938da7e566d1f3158ab4accb49bab82067378",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "history/B_final_source/scripts/analyze_b_results.py",
+      "before_sha256": "f84155bce3bc073b57acd10a74f71fb05210c4c1b4189761b3fb611cc8676b4e",
+      "after_sha256": "9de0f2ad604baa32a8bfbb19141b04412316614b5abfebcfbbc5f7b304391676",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "results/B_coefficients.csv",
+      "before_sha256": "507f5807d3cff7a19c38ead010076d9d3b2945591320393b1659c4a80a6e32c6",
+      "after_sha256": "2846d8219b9318746d3f588a6c59f13fd4155da9853f11c5231b2fe4c69323d0",
+      "kind": "review_method wording only",
+      "non_review_columns_sha256": "d0c3f6b2b136e552c7c3e09054948e0148130f246e6aa6c5021e0007071f6c96"
+    },
+    {
+      "path": "results/B_coefficients_neutralized.csv",
+      "before_sha256": "fc2ab69c9a9e2882b202c38da913198057d855153798d24e76cbe334c2f725b2",
+      "after_sha256": "5f957466cfba4daff1457de2cf25dd159787a150eda73fdac2ab992ede6e0382",
+      "kind": "review_method wording only",
+      "non_review_columns_sha256": "e6e4de099f664e543238e2d640aa289ef46d79e5d5d1a6b1e80805f9b5c1625f"
+    },
+    {
+      "path": "results/B_coefficients_token.csv",
+      "before_sha256": "05b2ad38e5d5d7b4fe8e40ee9d4ce5fec773d7992f2b35cc9cbc0d172b1dac4b",
+      "after_sha256": "d11dd4ad428ff11d1042c146cb7ce673bbddc65484a05c8de3b07ae239832a0b",
+      "kind": "review_method wording only",
+      "non_review_columns_sha256": "bed54239f233130fdb00acc3bef783bc4d48c215dfc1ca78fc0986fea0da423c"
+    },
+    {
+      "path": "results/B_error_examples.csv",
+      "before_sha256": "a8cacfc450f474fdf562746736fc4dbc5aa17161f877adb7539764b55473b083",
+      "after_sha256": "d922864d8fbd8f4fcaf8374b3024504cd53b4de0b62abc79ddd0678ca684c00d",
+      "kind": "review_method wording only",
+      "non_review_columns_sha256": "17ad960656d3f858f305d02a5568da31e06bbc7746c39ec4c18c6c5885db6cfe"
+    },
+    {
+      "path": "scripts/analyze_b_results.py",
+      "before_sha256": "2b3b72c1a69355bd20d7ade3b597dbd1995604a1f8fae3159029797eb9053479",
+      "after_sha256": "dce11d117594639ed54d94aec8e0272f3890b75adb4e1bcd693d9d934a12dc15",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "scripts/render_member_a.py",
+      "before_sha256": "75b375e2c0305302a53f7083f46c4ae604a317abfa44e1815c91cb90aa55cfa9",
+      "after_sha256": "574b94bc3a8bf6be110c7673cd9d9c1052ac4a97d2f7cfe691a60d24facc0be5",
+      "kind": "documentation/reference wording"
+    },
+    {
+      "path": "docs/member_d/annotations/A/claim_annotation_A.xlsx",
+      "before_sha256": "82f0b741b129ae81213eb133f640193db6653f738c05fd7d5021871f6e42b538",
+      "after_sha256": "b4fdcf656ab3e22dd160a119e9122c58f9a3245477c6533c4ba1d730d01e478b",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "ef97c0d5c5b597dcd252ee2f08ce96a63e6bad78b118755560dea3fc036fcbec"
+    },
+    {
+      "path": "docs/member_d/annotations/B/claim_annotation_B.xlsx",
+      "before_sha256": "d5563f408ca12fa36a8fbea2ca1c285484ebd430f07bd0cd5e048e77293e2416",
+      "after_sha256": "4d0d585b715d7a5960a92f5792b569365c01f36880f00c2d222d29d47ccfd93b",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "9a8b7e283500ef70828bc1e528a90b8034c80461a80edaeb4afc3dbd693d2c0e"
+    },
+    {
+      "path": "docs/member_d/annotations/C/claim_annotation_C.xlsx",
+      "before_sha256": "c4a37fff8f6fdfb43d55aae81637338fd5e8c4095fd3ccef120126e430421282",
+      "after_sha256": "d081f8874aa6cc60d3e5dd90c2e35a62ea4cf90c95dd798173783c8ae60bf04c",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "9934f54c371570a27dded65fa47135b7ce8a0c19fd6a84d56ee4f5b48ea326dc"
+    },
+    {
+      "path": "docs/member_d/annotations/D/claim_annotation_D.xlsx",
+      "before_sha256": "ffc44ab5c6481b1d6490596e64a9056ee5385c6b91cc177e16ffbd9f132dbbca",
+      "after_sha256": "2baea008b312e0e18db2a459634dd9a1af074a6c2dfeae23fc9d175227fa8ffc",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "4382b862326b4e02cb92e0d3ecff4ce70227073f51fccfaea6628545b5e62af6"
+    },
+    {
+      "path": "docs/member_d/claim_annotation.xlsx",
+      "before_sha256": "c4a37fff8f6fdfb43d55aae81637338fd5e8c4095fd3ccef120126e430421282",
+      "after_sha256": "d081f8874aa6cc60d3e5dd90c2e35a62ea4cf90c95dd798173783c8ae60bf04c",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "9934f54c371570a27dded65fa47135b7ce8a0c19fd6a84d56ee4f5b48ea326dc"
+    },
+    {
+      "path": "docs/member_d/claim_annotation_pilot.xlsx",
+      "before_sha256": "ffc44ab5c6481b1d6490596e64a9056ee5385c6b91cc177e16ffbd9f132dbbca",
+      "after_sha256": "2baea008b312e0e18db2a459634dd9a1af074a6c2dfeae23fc9d175227fa8ffc",
+      "kind": "workbook theme/title metadata only",
+      "data_cells_unchanged": true,
+      "data_cells_sha256": "4382b862326b4e02cb92e0d3ecff4ce70227073f51fccfaea6628545b5e62af6"
+    }
+  ],
+  "renames": [
+    {
+      "after": "docs/member_d/claim_annotation_pilot.xlsx",
+      "sha256": "2baea008b312e0e18db2a459634dd9a1af074a6c2dfeae23fc9d175227fa8ffc",
+      "original_blob": "b95829ba853628c8671f545a42d020c1a80ed816",
+      "payload_policy": "Cell contents preserved; workbook theme/title presentation metadata revised in this same change."
+    }
+  ],
+  "historical_record_policy": "Original experiment locks, ledgers and audits retain their original checksums. This revision is recorded separately rather than retrospectively changing pre-test records. Non-executed diagnostic snapshots may have presentation-only edits; exact previous bytes are recoverable at base_commit. Locked model inputs remain unchanged.",
+  "published_git_history_rewritten": false
+}

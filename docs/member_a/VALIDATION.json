@@ -44,12 +44,12 @@
   "report_scope": "Repository integration working draft; live Overleaf and final submission not changed",
   "retrained_models": false,
   "model_inference_repeated": false,
-  "tests_passed": 38,
+  "tests_passed": 40,
   "tests_failed": 0,
   "working_report_pages": 15,
   "report_final_pass_warnings": 0,
-  "standalone_source_rebuilt": true,
-  "recompiled_pdf_text_matches_packaged_pdf": true,
-  "live_overleaf_edited": false,
-  "course_submission_performed": false
+  "workbook_annotation_cells_unchanged": true,
+  "experimental_numeric_fields_unchanged": true,
+  "presentation_revision": "docs/metadata_revision.json",
+  "published_git_history_rewritten": false
 }

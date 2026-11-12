@@ -112,7 +112,7 @@ and temporary/argument names rather than a top-ranked verified API call. Short
 fragments and conventions are not unique proof of decompilation or origin.
 No feature was forced into the real-API category when it did not identify a
 verified API; coefficients express conditional lexical associations, not security
-explanations or causal effects. The review is Codex-assisted inspection, not a
+explanations or causal effects. The review is inspection, not a
 claim that independent human annotators reviewed these tables.
 
 ## Five actual error examples

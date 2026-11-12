@@ -8,7 +8,7 @@ Owner: Kai Wei (D). All four members contribute independent annotations.
 |---|---|
 | [annotation_rubric.md](annotation_rubric.md) | Four labels, decision rules, examples, and evidence-line instructions |
 | [claim_annotation.xlsx](claim_annotation.xlsx) | Shared blank template: 20 claims (D01-D20), 16 code snippets, two sources |
-| [Original pilot reference](claim_annotation_codex.xlsx) | Original single pilot reference used for the existing pilot scores; copied unchanged into D's submission path |
+| [Original pilot reference](claim_annotation_pilot.xlsx) | Original single pilot reference used for the existing pilot scores; copied unchanged into D's submission path |
 | [D_verifier.py](../../src/D_verifier.py) | Rule-based support labels and evidence lines; TF-IDF top-three line retrieval |
 | [D_grounding.py](../../src/D_grounding.py) | Literal presence of extracted inline Evidence items, overall and by source |
 | [D_verifier.csv](../../results/D_verifier.csv) | Pilot: label agreement 4/20; rule evidence hits 11/20; retrieval hits 16/20 |

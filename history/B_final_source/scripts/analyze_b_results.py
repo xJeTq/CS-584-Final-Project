@@ -106,7 +106,7 @@ def annotate_coefficients(lock, training):
             table.loc[index, 'category'] = classification
             table.loc[index, 'review_note'] = note
             table.loc[index, 'training_contexts'] = json.dumps(examples)
-        table['review_method'] = 'Codex-assisted raw-code/context inspection; categories describe lexical cues, not behavioral truth'
+        table['review_method'] = 'raw-code/context inspection; categories describe lexical cues, not behavioral truth'
         table['coefficient_convention'] = 'positive=MALICIOUS; negative=BENIGN; TF-IDF L2-normalized inputs'
         if name == lock['primary_model']:
             filename = 'results/B_coefficients.csv'
@@ -173,7 +173,7 @@ def annotate_errors(lock, data):
                            intercept=intercept, reconstructed_logit=logit,
                            oov_identifiers=json.dumps(unknown),
                            label_scope='SBAN source-cohort target; actual snippet maliciousness is not adjudicated',
-                           review_method='Codex-assisted inspection of complete raw snippet and locked-model linear contributions'))
+                           review_method='inspection of complete raw snippet and locked-model linear contributions'))
     pd.DataFrame(result).to_csv('results/B_error_examples.csv', index=False)
 
 

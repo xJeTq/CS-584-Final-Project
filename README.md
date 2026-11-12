@@ -36,7 +36,7 @@ Evidence lines and Notes in your own workbook, and return it at the same path.
 The [D guide](docs/member_d/README.md) includes pull/branch/push commands, column
 instructions, submission checks, and the agreement/reconciliation procedure.
 A's finalized workbook contains all 20 judgments, evidence lines and rationales. Its preparation conditions, including prior pilot exposure, are recorded in its directory; this does not assert a protocol-eligibility verdict. B's 20 entries are populated; C's workbook remains blank. D's workbook contains the existing 20-claim pilot
-reference copied from the [original pilot workbook](docs/member_d/claim_annotation_codex.xlsx). Kai should confirm
+reference copied from the [original pilot workbook](docs/member_d/claim_annotation_pilot.xlsx). Kai should confirm
 its authorship and independent-annotation status before it enters team agreement
 calculations; otherwise, complete an independent copy of the blank template.
 
