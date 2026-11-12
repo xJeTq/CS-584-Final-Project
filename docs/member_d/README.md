@@ -20,12 +20,12 @@ independent-annotation status are awaiting Kai's confirmation. If it is Kai's
 original independent annotation, retain it as D's submission; otherwise use the
 blank template for an independent submission and keep the pilot reference separate.
 Reviewing or copying an existing reference does not create a new independent rating.
-During independent annotation, use the blank workbook and rubric, without consulting
+During independent annotation, use the blank workbook and rubric, without consulting the assisted review,
 pilot labels or other submissions.
 
 ## Where each person works
 
-A/B/C files are blank copies of the shared template. D's file is populated from
+A's file contains an explicitly AI-assisted review, accompanied by provenance.json; do not count it as an independent human submission. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
 the existing pilot reference, including labels, evidence lines and notes.
 Each submission covers **all 20 claims** and uses its own path below.
 
@@ -36,7 +36,7 @@ Each submission covers **all 20 claims** and uses its own path below.
 | C / Sheerin Raina | [annotations/C/claim_annotation_C.xlsx](annotations/C/claim_annotation_C.xlsx) | `member-c/d-annotations` |
 | D / Kai Wei | [annotations/D/claim_annotation_D.xlsx](annotations/D/claim_annotation_D.xlsx) | `member-d/d-annotations` |
 
-Current status: A/B/C await completed submissions; D has 20 populated rows with
+Current status: A has 20 assisted draft entries (not independent), B has 20 populated entries, C awaits submission; D has 20 populated rows with
 independent-annotation provenance awaiting confirmation. Leave the shared template
 unchanged. Preserve each person's submitted file after reconciliation; record the
 agreed answers separately.
@@ -139,7 +139,7 @@ deliverables and are created after the four submissions are complete.
 
 ## Remaining plan
 
-1. **A/B/C:** fill and submit their independent workbooks. **D:** confirm the
+1. **A/C:** independent human submissions remain required under the existing protocol; A's assisted draft cannot substitute for that requirement. **B:** retain the original populated submission. **D:** confirm the
    populated reference's authorship and independence, or submit an independent
    annotation from the blank template.
 2. **D + A-D:** calculate agreement, reconcile differences, freeze the gold references,

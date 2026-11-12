@@ -1,32 +1,31 @@
-Our team consists of Anthony Curcio-Petraccoro, Sheerin Raina, Kai Wei and Haowei Yuan. Anthony (A) prepared the archive ingestion, schema inspection, initial sample and data profiles. Haowei (B) completed the lexical duplicate correction, grouped model comparison, parameter sensitivity, shortcut analysis and error inspection. Member C leads contextual modeling and Member D leads explanation verification. Completed artifacts and individual contributions are recorded in \texttt{CONTRIBUTIONS.md}.
-\par
-\begin{table}[ht]
+Our team comprises Anthony Curcio-Petraccoro (A), Haowei Yuan (B), Sheerin Raina (C) and Kai Wei (D). Anthony's workstream established archive ingestion, metadata joins, capped sampling, the initial duplicate audit and profiles. Haowei corrected the additional model-input duplicates and completed grouped lexical experiments. Sheerin completed the GPU CodeBERT comparison on the shared v3 partitions. Kai's verification workstream supplied the rubric, 20-claim pilot, rule/retrieval baselines and evidence-presence analysis. The contributions log distinguishes observed artifacts from claims about personal annotation or team agreement.
+
+\begin{table}[htbp]
 \centering\small
-\begin{tabular}{lrr}\toprule
-Role & Assigned responsibility & Verified status\\\midrule
-A (Anthony) & Data and management & Artifacts ready; team review pending\\
-B (Haowei) & TF--IDF and shortcuts & Experiments, analysis and B sections complete\\
-C & CodeBERT or CPU fallback & Assigned; compute decision pending\\
-D & Rule/retrieval verification & Pilot evaluated; team labels pending\\
-\bottomrule\end{tabular}
-\caption{Workstreams and current deliverables.}\label{tab:team}
+\begin{tabularx}{\linewidth}{lXX}\toprule
+Member & Verified deliverables & Remaining responsibility\\\midrule
+Anthony (A) & Data pipeline, profiles, integration checks and 20-entry assisted review & Coordinate final integration, report release and team acceptance; assisted ratings are not independent human gold\\
+Haowei (B) & Grouped TF--IDF comparison, sensitivity/shortcut/error analysis; 20 populated annotation entries & Participate in reconciliation and final cross-review\\
+Sheerin (C) & CodeBERT training on a T4, length comparison, truncation and shortcut results & Complete personal annotation and cross-review; preserve accessible trained checkpoint\\
+Kai (D) & Rubric, verification pilot and 66.74\% item-presence analysis & Confirm pilot provenance, reconcile gold, final verifier scores and remaining verification documentation\\\bottomrule
+\end{tabularx}
+\caption{Observed workstream outputs and remaining responsibilities. Populated or assisted annotations are not automatically independent human ratings.}\label{tab:team}
 \end{table}
-\par
-\par
-\begin{table}[ht]
+
+\begin{table}[htbp]
 \centering\small
-\begin{tabular}{lrr}\toprule
-Milestone & Target & Actual status\\\midrule
-Revised data implementation & Oct. 26 & Generated and checked Oct. 26\\
-Lexical experiments and analysis & Oct. 26 & Completed; results integrated into report\\
-Schema and pilot review & Oct. 27 & Artifacts ready; meeting pending\\
-Split and rubric freeze & Oct. 30 & Team decision pending\\
-20-claim reconciliation & Nov. 2 & One pilot annotation; team review pending\\
-Unfinished-work collection & Nov. 4 & B/C/D responses pending\\
-Draft integration & Nov. 5 & A sections ready; other results pending\\
-Final proofreading/PDF & Nov. 6--7 & Current draft compiles; final review pending\\
-\bottomrule\end{tabular}
-\caption{Completed work and dated remaining checkpoints.}\label{tab:schedule}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Milestone & Evidence or target\\\midrule
+Data and lexical experiments & Recorded October 26 outputs; v3 has 12,506 rows and documented correction lineage\\
+Contextual experiments & Recorded October 27 CodeBERT, 256/512 and shortcut outputs\\
+Midterm report & Supplied report dated November 5; report lists a November 9 due date; actual submission is not inferred\\
+Independent annotation & December 1 working target; A assisted, B populated, C blank, D pilot provenance unresolved\\
+Agreement and gold references & December 3 working target; original submissions must be preserved\\
+Final verification results & December 5 working target; keep pilot and reconciled results distinct\\
+Report integration / cross-review & December 8 / December 10 working targets\\
+Reproducible release / final due date & December 12 release target; December 14 deadline reported in midterm, subject to course instructions\\\bottomrule
+\end{tabularx}
+\caption{Recorded progress and explicitly prospective coordination targets.}\label{tab:schedule}
 \end{table}
-\par
-Each member uses a branch and reviewed pull request, separate report files, seed 42 and member-prefixed result files. All four members will independently annotate the gold claims and proofread another member's section. The shared repository contains the pilot, sample, split manifest and experiment outputs; the full source archive remains outside Git. C and D integrate their methods and results in their dedicated section files before the final team review.
+
+A's repository integration validates the v3 data, recalculates classification metrics from saved predictions without new inference, and checks claim IDs, original code and evidence-line ranges in the assisted review. The current data version is an evaluated snapshot; the version file still records formal team acceptance as pending. We do not retroactively assert a pre-test team freeze. Trained models remain outside Git and require accessible team storage. D's pilot reference and A's assisted review must not be treated as four independent human annotations without a documented protocol change. No external notification, meeting, reconciliation, live Overleaf update or final submission is claimed by generating this draft.

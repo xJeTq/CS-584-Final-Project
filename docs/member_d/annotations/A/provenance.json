@@ -1,0 +1,12 @@
+{
+  "status": "assisted_review_draft",
+  "prepared_for": "Anthony Curcio-Petraccoro (A)",
+  "prepared_by": "Codex",
+  "claims": 20,
+  "independent_human_annotation": false,
+  "prior_exposure_to_pilot_labels": true,
+  "explanation": "The assistant inspected pilot outputs during the repository audit. This set must not be counted as a blinded independent human rating. No team reconciliation or Anthony personal approval is claimed.",
+  "template_sha256": "c4a37fff8f6fdfb43d55aae81637338fd5e8c4095fd3ccef120126e430421282",
+  "workbook_sha256": "fe46277a5a8e563f42d8f2fa40bc666ef38dcc7fcb8986acd366bf5f3bb8b574",
+  "agreement_use": "Exclude from any analysis described as four independent human raters. If the team elects to study assisted ratings, disclose this provenance and protocol change explicitly."
+}

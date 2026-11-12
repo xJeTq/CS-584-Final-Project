@@ -34,3 +34,13 @@ docs/DATA_CHANGELOG.md; the source-data profiles and report from A remain histor
 B (Haowei Yuan): lexical baselines and shortcut analysis; C: CodeBERT and reproducibility; D: claims and verification. B's actual progress is recorded above; the remaining C/D name mappings and completed work are not supplied. All members still need to review schema/splits, independently annotate gold claims, and proofread another member's section.
 
 No team meeting, freeze, colleague notification, GPU access or model result is claimed without evidence. The original site required registration; the dataset access blocker was resolved using Anthony's archive link.
+
+## A integration after the supplied midterm
+
+| Member | Actual work | Outputs | Status |
+|---|---|---|---|
+| Anthony's A workstream, assisted by Codex | Prepared 20 claim reviews with evidence and rationale; preserved original claims/code and explicit prior-pilot-exposure provenance | docs/member_d/annotations/A/claim_annotation_A.xlsx, provenance.json | Assisted draft; not independent human gold or team reconciliation |
+| Anthony's A workstream, assisted by Codex | Updated current workstreams, future-plan targets, C/D cross-review and working-report integration; verified v3 and saved B/C metrics without inference | report/sections/a_future.tex, s5_management.tex, docs/member_a/, scripts/check_a_handoff.py | Repository integration; external Overleaf/submission not performed |
+| Anthony's A workstream, assisted by Codex | Prepared reproducible draft source/PDF and preserved exact supplied midterm PDF separately | report/releases/ | Matching draft pair supplied; source for supplied Overleaf PDF remains unavailable |
+
+Current role mapping is A Anthony, B Haowei, C Sheerin and D Kai. C's recorded GPU experiments are complete; old statements about an unresolved C compute decision are historical. B has 20 populated annotations, C's workbook remains blank, D's pilot independence needs confirmation, and A's assisted draft must not be counted as blinded human data. No team freeze, independent human rating, external notification or final submission is invented.

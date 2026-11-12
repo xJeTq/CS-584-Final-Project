@@ -1,0 +1,53 @@
+{
+  "annotation": {
+    "rows": 20,
+    "notes_and_lines_checked": true,
+    "original_claims_and_code_preserved": true,
+    "independent_human_rating": false
+  },
+  "predictions": [
+    {
+      "name": "B token",
+      "n": 1263,
+      "macro_f1": 0.9936014764153503
+    },
+    {
+      "name": "B char",
+      "n": 1263,
+      "macro_f1": 0.9981730708032703
+    },
+    {
+      "name": "C C_main_L512/validation/normalized",
+      "n": 1279,
+      "macro_f1": 0.9972773041266192
+    },
+    {
+      "name": "C C_main_L512/test/normalized",
+      "n": 1263,
+      "macro_f1": 0.9981730708032703
+    },
+    {
+      "name": "C C_L256/validation/normalized",
+      "n": 1279,
+      "macro_f1": 0.9954621735443654
+    },
+    {
+      "name": "C C_main_L512/test/neutralized",
+      "n": 1263,
+      "macro_f1": 0.9864141444926908
+    }
+  ],
+  "report_scope": "Repository integration working draft; live Overleaf and final submission not changed",
+  "retrained_models": false,
+  "model_inference_repeated": false,
+  "tests_passed": 37,
+  "tests_failed": 0,
+  "working_report_pages": 15,
+  "report_final_pass_warnings": 0,
+  "protected_existing_files_unchanged": true,
+  "live_overleaf_edited": false,
+  "course_submission_performed": false,
+  "standalone_source_rebuilt": true,
+  "recompiled_pdf_text_matches_packaged_pdf": true,
+  "protected_existing_files_verified": 266
+}

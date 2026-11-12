@@ -7,11 +7,9 @@ Edit and compile the current report in
 This is the shared editing version for A-D. Daily prose and layout changes do not
 need a second edit in this repository.
 
-The existing `report/main.tex`, section files and figures are an earlier repository
-working version. They contain B/C results and D's pilot additions, but have not
-received all later Overleaf edits or its file organization and updated colors.
-The checked-in `report/main.pdf` is older still: it was last updated with B6.
-Use Overleaf's compiled PDF for the current report.
+The repository source and `report/main.pdf` now form a Member A integration working draft. They include current A-owned management/future work and assisted editorial corrections, while preserving the saved B/C/D metrics. They are not the live Overleaf version or a submitted final report.
+
+The exact supplied midterm PDF is archived under `releases/midterm-user-provided/`, explicitly without its unavailable source export. A matched repository draft source/PDF pair is under `releases/member-a-integration-draft/`. Do not describe either as a completed final submission.
 
 ## What remains in Git
 
