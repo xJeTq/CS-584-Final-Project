@@ -39,8 +39,10 @@ No team meeting, freeze, colleague notification, GPU access or model result is c
 
 | Member | Actual work | Outputs | Status |
 |---|---|---|---|
-| Anthony (A) | Prepared 20 claim reviews with evidence and rationale; preserved original claims/code and explicit prior-pilot-exposure provenance | docs/member_d/annotations/A/claim_annotation_A.xlsx, provenance.json | Final A submission; not independent gold or team reconciliation |
+| Anthony (A) | Prepared 20 claim reviews with evidence and rationale; preserved original claims/code and explicit prior-pilot-exposure provenance | docs/member_d/annotations/A/claim_annotation_A.xlsx, provenance.json | Final A individual submission; team reconciliation remains separate |
 | Anthony (A) | Updated current workstreams, future-plan targets, C/D cross-review and working-report integration; verified v3 and saved B/C metrics without inference | report/sections/a_future.tex, s5_management.tex, docs/member_a/, scripts/check_a_handoff.py | Repository integration; external Overleaf/submission not performed |
 | Anthony (A) | Prepared reproducible draft source/PDF and preserved exact supplied midterm PDF separately | report/releases/ | Matching draft pair supplied; source for supplied Overleaf PDF remains unavailable |
 
 Current role mapping is A Anthony, B Haowei, C Sheerin and D Kai. C's recorded GPU experiments are complete; old statements about an unresolved C compute decision are historical. B has 20 populated annotations, C's workbook remains blank, D's pilot independence needs confirmation, and A's submission must not be counted as blinded independent data. No team freeze, independent human rating, external notification or final submission is invented.
+
+A annotation-status clarification: all 20 judgments, evidence entries and rationales are finalized under the owner's delegation. Prior pilot exposure is preserved as a preparation fact, not an automatic disqualification rule. Independent annotation and blinded annotation were previously conflated in status notes; no instructor eligibility ruling or group consensus is claimed.

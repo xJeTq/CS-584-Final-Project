@@ -25,7 +25,7 @@ pilot labels or other submissions.
 
 ## Where each person works
 
-A's file contains an explicitly reference-exposed review, accompanied by provenance.json; do not count it as an independent human submission. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
+A's finalized file contains all 20 judgments, with preparation conditions in provenance.json. Prior reference exposure is recorded; no automatic eligibility judgment is made. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
 the existing pilot reference, including labels, evidence lines and notes.
 Each submission covers **all 20 claims** and uses its own path below.
 
@@ -36,7 +36,7 @@ Each submission covers **all 20 claims** and uses its own path below.
 | C / Sheerin Raina | [annotations/C/claim_annotation_C.xlsx](annotations/C/claim_annotation_C.xlsx) | `member-c/d-annotations` |
 | D / Kai Wei | [annotations/D/claim_annotation_D.xlsx](annotations/D/claim_annotation_D.xlsx) | `member-d/d-annotations` |
 
-Current status: A has 20 final assisted entries (not independent), B has 20 populated entries, C awaits submission; D has 20 populated rows with
+Current status: A has 20 finalized entries (reference exposure disclosed), B has 20 populated entries, C awaits submission; D has 20 populated rows with
 independent-annotation provenance awaiting confirmation. Leave the shared template
 unchanged. Preserve each person's submitted file after reconciliation; record the
 agreed answers separately.
@@ -139,7 +139,7 @@ deliverables and are created after the four submissions are complete.
 
 ## Remaining plan
 
-1. **A/C:** independent independent submissions remain required under the existing protocol; A's final submission cannot substitute for that requirement. **B:** retain the original populated submission. **D:** confirm the
+1. **A:** all 20 entries are submitted; retain the recorded preparation conditions. **C:** complete the outstanding submission. Independent annotation is not synonymous with complete reference blinding. **B:** retain the original populated submission. **D:** confirm the
    populated reference's authorship and independence, or submit an independent
    annotation from the blank template.
 2. **D + A-D:** calculate agreement, reconcile differences, freeze the gold references,

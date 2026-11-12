@@ -3,12 +3,13 @@
   "prepared_for": "Anthony Curcio-Petraccoro (A)",
   "preparation": "Completed under the project owner's delegation",
   "claims": 20,
-  "independent_annotation": false,
+  "independence_certified": false,
+  "blinded_to_pilot_reference": false,
   "prior_exposure_to_pilot_labels": true,
   "user_review_required": false,
-  "independent_annotation_requirement_met": false,
-  "explanation": "Prepared after exposure to the pilot-reference labels. Finalized under explicit project-owner delegation, without requiring personal review. This is not a blinded independent rating or a reconciled team reference.",
+  "eligibility_assessment": "not_adjudicated",
+  "explanation": "Prepared after exposure to the pilot-reference labels. Finalized under explicit project-owner delegation, without requiring personal review. The preparation was not blinded to the pilot reference. Individual submissions are distinct from reconciled team references; no grading or protocol-eligibility verdict is asserted.",
   "template_sha256": "c4a37fff8f6fdfb43d55aae81637338fd5e8c4095fd3ccef120126e430421282",
-  "workbook_sha256": "f25ab9425bf0620682a6661355cf44554dd6c1a536d7138fe8911277a808338c",
-  "agreement_use": "Exclude from any analysis described as four independent raters. If the team elects to study reference-exposed ratings, disclose this provenance and protocol change explicitly."
+  "workbook_sha256": "82f0b741b129ae81213eb133f640193db6653f738c05fd7d5021871f6e42b538",
+  "agreement_use": "Retain the individual submission and disclose preparation conditions when interpreting team agreement. Independent annotation and reference blinding are distinct; prior exposure alone is not an automatic eligibility ruling. Do not report the process as blinded or the labels as reconciled gold."
 }

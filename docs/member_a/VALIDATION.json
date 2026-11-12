@@ -3,7 +3,9 @@
     "rows": 20,
     "notes_and_lines_checked": true,
     "original_claims_and_code_preserved": true,
-    "independent_rating": false,
+    "independence_certified": false,
+    "prior_reference_exposure": true,
+    "eligibility_assessment": "not_adjudicated",
     "submission_status": "final_a_submission",
     "user_review_required": false
   },
@@ -46,8 +48,8 @@
   "tests_failed": 0,
   "working_report_pages": 15,
   "report_final_pass_warnings": 0,
-  "live_overleaf_edited": false,
-  "course_submission_performed": false,
   "standalone_source_rebuilt": true,
-  "recompiled_pdf_text_matches_packaged_pdf": true
+  "recompiled_pdf_text_matches_packaged_pdf": true,
+  "live_overleaf_edited": false,
+  "course_submission_performed": false
 }

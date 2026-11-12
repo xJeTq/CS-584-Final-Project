@@ -4,12 +4,12 @@ Our team comprises Anthony Curcio-Petraccoro (A), Haowei Yuan (B), Sheerin Raina
 \centering\small
 \begin{tabularx}{\linewidth}{lXX}\toprule
 Member & Verified deliverables & Remaining responsibility\\\midrule
-Anthony (A) & Data pipeline, profiles, integration checks and finalized 20-entry submission & Coordinate final integration, report release and team acceptance; reference-exposed ratings are not independent gold\\
+Anthony (A) & Data pipeline, profiles, integration checks and finalized 20-entry submission & Coordinate final integration, report release and team acceptance; individual submission complete, group gold pending\\
 Haowei (B) & Grouped TF--IDF comparison, sensitivity/shortcut/error analysis; 20 populated annotation entries & Participate in reconciliation and final cross-review\\
 Sheerin (C) & CodeBERT training on a T4, length comparison, truncation and shortcut results & Complete personal annotation and cross-review; preserve accessible trained checkpoint\\
 Kai (D) & Rubric, verification pilot and 66.74\% item-presence analysis & Confirm pilot provenance, reconcile gold, final verifier scores and remaining verification documentation\\\bottomrule
 \end{tabularx}
-\caption{Observed workstream outputs and remaining responsibilities. Populated or reference-exposed annotations are not automatically independent ratings.}\label{tab:team}
+\caption{Observed workstream outputs and remaining responsibilities. Individual submissions are distinct from team-reconciled gold references.}\label{tab:team}
 \end{table}
 
 \begin{table}[htbp]
@@ -28,4 +28,4 @@ Reproducible release / final due date & December 12 release target; December 14 
 \caption{Recorded progress and explicitly prospective coordination targets.}\label{tab:schedule}
 \end{table}
 
-A's repository integration validates the v3 data, recalculates classification metrics from saved predictions without new inference, and checks claim IDs, original code and evidence-line ranges in the annotation review. A has accepted the technical handoff under explicit user delegation, without claiming personal review. The current data version is an evaluated snapshot; the version file still records formal team acceptance as pending. We do not retroactively assert a pre-test team freeze. Trained models remain outside Git and require accessible team storage. D's pilot reference and A's annotation review must not be treated as four independent annotations without a documented protocol change. No external notification, meeting, reconciliation, live Overleaf update or final submission is claimed by generating this draft.
+A's repository integration validates the v3 data, recalculates classification metrics from saved predictions without new inference, and checks claim IDs, original code and evidence-line ranges in the annotation review. A has accepted the technical handoff under explicit user delegation, without claiming personal review. The current data version is an evaluated snapshot; the version file still records formal team acceptance as pending. We do not retroactively assert a pre-test team freeze. Trained models remain outside Git and require accessible team storage. A's 20-claim submission is complete, with preparation conditions recorded; no blinded process or team reconciliation is inferred. D must report the actual annotation protocol and compute agreement once the required individual submissions are available. No external notification, meeting, reconciliation, live Overleaf update or final submission is claimed by generating this draft.

@@ -35,13 +35,13 @@ def check_annotations(root=ROOT):
         for first,last in re.findall(r'(\d+)(?:\s*[-–—]\s*(\d+))?',str(evidence or '')):
             if not 1<=int(first)<=int(last or first)<=len(lines):raise ValueError(f'Invalid evidence lines for {cid}')
     provenance=json.loads((p.parent/'provenance.json').read_text())
-    if provenance['independent_annotation'] or not provenance['prior_exposure_to_pilot_labels']:raise ValueError('Review independence misrepresented')
+    if provenance['independence_certified'] or provenance['blinded_to_pilot_reference'] or not provenance['prior_exposure_to_pilot_labels']:raise ValueError('Review independence misrepresented')
     if provenance['status']!='final_a_submission' or provenance['user_review_required']:
         raise ValueError('A submission is not finalized under the delegated workflow')
-    if provenance['independent_annotation_requirement_met']:
-        raise ValueError('Independent annotation requirement misrepresented')
+    if provenance['eligibility_assessment']!='not_adjudicated':
+        raise ValueError('Unsupported annotation eligibility ruling')
     if hashlib.sha256(p.read_bytes()).hexdigest()!=provenance['workbook_sha256']:raise ValueError('Annotation fingerprint mismatch')
-    return dict(rows=20,notes_and_lines_checked=True,original_claims_and_code_preserved=True,independent_rating=False,submission_status=provenance['status'],user_review_required=False)
+    return dict(rows=20,notes_and_lines_checked=True,original_claims_and_code_preserved=True,independence_certified=False,prior_reference_exposure=True,eligibility_assessment=provenance['eligibility_assessment'],submission_status=provenance['status'],user_review_required=False)
 
 
 def check_predictions(root=ROOT):

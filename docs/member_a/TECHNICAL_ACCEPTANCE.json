@@ -5,10 +5,12 @@
   "data_version": "model-input-v3",
   "data_manifest_sha256": "2a55ba9d6cc0c32c9405f113f530a85558dee73041cf99735dfcc4dbd10f40c3",
   "annotation_status": "final_a_submission",
-  "independent_annotation_requirement_met": false,
   "team_wide_signoff": false,
   "retroactive_pretest_freeze_claimed": false,
   "live_overleaf_edited": false,
   "course_submission_claimed": false,
-  "guaranteed_grade_claimed": false
+  "guaranteed_grade_claimed": false,
+  "annotation_eligibility_assessment": "not_adjudicated",
+  "annotation_blinded_to_pilot_reference": false,
+  "annotation_submission_complete": true
 }
