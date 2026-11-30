@@ -9,8 +9,7 @@ Outputs
   results/C_token_lengths.csv      per-sample CodeBERT token counts
   results/C_truncation.csv         per class and per source: median, p90, % over 256/512,
                                    share of all tokens kept at 256/512
-  report/figures/c_token_lengths.png
-The LaTeX table is generated from the CSV by scripts/C_render_report.py.
+  results/C_token_lengths.png
 """
 from __future__ import annotations
 
@@ -84,7 +83,7 @@ def main(argv=None):
     axis.set(xscale='log', xlabel='CodeBERT tokens per snippet (log scale)', ylabel='Density')
     axis.legend(frameon=False)
     figure.tight_layout()
-    out = ROOT/'report/figures/c_token_lengths.png'
+    out = ROOT/'results/C_token_lengths.png'
     figure.savefig(out, dpi=200)
     print(f'[out] results/C_token_lengths.csv, results/C_truncation.csv, {out.relative_to(ROOT)}')
 

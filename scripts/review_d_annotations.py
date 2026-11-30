@@ -7,6 +7,7 @@ from itertools import combinations
 from pathlib import Path
 
 from openpyxl import load_workbook
+from sklearn.metrics import f1_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -128,6 +129,13 @@ def main():
                                 all_scores_zero=int(max(weights) == 0),
                                 positive_score_hit=int(any(i in cited and s > 0 for i, s in zip(ranked, weights)))))
     save_csv(RESULTS / "D_retrieval_diagnostics.csv", diagnostics)
+    gold = [row["reference_label"] for row in scores]
+    predicted = [row["rule_label"] for row in scores]
+    summary = dict(claims=n, snippets=len({row["sample_id"] for row in reference}),
+                   rule_accuracy=sum(a == b for a, b in zip(gold, predicted)) / n,
+                   rule_macro_f1=f1_score(gold, predicted, labels=sorted(LABELS), average="macro", zero_division=0))
+    save_csv(RESULTS / "D_verification_summary.csv", [summary])
+
 
 if __name__ == "__main__":
     main()

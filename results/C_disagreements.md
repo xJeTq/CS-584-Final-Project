@@ -1,6 +1,5 @@
 # C5: test samples where TF-IDF and CodeBERT disagree
-2 of 1263 test samples disagree. Read each snippet, then write the
-one-line reason (what visible code cue each model likely used). Do not run the code.
+The classifiers disagree on two of the 1,263 test samples. Scores below are malicious-cohort probabilities.
 
 ## ["xLangKode","sub275:3217855"] (xLangKode); true label MALICIOUS
 - TF-IDF (char): BENIGN, p(malicious)=0.473

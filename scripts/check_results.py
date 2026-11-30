@@ -1,4 +1,4 @@
-"""Read-only acceptance audit of Anthony's integration and annotation provenance."""
+"""Check the A workbook against the source and recompute B/C metrics from saved predictions."""
 from pathlib import Path
 import hashlib,json,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
 from src.eval import evaluate_binary
-from src.validate_current_data import validate
 
 ROOT=Path(__file__).resolve().parents[1]
 LABELS={'Supported','Partially Supported','Unsupported','Insufficient Evidence'}
@@ -66,10 +65,7 @@ def check_predictions(root=ROOT):
 
 
 def main():
-    validate(ROOT)
-    result=dict(annotation=check_annotations(),predictions=check_predictions(),
-                report_scope='Repository integration working draft; live Overleaf and final submission not changed',
-                retrained_models=False,model_inference_repeated=False)
-    print(json.dumps(result,indent=2))
+    print(json.dumps(dict(annotation=check_annotations(), predictions=check_predictions()), indent=2))
+
 
 if __name__=='__main__':main()

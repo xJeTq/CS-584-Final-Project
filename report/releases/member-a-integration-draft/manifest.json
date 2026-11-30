@@ -1,9 +1,0 @@
-{
-  "status": "integration working draft, not a submitted final or live Overleaf export",
-  "base_commit": "0ff2b17059ff7232b1ad759652a5a22d1eab0646",
-  "source_sha256": "46e895f4b6f4dd623eb13ba4b32f935c4f420dfe13bdb35c9db1f3a6e0a91c54",
-  "pdf_sha256": "f066c5d9bb4cdd5ee5f6b54648d19be518b8433850444daa00834370fd443c3b",
-  "compiled_from_this_source": true,
-  "edited_live_overleaf": false,
-  "submitted_to_course": false
-}

@@ -1,8 +1,0 @@
-source_dataset,BENIGN,MALICIOUS
-BODMAS,0,2000
-CodeNet,1997,0
-Dike,0,1818
-ExeBench,2000,0
-MalwareBazzar,0,1778
-Sorel20m,0,2000
-xLangKode,0,1519

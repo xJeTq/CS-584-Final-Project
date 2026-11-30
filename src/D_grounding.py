@@ -44,7 +44,7 @@ def evaluate(rows, output_path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fields = ["malicious_samples", "samples_with_evidence", "samples_with_items", "evidence_items", "matched_items"]
     with output_path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["source_dataset", *fields, "grounding_rate"])
         for source, tally in [("Overall", total), *sorted(stats.items())]:
             matched, count = tally["matched_items"], tally["evidence_items"]

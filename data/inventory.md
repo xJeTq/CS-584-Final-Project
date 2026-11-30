@@ -1,6 +1,6 @@
 # Verified SBAN inventory
 
-Archive: `SBAN.zip`, 2,088,146,338 bytes; SHA-256 `51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13`. Downloaded from Anthony’s shared Google Drive link. Original archive is retained at `/workspace/datasets/SBAN.zip`; files are read as data without extraction or execution.
+Archive: `SBAN.zip`, 2,088,146,338 bytes; SHA-256 `51c5d24aeadc519246f183956ee5157cce426e856c5a5f9176c12c904bae9c13`. Downloaded from Anthony’s shared Google Drive link. The ingestion script reads source members as text.
 
 ## Actual files and formats
 
@@ -50,18 +50,3 @@ Join on source + subset + ID, stripping only a trailing `.c` from IDs; `.cpp` is
 B1 supplies BENIGN and M1 supplies MALICIOUS **source-provenance targets**, not independently adjudicated snippet truth. Generated evidence labels frequently say BENIGN, PARTIALLY MALICIOUS or UNKNOWN; preserve them as `generated_final_label`, never silently overwrite the cohort target.
 
 CodeNet and ExeBench both have NLD. Evidence fields are malware-source-only. xLangKode sub275 lacks per-record LLM evidence; its antivirus scan outputs are aggregate evidence and are not joined by guessed IDs. The unfiltered source/NLD subsets are selected once; filtered alternatives are not pooled. xLangKode sub300 is retained in the original archive but excluded from selection because its inspected code has double-escaped line breaks and missing quotes. No silent code repair was attempted.
-
-## Sample join coverage (revised core candidate)
-
-```csv
-source_dataset,rows,nld_present,evidence_present,nld_mismatch,evidence_mismatch
-BODMAS,2000,2000,0,0,1018
-CodeNet,1997,1919,0,78,0
-Dike,1818,1818,1545,0,0
-ExeBench,2000,2000,0,0,0
-MalwareBazzar,1778,1778,1517,0,0
-Sorel20m,2000,2000,0,0,1094
-xLangKode,1519,1519,0,0,0
-```
-
-The current numeric mapping is BENIGN=0 / MALICIOUS=1 in label; label_name preserves text names. The six agreed columns remain present. xLangKode sub300 is now excluded **before** the 2,000/source cap; sub275 supplies its cohort. Counts are measured after global whitespace-normalized deduplication. Code, NLD and evidence missingness, plus character and lexical-token statistics, are mirrored in data/. Team schema/freeze review remains pending.

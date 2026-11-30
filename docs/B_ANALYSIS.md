@@ -1,9 +1,6 @@
 # Member B experimental analysis — October 26, 2026
 
-These are code/classification experiments and analysis notes. B6 incorporates these completed results into report/main.pdf and the verified bibliography.
-For code structure and commands see B_WORK.md; for output paths/results see
-../results/README.md. Reviewed error text is maintained in
-../results/B_error_review_notes.json and exported by scripts/analyze_b_results.py.
+[Experiment commands](../README.md) · [Result files](../results/README.md)
 
 ## Fixed protocol
 
@@ -135,11 +132,3 @@ For each example, the signed TF-IDF coefficient products plus the intercept
 reconstruct the saved model probability. This demonstrates how the linear model
 arrived at its score; it does not establish the program's actual maliciousness.
 Errors are against B1/M1 source-cohort targets, not adjudicated snippet labels.
-
-## Deliverable boundary
-
-Core B1-B5 experiments and analysis are locally complete. Token+character combined
-features and source-held-out model evaluation are optional and were not run.
-B6 is integrated in the course report and bibliography. Shared interfaces and a handoff
-note are available, but no teammate message, remote push/PR, team sign-off,
-independent D annotation or cross-member proofreading is claimed.

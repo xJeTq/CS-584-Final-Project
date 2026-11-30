@@ -4,16 +4,11 @@ __pycache__/
 /artifacts/B_models/
 data/raw/
 data/*.parquet
-report/*.aux
-report/*.log
-report/*.out
-report/*.bbl
-report/*.blg
-report/main.pdf
 
 !data/sample.parquet
 !data/pilot.parquet
-!report/main.pdf
 /artifacts/C_models/
 
 /dist/
+.DS_Store
+.vscode/

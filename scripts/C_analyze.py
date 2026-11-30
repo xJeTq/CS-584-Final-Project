@@ -12,7 +12,7 @@ Writes
   results/C_comparison.csv    C5: best TF-IDF baseline vs CodeBERT
   results/C_shortcut.csv      C5: macro-F1 on comment-free vs neutralized input
   results/C_per_source.csv    CodeBERT test accuracy per source (same layout idea as B_per_source)
-  results/C_disagreements.md  C5: 3 test samples where B and C disagree (write the reasons)
+  results/C_disagreements.csv  paired predictions for all test disagreements
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 
-from src.C_common import RESULTS, SAMPLE
+from src.C_common import RESULTS
 
 B_NAMES = {'token': 'Token TF--IDF + LR', 'char': 'Character TF--IDF + LR'}
 
@@ -91,34 +91,16 @@ def per_source(main):
     return table
 
 
-def disagreements(main, primary, k=3):
-    c = pd.read_csv(RESULTS/f'C_runs/{main}/test_normalized_predictions.csv')
-    b = pd.read_csv(RESULTS/f'B_final_test/B_test_{primary}_predictions.csv')
-    merged = c.merge(b[['id', 'probability_malicious', 'prediction']], on='id', suffixes=('_c', '_b'))
-    diff = merged[merged.prediction_c != merged.prediction_b].copy()
-    diff['gap'] = (diff.probability_malicious_c - diff.probability_malicious_b).abs()
-    diff = diff.sort_values('gap', ascending=False)
-    print(f'[disagree] {len(diff)}/{len(merged)} test samples; CodeBERT right on '
-          f'{int((diff.prediction_c == diff.label).sum())}, TF-IDF right on {int((diff.prediction_b == diff.label).sum())}')
-    picks = [subset.iloc[0] for subset in (diff[diff.prediction_c == diff.label],
-                                           diff[diff.prediction_b == diff.label]) if not subset.empty]
-    rest = diff[~diff.id.isin([p.id for p in picks])]
-    fresh = rest[~rest.source_dataset.isin([p.source_dataset for p in picks])]
-    picks += [row for _, row in pd.concat([fresh, rest]).drop_duplicates('id').head(k - len(picks)).iterrows()]
-    code = pd.read_parquet(SAMPLE, columns=['id', 'code']).set_index('id')['code']
-    name = {0: 'BENIGN', 1: 'MALICIOUS'}
-    lines = ['# C5: test samples where TF-IDF and CodeBERT disagree',
-             f'{len(diff)} of {len(merged)} test samples disagree. Read each snippet, then write the',
-             'one-line reason (what visible code cue each model likely used). Do not run the code.', '']
-    if not picks:
-        lines.append('The two models agree on every test sample; report that instead of examples.')
-    for row in picks[:k]:
-        lines += [f'## {row.id} ({row.source_dataset}); true label {name[int(row.label)]}',
-                  f'- TF-IDF ({primary}): {name[int(row.prediction_b)]}, p(malicious)={row.probability_malicious_b:.3f}',
-                  f'- CodeBERT: {name[int(row.prediction_c)]}, p(malicious)={row.probability_malicious_c:.3f}',
-                  '```c', '\n'.join(str(code.get(row.id, '')).splitlines()[:30]), '```',
-                  'Reason: ____', '']
-    (RESULTS/'C_disagreements.md').write_text('\n'.join(lines))
+def disagreements(main, primary):
+    columns = ['id', 'label', 'prediction', 'probability_malicious']
+    c = pd.read_csv(RESULTS/f'C_runs/{main}/test_normalized_predictions.csv')[columns]
+    b = pd.read_csv(RESULTS/f'B_final_test/B_test_{primary}_predictions.csv')[columns]
+    paired = c.merge(b, on=['id', 'label'], suffixes=('_codebert', '_tfidf'), validate='one_to_one')
+    if len(paired) != len(c) or len(paired) != len(b):
+        raise ValueError('Models must use identical test IDs and targets')
+    differences = paired[paired.prediction_codebert != paired.prediction_tfidf]
+    differences.to_csv(RESULTS/'C_disagreements.csv', index=False)
+    print(f'{len(differences)} disagreements across {len(paired)} test IDs.')
 
 
 def main(argv=None):
@@ -136,7 +118,7 @@ def main(argv=None):
     print(shortcut(results, args.main).round(4).to_string(index=False))
     print(per_source(args.main).round(4).to_string(index=False))
     disagreements(args.main, primary)
-    print('[out] results/C_seqlen.csv C_comparison.csv C_shortcut.csv C_per_source.csv C_disagreements.md')
+    print('[out] results/C_seqlen.csv C_comparison.csv C_shortcut.csv C_per_source.csv C_disagreements.csv')
 
 
 if __name__ == '__main__':

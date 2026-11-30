@@ -1,10 +1,4 @@
-"""Version the existing sample, correct model-input leakage, and archive old runs.
-
-Run from the repository root: python scripts/fix_duplicate_leakage.py
-Reproduce without changing the checkout:
-  python scripts/fix_duplicate_leakage.py --snapshot history/member-a-core-v2 \
-      --destination /tmp/cs584-v3-repeat
-"""
+"""Rebuild the v3 data from the verified first-stage snapshot in a new directory."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +6,6 @@ import json
 from pathlib import Path
 import shutil
 import sys
-import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
@@ -23,23 +16,6 @@ from src.experiment_io import sha256
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'model-input-v3'
 DATE = '2026-10-26'
-
-
-def snapshot_legacy(root, snapshot):
-    version = json.loads((root/'data/DATA_VERSION.json').read_text())
-    if version['version'] != 'member-a-core-v2':
-        raise ValueError('Already migrated or unexpected input version; use --snapshot to reproduce')
-    if snapshot.exists():
-        raise FileExistsError(snapshot)
-    (snapshot/'data').mkdir(parents=True)
-    (snapshot/'results').mkdir()
-    for path in (root/'data').iterdir():
-        if path.is_file():
-            shutil.copy2(path, snapshot/'data'/path.name)
-    for path in (root/'results').glob('A_*'):
-        shutil.copy2(path, snapshot/'results'/path.name)
-    shutil.copy2(root/'docs/B_WORK.md', snapshot/'B_WORK_before_repair.md')
-    return version
 
 
 def build(snapshot, destination):
@@ -134,37 +110,12 @@ def build(snapshot, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--snapshot', type=Path)
-    parser.add_argument('--destination', type=Path)
+    parser.add_argument('--snapshot', type=Path, default=ROOT/'history/member-a-core-v2')
+    parser.add_argument('--destination', type=Path, required=True, help='New output directory')
     args = parser.parse_args()
-    if args.snapshot:
-        if not args.destination or args.destination.exists():
-            raise ValueError('Reproduction requires a new --destination directory')
-        result = build(args.snapshot.resolve(), args.destination.resolve())
-    else:
-        if args.destination:
-            raise ValueError('--destination requires --snapshot')
-        snapshot = ROOT/'history/member-a-core-v2'
-        snapshot_legacy(ROOT, snapshot)
-        with tempfile.TemporaryDirectory(prefix='cs584-repair-') as temporary:
-            staged = Path(temporary)
-            result = build(snapshot, staged)
-            for path in (ROOT/'results').glob('B_*'):
-                if path.is_dir():
-                    shutil.move(str(path), snapshot/'results'/path.name)
-            for path in staged.rglob('*'):
-                if path.is_file():
-                    target = ROOT/path.relative_to(staged)
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(path, target)
-        (snapshot/'SUPERSEDED.md').write_text(
-            '# Historical model-input v2 artifacts\n\n'
-            'Superseded by model-input-v3 on October 26, 2026. B validation/CV results '
-            'here used the old manifest and are not current performance estimates. '
-            'A correctly documented its whitespace-only deduplication and remaining '
-            'comment-varying duplicate risk. See docs/DATA_CHANGELOG.md for the repair.\n')
-    print(json.dumps({key: value for key, value in result.items()
-                      if key != 'artifact_sha256'}, indent=2))
+    args.destination.mkdir(parents=True, exist_ok=False)
+    result = build(args.snapshot.resolve(), args.destination.resolve())
+    print(f"Prepared {result['rows']:,} samples in {args.destination}")
 
 
 if __name__ == '__main__':

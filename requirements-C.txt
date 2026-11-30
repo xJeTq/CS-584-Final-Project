@@ -1,4 +1,4 @@
-# Member C extras (CodeBERT / BiLSTM). Install on top of requirements.lock.txt:
+# Member C extras (CodeBERT). Install on top of requirements.lock.txt:
 #   pip install -r requirements.lock.txt -r requirements-C.txt
 # On Google Colab, torch is preinstalled; the other three are enough.
 # Exact installed versions are recorded per run in results/C_runs/<run>/env.json.

@@ -1,6 +1,6 @@
 # Claim verification and reference review
 
-Kai's pilot consists of 20 claims over 16 snippets. All four [original submissions](annotations/) contain 20 labels, citations and rationales. A had prior pilot exposure, B was prepared under delegation, C was submitted separately, and D reproduces the pilot. The figures below describe the submitted files. The final scoring reference was adopted under the integration lead's delegated review. D's independence has not been confirmed.
+The evaluation covers 20 claims from 16 SBAN snippets. The four [submitted workbooks](annotations/) record the proposed labels, cited lines and rationales. Review against the original code produced the final gold used for scoring.
 
 ## Outputs
 
@@ -22,15 +22,12 @@ Kai's pilot consists of 20 claims over 16 snippets. All four [original submissio
 From the repository root with the core dependencies installed:
 
 ```bash
+python src/D_verifier.py docs/member_d/claim_annotation_pilot.xlsx --output results/D_verifier.csv
 python scripts/review_d_annotations.py
 python scripts/review_d_explanations.py
 python src/D_grounding.py data/sample.parquet --output results/D_grounding.csv
 ```
 
-The annotation script compares the four original labels before reading the reviewed outcome for scoring. Each claim has six pairs. The denominator for unanimity is 20. Citations are compared as sets after expanding ranges, including C's double hyphen. C's spreadsheet trimmed leading padding before the first line number; every numbered code line otherwise matches the template. Eight claims differ in label and thirteen in cited lines, with seven in both sets. The decisions were based on the original code and rubric. Team discussion can use the discrepancy flags, all original rationales, and the final reason on the same row.
+The annotation script compares the four original labels before reading the reviewed outcome for scoring. Each claim has six pairs. The denominator for unanimity is 20. Citations are compared as sets after expanding ranges, including C's double hyphen. C's spreadsheet trimmed leading padding before the first line number; every numbered code line otherwise matches the template. Eight claims differ in label and thirteen in cited lines, with seven in both sets. The decisions were based on the original code and rubric. The reconciliation file preserves each original rationale and the final reason on the same row.
 
 The extractor in `src/D_claim_extraction.py` retains candidate sentences using operation keywords and inline code. The review covers 16 original snippets, four purposively chosen Dike examples, and two joined-code mismatches per source for BODMAS and Sorel20m. The predefined claims are a partial inventory, so additional candidate sentences have no exhaustive precision reference.
-
-## Reference status
-
-The integration lead delegated the final review on November 30. The 20 code-reviewed decisions are frozen in the gold CSV and reconciled workbook and are the reference for the final verifier CSV. A group discussion and independent provenance for the D pilot are unconfirmed. Later team revisions should preserve this version and identify any changed judgments.

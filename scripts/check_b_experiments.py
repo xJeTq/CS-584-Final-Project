@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import subprocess
+import argparse
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from src.experiment_io import (LOCK, LEDGER, SOURCE_SNAPSHOT, check_locked_inputs,
-                               read_json, sha256, write_json)
+                               read_json, sha256, verify_input_hashes)
 from src.eval import evaluate_binary
 from src.validate_current_data import validate
 
@@ -86,7 +86,7 @@ def check_source_and_shortcut(lock, sample, predictions, metrics):
         assert np.isclose(shortcut.loc[partition, 'delta_macro_f1'], neutral['macro_f1']-original['macro_f1'])
 
 
-def check_coefficients(lock, sample, manifest):
+def check_coefficients(lock, sample, manifest, with_models):
     """Verify ranked weights, review categories and actual training contexts."""
     for filename, model_name in [('B_coefficients.csv', 'char'), ('B_coefficients_token.csv', 'token'),
                                   ('B_coefficients_neutralized.csv', 'char_neutralized')]:
@@ -94,6 +94,13 @@ def check_coefficients(lock, sample, manifest):
         assert len(table) == 40 and table.groupby('label').size().to_dict() == {'BENIGN': 20, 'MALICIOUS': 20}
         assert set(table.category) <= {'real API', 'decompiler artifact', 'generic token'}
         assert table.review_note.str.strip().ne('').all() and table.review_method.str.strip().ne('').all()
+        assert table.groupby('label')['rank'].apply(lambda ranks: sorted(ranks) == list(range(1, 21))).all()
+        for row in table.itertuples(index=False):
+            assert (row.coefficient < 0) == (row.label == 'BENIGN')
+            for example in json.loads(row.training_contexts):
+                assert manifest.loc[example['id'], 'split'] == 'train'
+        if not with_models:
+            continue
         model = joblib.load(lock['models'][model_name]['path'])
         vectorizer = model.named_steps['tfidf']
         names = vectorizer.get_feature_names_out()
@@ -104,9 +111,7 @@ def check_coefficients(lock, sample, manifest):
             assert table[table.label == label].sort_values('rank').feature.tolist() == names[indices].tolist()
         for row in table.itertuples(index=False):
             assert np.isclose(row.coefficient, weights[row.feature], atol=1e-12, rtol=0)
-            assert (row.coefficient < 0) == (row.label == 'BENIGN')
             for example in json.loads(row.training_contexts):
-                assert manifest.loc[example['id'], 'split'] == 'train'
                 assert row.feature in vectorizer.build_analyzer()(sample.loc[example['id'], 'code'])
 
 
@@ -125,23 +130,16 @@ def check_error_examples(sample, predictions):
         assert np.isclose(1/(1+np.exp(-row.reconstructed_logit)), row.probability_malicious, atol=1e-8)
 
 
-def check_deliverables():
-    """Check pilot isolation, required files and the deferred report boundary."""
-    pilot = json.loads(Path('results/B_pilot_validation/B_run.json').read_text())
-    assert not pilot['test_evaluated'] and pilot['train_rows'] == 382 and pilot['evaluation_rows'] == 54
-    files = ['results/B_baselines.csv', 'results/B_sensitivity.csv', 'results/B_sensitivity.png',
-             'results/B_shortcut.csv', 'results/B_per_source.csv', 'results/B_coefficients.csv',
-             'results/B_coefficients_token.csv', 'results/B_coefficients_neutralized.csv',
-             'results/B_error_examples.csv', 'results/B_confusion_matrix.png',
-             'docs/B_ANALYSIS.md', 'docs/B_HANDOFF.md', 'docs/B_EXPERIMENT_CHECKLIST.md']
-    assert all(Path(path).is_file() for path in files)
-    return files
-
-
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--with-models', action='store_true', help='Also verify local fitted weights and coefficients')
+    args = parser.parse_args()
     validate(Path(__file__).resolve().parents[1])
     lock, ledger = read_json(LOCK), read_json(LEDGER)
-    archived_sources = check_locked_inputs(lock)
+    if args.with_models:
+        check_locked_inputs(lock)
+    else:
+        verify_input_hashes(lock['input_sha256'], source_snapshot=SOURCE_SNAPSHOT)
     assert ledger['lock_sha256'] == sha256(LOCK) and ledger['status'] == 'complete'
     assert ledger['primary_model_selected_before_test'] == lock['primary_model'] == 'char'
     manifest = pd.read_csv('data/split_manifest.csv').set_index('id')
@@ -149,35 +147,13 @@ def main():
     predictions, metrics = check_predictions(lock, ledger, manifest)
     check_cv(lock, manifest)
     check_source_and_shortcut(lock, sample, predictions, metrics)
-    check_coefficients(lock, sample, manifest)
+    check_coefficients(lock, sample, manifest, args.with_models)
     check_error_examples(sample, predictions)
-    files = check_deliverables()
-    result = dict(date='2026-10-26', scope='B1-B5 experiments; B6 compilation tracked in report/B6_validation.json',
-                  status='PASS', data_version='model-input-v3',
-                  requirements=dict(B1='PASS: shared preprocessing/metrics and pilot',
-                                    B2='PASS: frozen configurations; two one-pass test baselines',
-                                    B3='PASS: all 24 grouped five-fold settings and plot',
-                                    B4='PASS: seven sources, shared regex and locked neutralized retraining',
-                                    B5='PASS: 40 classified coefficients per model; five real FP/FN cases; confusion matrix'),
-                  model_test_evaluation_counts={name: item['metric_evaluations'] for name, item in ledger['models'].items()},
-                  metrics_recomputed_from_saved_predictions=True, model_inference_repeated=False,
-                  primary_model_locked_before_test='char', cv_group_crossings=0,
-                  reports_unchanged=not bool(subprocess.check_output(
-                      ['git', 'diff', '--name-only', '--', 'report'], text=True).strip()),
-                  external_notifications_sent=False,
-                  git_commit_or_push_performed=False, formal_team_signoff_claimed=False,
-                  outside_experiment_scope=['B6 independently validated in report/B6_validation.json', 'Actual C/A notification and remote publication',
-                                            'Independent D gold annotation and cross-member proofreading'],
-                  optional_not_run=['Combined token+character features', 'Source-held-out model experiment'],
-                  lock_sha256=sha256(LOCK), ledger_sha256=sha256(LEDGER),
-                  deliverable_sha256={path: sha256(path) for path in files})
-    result['evaluated_source_snapshot'] = dict(
-        path=str(SOURCE_SNAPSHOT.relative_to(Path.cwd())),
-        sha256=sha256(SOURCE_SNAPSHOT), archived_inputs_verified=archived_sources)
-    write_json('results/B_experiment_checks.json', result)
-    print('PASS: B1-B5 local experiment deliverables, frozen inputs, one test pass/model, saved prediction metrics, '
-          '24 CV settings, group isolation, seven sources, classified coefficients and five explained errors. '
-          'No inference rerun or external publication; report validation is separate.')
+    pilot = read_json('results/B_pilot_validation/B_run.json')
+    assert not pilot['test_evaluated'] and (pilot['train_rows'], pilot['evaluation_rows']) == (382, 54)
+    print('PASS: B predictions, metrics, 24 CV settings, group isolation, seven sources, coefficients and errors.')
+    if args.with_models:
+        print('PASS: fitted model hashes, coefficient ranks and training contexts.')
 
 
 if __name__ == '__main__':

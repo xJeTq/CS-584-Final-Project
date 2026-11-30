@@ -1,2 +1,0 @@
-feature_kind,partition,config,original_macro_f1,neutralized_macro_f1,delta_macro_f1,neutralized_fit_seconds,train_changed_rows,validation_changed_rows,normalized_validation_overlap_rows,neutralized_validation_overlap_rows
-char,validation,"{'C': 10.0, 'class_weight': None, 'penalty': 'l2'}",0.9982011525795829,0.997303617594975,-0.0008975349846078728,5.652096499688923,5354,660,61,61
