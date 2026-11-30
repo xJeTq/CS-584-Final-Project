@@ -65,3 +65,7 @@ saved outputs and local ignored models; no fitting or test inference occurs.
 Code/API guidance is in [B_WORK.md](../docs/B_WORK.md), interpretation in
 [B_ANALYSIS.md](../docs/B_ANALYSIS.md). Scores concern SBAN source-cohort labels;
 source/style confounding remains. The completed B6 report integration is indexed in report/README.md.
+
+## Verification review
+
+The [D output index](../docs/member_d/README.md) links agreement, the 20 reviewed predictions, positional/positive-similarity diagnostics, the 24-record explanation review, ten extraction checks and the original pilot.

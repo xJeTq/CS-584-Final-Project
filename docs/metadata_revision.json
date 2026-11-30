@@ -6,13 +6,15 @@
       "path": "CONTRIBUTIONS.md",
       "before_sha256": "7a0f528d2865d84004d1d4a1ef844dea64203c7cc491ff1d2dedf0ddee4dca2f",
       "after_sha256": "a0475dfd646ea210db2af83f047fd8a750482b816cc4ecfa5d00054e343d71fb",
-      "kind": "documentation/reference wording"
+      "kind": "documentation/reference wording",
+      "snapshot_path": "history/metadata_revision/CONTRIBUTIONS.md"
     },
     {
       "path": "README.md",
       "before_sha256": "85f1ebccf970efd781a9edc109686c777e4bfa7b4b82279930241d3ce7dc1739",
       "after_sha256": "920dfb8f2fe02fbea7fca1c2a6dab7a93c7f0a230fbc52cbd99337720803703a",
-      "kind": "documentation/reference wording"
+      "kind": "documentation/reference wording",
+      "snapshot_path": "history/metadata_revision/README.md"
     },
     {
       "path": "docs/B_ANALYSIS.md",
@@ -24,7 +26,8 @@
       "path": "docs/member_d/README.md",
       "before_sha256": "5fb197d0493330b866d17a0569a439d1eade6fe77dd1e54cb532a4412cf1c669",
       "after_sha256": "c95985e55cd7d05ab22ba77c0aa938da7e566d1f3158ab4accb49bab82067378",
-      "kind": "documentation/reference wording"
+      "kind": "documentation/reference wording",
+      "snapshot_path": "history/metadata_revision/docs/member_d/README.md"
     },
     {
       "path": "history/B_final_source/scripts/analyze_b_results.py",
@@ -94,7 +97,8 @@
       "after_sha256": "d081f8874aa6cc60d3e5dd90c2e35a62ea4cf90c95dd798173783c8ae60bf04c",
       "kind": "workbook theme/title metadata only",
       "data_cells_unchanged": true,
-      "data_cells_sha256": "9934f54c371570a27dded65fa47135b7ce8a0c19fd6a84d56ee4f5b48ea326dc"
+      "data_cells_sha256": "9934f54c371570a27dded65fa47135b7ce8a0c19fd6a84d56ee4f5b48ea326dc",
+      "snapshot_path": "history/metadata_revision/docs/member_d/annotations/C/claim_annotation_C.xlsx"
     },
     {
       "path": "docs/member_d/annotations/D/claim_annotation_D.xlsx",

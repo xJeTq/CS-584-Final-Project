@@ -1,158 +1,36 @@
-# Member D: verification and team annotation
+# Claim verification and reference review
 
-Owner: Kai Wei (D). All four members contribute independent annotations.
+Kai's pilot consists of 20 claims over 16 snippets. All four [original submissions](annotations/) contain 20 labels, citations and rationales. A had prior pilot exposure, B was prepared under delegation, C was submitted separately, and D reproduces the pilot. The figures below describe the submitted files. The final scoring reference was adopted under the integration lead's delegated review. D's independence has not been confirmed.
 
-## Existing work
+## Outputs
 
-| File | Purpose / status |
+| File | Contents |
 |---|---|
-| [annotation_rubric.md](annotation_rubric.md) | Four labels, decision rules, examples, and evidence-line instructions |
-| [claim_annotation.xlsx](claim_annotation.xlsx) | Shared blank template: 20 claims (D01-D20), 16 code snippets, two sources |
-| [Original pilot reference](claim_annotation_pilot.xlsx) | Original single pilot reference used for the existing pilot scores; copied unchanged into D's submission path |
-| [D_verifier.py](../../src/D_verifier.py) | Rule-based support labels and evidence lines; TF-IDF top-three line retrieval |
-| [D_grounding.py](../../src/D_grounding.py) | Literal presence of extracted inline Evidence items, overall and by source |
-| [D_verifier.csv](../../results/D_verifier.csv) | Pilot: label agreement 4/20; rule evidence hits 11/20; retrieval hits 16/20 |
-| [D_grounding.csv](../../results/D_grounding.csv) | 4,425 matching items out of 6,630 extracted items (66.74%) |
+| [Rubric](annotation_rubric.md) and [template](claim_annotation.xlsx) | Four support categories and original numbered snippets |
+| [Decisions](review_decisions.csv) | Editable claim-level reference, evidence and reasons from the integration review |
+| [Reconciliation](reconciliation.csv) | All four original votes, citations and notes next to every review decision |
+| [Reviewed CSV](gold_claims.csv) and [workbook](claim_annotation_reconciled.xlsx) | Equivalent 20-row references in claim order |
+| [Agreement](../../results/D_annotation_agreement.csv) | 96/120 agreeing pairs, 12/20 unanimous; A/B/D identical, each agrees with C on 12/20 |
+| [Reviewed verifier](../../results/D_verifier_final.csv) and [pilot](../../results/D_verifier.csv) | Rule label / rule line hit / retrieval top-three: 4/20, 10/20, 17/20 for reviewed; 4/20, 11/20, 16/20 for pilot |
+| [Retrieval diagnostics](../../results/D_retrieval_diagnostics.csv) | First three token-bearing lines hit 8/20; positive-similarity TF-IDF hits 14/20 |
+| [Explanation review](../../results/D_explanation_review.csv) | 24 distinct records, including four code-join mismatches and the ambiguous Serpent literal |
+| [Extraction spot check](../../results/D_extraction_spotcheck.csv) | 24 candidates from ten explanations; 13/13 preselected claims recovered verbatim |
+| [Grounding](../../results/D_grounding.csv) | 4,425 of 6,630 extracted evidence items present |
 
-The next task is independent team annotation and evaluation on reconciled labels.
-D's submission file now contains the existing pilot reference. Its authorship and
-independent-annotation status are awaiting Kai's confirmation. If it is Kai's
-original independent annotation, retain it as D's submission; otherwise use the
-blank template for an independent submission and keep the pilot reference separate.
-Reviewing or copying an existing reference does not create a new independent rating.
-During independent annotation, use the blank workbook and rubric, without consulting the annotation review,
-pilot labels or other submissions.
+## Reproduce
 
-## Where each person works
-
-A's finalized file contains all 20 judgments, with preparation conditions in provenance.json. Prior reference exposure is recorded; no automatic eligibility judgment is made. B's file has 20 populated entries. C's file remains a blank copy of the shared template. D's file is populated from
-the existing pilot reference, including labels, evidence lines and notes.
-Each submission covers **all 20 claims** and uses its own path below.
-
-| Role / member | Download, edit and submit this file | Suggested branch |
-|---|---|---|
-| A / Anthony Curcio-Petraccoro | [annotations/A/claim_annotation_A.xlsx](annotations/A/claim_annotation_A.xlsx) | `member-a/d-annotations` |
-| B / Haowei Yuan | [annotations/B/claim_annotation_B.xlsx](annotations/B/claim_annotation_B.xlsx) | `member-b/d-annotations` |
-| C / Sheerin Raina | [annotations/C/claim_annotation_C.xlsx](annotations/C/claim_annotation_C.xlsx) | `member-c/d-annotations` |
-| D / Kai Wei | [annotations/D/claim_annotation_D.xlsx](annotations/D/claim_annotation_D.xlsx) | `member-d/d-annotations` |
-
-Current status: A has 20 finalized entries (reference exposure disclosed), B has 20 populated entries, C awaits submission; D has 20 populated rows with
-independent-annotation provenance awaiting confirmation. Leave the shared template
-unchanged. Preserve each person's submitted file after reconciliation; record the
-agreed answers separately.
-
-## What to annotate
-
-1. Read [the rubric](annotation_rubric.md) before starting.
-2. Open your workbook in Excel, LibreOffice, or another editor that preserves XLSX.
-   Use the `Claims` sheet. Row 2 is the header; rows 3-22 are the 20 claims.
-3. Read column D (`Claim`) alongside column E (`Original code (numbered)`).
-   Judge the stated operation from the visible code. The source's malware label
-   is not the answer to whether a particular claim is supported.
-4. Fill only columns F-H:
-
-| Column | Required entry |
-|---|---|
-| F: Label | Exactly one of `Supported`, `Partially Supported`, `Unsupported`, `Insufficient Evidence` |
-| G: Evidence lines | Original one-based code-line numbers, e.g. `4, 7-9`. Cite the smallest relevant set. For missing context, cite the boundary such as the external call. If no relevant line exists, leave blank and explain in Notes. |
-| H: Notes | A short reason: what the visible code establishes, contradicts, or leaves unresolved. For partial support, identify both parts. |
-
-Keep columns A-E, claim order, line numbering, sheet name, and file name unchanged.
-Comments or a string's presence can establish text presence; claims about behavior
-require examining its executable use. An external call does not establish the
-implementation of the missing function. Read the snippets as text; do not run them.
-
-Before submitting, check that all 20 labels are filled, every row has a reason,
-and every cited line exists in its own snippet. Save as `.xlsx` and reopen the file
-to confirm your entries were retained. No model training or code execution is
-needed for this task.
-
-## Pull, annotate, and upload
-
-Run from the repository root with your current changes already saved. Example for
-**A**; B/C/D replace both variable values using the table above. Create the branch
-once; on later visits switch to that existing branch.
+From the repository root with the core dependencies installed:
 
 ```bash
-git switch main
-git pull --ff-only origin main
-ANNOTATOR=A
-ANNOTATION_BRANCH=member-a/d-annotations
-git switch -c "$ANNOTATION_BRANCH"
+python scripts/review_d_annotations.py
+python scripts/review_d_explanations.py
+python src/D_grounding.py data/sample.parquet --output results/D_grounding.csv
 ```
 
-Open `docs/member_d/annotations/A/claim_annotation_A.xlsx` (or your B/C/D path),
-complete the independent annotation, and close the spreadsheet editor. Then:
+The annotation script compares the four original labels before reading the reviewed outcome for scoring. Each claim has six pairs. The denominator for unanimity is 20. Citations are compared as sets after expanding ranges, including C's double hyphen. C's spreadsheet trimmed leading padding before the first line number; every numbered code line otherwise matches the template. Eight claims differ in label and thirteen in cited lines, with seven in both sets. The decisions were based on the original code and rubric. Team discussion can use the discrepancy flags, all original rationales, and the final reason on the same row.
 
-```bash
-git add "docs/member_d/annotations/$ANNOTATOR/claim_annotation_$ANNOTATOR.xlsx"
-git diff --cached --stat
-git commit -m "Complete member $ANNOTATOR independent claim annotations"
-git push -u origin "$ANNOTATION_BRANCH"
-```
+The extractor in `src/D_claim_extraction.py` retains candidate sentences using operation keywords and inline code. The review covers 16 original snippets, four purposively chosen Dike examples, and two joined-code mismatches per source for BODMAS and Sorel20m. The predefined claims are a partial inventory, so additional candidate sentences have no exhaustive precision reference.
 
-Open a pull request from that branch into `main`, identifying the member and that
-20 claims are complete. Finish your own annotations before reviewing anyone else's
-workbook or PR. D collects the four submissions and merges the separate file changes
-after independent annotation is complete. For an update on an existing branch,
-use `git switch "$ANNOTATION_BRANCH"` rather than creating it again.
+## Reference status
 
-Alternatively, download your workbook through GitHub, edit it locally, and use
-**Add file → Upload files** in your own `annotations/A`, `B`, `C`, or `D` folder.
-Keep the exact filename and propose the replacement on a branch with a pull request.
-
-## D's collection and reconciliation task
-
-1. Confirm D's reference provenance as described above before treating it as one
-   of the four independent ratings. Collect A-D's 20-row submissions and check that their claim IDs and columns A-E
-   match the shared template. Resolve missing labels, invalid line references, and
-   accidental edits with the corresponding annotator before scoring agreement.
-2. Compute raw agreement **before discussion**, using the original label choices.
-   Report pairwise agreement: agreeing label pairs divided by 120 (20 claims times
-   six annotator pairs). Also report the proportion of claims with unanimous labels
-   out of 20. Keep these definitions alongside the counts. Evidence-line differences
-   are reviewed separately; these agreement scores concern support labels.
-3. Discuss every label or evidence disagreement with the team. Keep original answers,
-   the final label/lines, and the reason for the resolution. A majority vote alone
-   does not replace checking the code and rubric.
-4. Save the agreed references as `docs/member_d/gold_claims.csv` with columns
-   `claim_id,sample_id,source,claim,code,label,evidence_lines,notes`. Code is the
-   same original numbered snippet; preserve the exact claims and IDs.
-5. Also save `docs/member_d/claim_annotation_reconciled.xlsx` in the template's
-   existing layout, with the same agreed values. The current verifier reads XLSX,
-   so keep this workbook and `gold_claims.csv` consistent by claim ID.
-6. Save `results/D_annotation_agreement.csv` (metric, numerator, denominator, value)
-   and `docs/member_d/reconciliation.csv` (claim ID, each original label/evidence,
-   agreed label/evidence, and resolution notes).
-7. Re-evaluate using the reconciled workbook, keeping pilot results separate:
-
-```bash
-python src/D_verifier.py docs/member_d/claim_annotation_reconciled.xlsx \
-  --output results/D_verifier_final.csv
-```
-
-The rule baseline yields support-label accuracy and evidence hits. TF-IDF yields
-top-three evidence hits; it does not predict a support label. Report each metric's
-actual denominator. Include the agreement results, final verifier comparison, and
-3-4 reconciled cases in Overleaf. The output paths in this section are planned
-deliverables and are created after the four submissions are complete.
-
-## Remaining plan
-
-1. **A:** all 20 entries are submitted; retain the recorded preparation conditions. **C:** complete the outstanding submission. Independent annotation is not synonymous with complete reference blinding. **B:** retain the original populated submission. **D:** confirm the
-   populated reference's authorship and independence, or submit an independent
-   annotation from the blank template.
-2. **D + A-D:** calculate agreement, reconcile differences, freeze the gold references,
-   and run final verification evaluation.
-3. **D:** add the 20-30-sample explanation-review/mismatch log, implement the planned
-   sentence/keyword claim extraction and document a ten-explanation spot check.
-   Include an ambiguous-string case alongside direct support, an external call,
-   and an unobservable behavior in the final case analysis.
-4. **D:** update Task 2 methods/results and the shared abstract/conclusion in Overleaf
-   with the final scores and annotation process. Add the completed work to
-   `CONTRIBUTIONS.md`.
-5. **A coordinates, all members review:** compile the final report, export a matching
-   source/PDF release snapshot, verify the code handoff, and prepare the presentation.
-
-Optional after the core tasks: an NLI verifier and a multi-rater agreement statistic.
-Raw label agreement and the reconciled-reference evaluation are the core deliverables.
+The integration lead delegated the final review on November 30. The 20 code-reviewed decisions are frozen in the gold CSV and reconciled workbook and are the reference for the final verifier CSV. A group discussion and independent provenance for the D pilot are unconfirmed. Later team revisions should preserve this version and identify any changed judgments.

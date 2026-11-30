@@ -1,16 +1,16 @@
 The archive scan covered 3,742,729 source records, including the excluded xLangKode release, and removed 16 whitespace-empty rows before capped selection. The selected pool contained 14,000 records. Excluding 81 empty/comment-only records and 807 whitespace-normalized duplicates produced the initial 13,112-row sample. The v3 lexical correction removed another 606 duplicates, leaving 12,506 rows: 3,997 BENIGN and 8,509 MALICIOUS targets. The pilot contains 490 rows, 70 per source. Tables~\ref{tab:status}--\ref{tab:length} summarize the current sample; profiles and duplicate mappings are stored under \texttt{data/V3\_*} and \texttt{results/data\_v3/}.
 Main train/validation/test counts are 9,964/1,279/1,263; the separate source-held-out manifest contains 7,802/976/3,728 rows. The lexical sample is globally unique, and each neutralized group belongs to one partition.
 
-\input{tables/data_counts}
-\input{tables/data_missing}
-\input{tables/data_lengths}
+
+
+
 
 The sample has 78 NLD/code mismatches and 2,112 evidence/code mismatches. Mismatched metadata is retained separately from exact-code joins. Accepted evidence is available for 1,459 Dike and 1,429 MalwareBazzar records; BODMAS/Sorel20m evidence remains quarantined, and the retained xLangKode subset lacks per-record LLM evidence. These coverage differences guide the claim-verification sample.
 
 The initial style review inspected ten examples per source. Ordinary source, decompiler conventions and generated templates differ sharply across collections, motivating the coefficient and neutralization analyses in Section~4.2.
-\begin{figure}[ht]\centering
-\includegraphics[width=.85\linewidth]{../results/data_v3/D_label_distribution.png}
-\caption{Current v3 target distribution by source.}\label{fig:labels}\end{figure}
-\begin{figure}[ht]\centering
-\includegraphics[width=.80\linewidth]{../results/data_v3/D_code_lengths.png}
-\caption{Character-length histogram by cohort. Long tails compress the lower range.}\label{fig:length}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.49\linewidth]{figures/abc_a_label_distribution_sky.png}\hfill
+\includegraphics[width=.49\linewidth]{figures/abc_a_code_lengths_log_sky.png}
+\caption{Target counts by collection (left) and character lengths by cohort (right). The length distribution uses a log scale to show both short snippets and the long tail.}\label{fig:labels}
+\end{figure}

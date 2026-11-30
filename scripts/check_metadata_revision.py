@@ -21,7 +21,7 @@ def worksheet_hash(blob):
 def validate(root=ROOT):
     root=Path(root);record=json.loads((root/'docs/metadata_revision.json').read_text())
     for item in record['changes']:
-        content=(root/item['path']).read_bytes()
+        content=(root/item.get('snapshot_path', item['path'])).read_bytes()
         if hashlib.sha256(content).hexdigest()!=item['after_sha256']:raise ValueError(f"Current checksum differs: {item['path']}")
         if item['kind']=='review_method wording only' and semantic_hash(content.decode())!=item['non_review_columns_sha256']:
             raise ValueError(f"Experiment fields changed: {item['path']}")

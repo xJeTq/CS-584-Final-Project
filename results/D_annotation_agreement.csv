@@ -1,0 +1,9 @@
+metric,numerator,denominator,value
+pairwise_all_files,96,120,0.8
+unanimous_all_files,12,20,0.6
+AB,20,20,1.0
+AC,12,20,0.6
+AD,20,20,1.0
+BC,12,20,0.6
+BD,20,20,1.0
+CD,12,20,0.6

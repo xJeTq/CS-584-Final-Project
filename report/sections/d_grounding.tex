@@ -32,37 +32,3 @@ under this rule and contributed no items to the denominator. The measured rate
 captures lexical overlap for the extracted spans. Claim correctness requires
 examining how a matched item is used in context. Unmarked descriptions and
 fenced excerpts fall outside this estimate.
-
-\paragraph{Pilot case studies.}
-The following examples come from the 20-claim pilot and use a single reference
-annotation. They illustrate the two verifiers' outputs before team reconciliation.
-
-\begin{itemize}
-\item \textbf{D04, direct support.} The claim says that \texttt{main} simply
-returns zero. Line~10 reads \verb|return 0;|. The reference label is
-\emph{Supported} (lines~8--11). The rule verifier predicted \emph{Supported}
-with line~8, and TF--IDF ranked lines~10, 8, and~1. The first retrieved line
-contains the return statement.
-
-\item \textbf{D20, string in executable context.} The claim identifies the
-standard Hello, World! program. Line~6 reads
-\verb|std::cout << "Hello, World!" << std::endl;|. The reference label is
-\emph{Supported} (lines~5--7). The rule verifier returned \emph{Insufficient
-Evidence} with no lines, and TF--IDF ranked lines~6, 1, and~2. The output
-statement establishes how the literal is used.
-
-\item \textbf{D01, external call.} The claim characterizes \texttt{sub\_401868}
-as a typical Windows procedure with no known malicious behavior. Line~10 reads
-\verb|sub_401868();|. The reference label is \emph{Insufficient Evidence}
-(line~10). The rule verifier predicted \emph{Supported} at line~10, and
-TF--IDF ranked lines~10, 4, and~1. The call site leaves the function's origin
-and implementation unresolved.
-
-\item \textbf{D17, unobservable effect.} The claim says the function prints the
-decimal value of \texttt{a1} when \texttt{a2} is non-null. Lines~3--5 show
-\verb|if (a2)|, \verb|*a2 = 48;|, and a call to \texttt{sub\_42906A}.
-The reference label is \emph{Insufficient Evidence} (lines~3--5). The rule
-verifier predicted \emph{Supported} with lines~1, 3, 4, and~5, and TF--IDF
-ranked lines~3, 5, and~1. The conditional store is visible. Console output
-and decimal formatting depend on behavior outside the visible snippet.
-\end{itemize}

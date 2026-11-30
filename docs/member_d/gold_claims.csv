@@ -1,0 +1,226 @@
+claim_id,sample_id,source,claim,code,label,evidence_lines,notes
+D01,"[""Dike"",""2d4b7852a2f1e70e12f14049ad0e8281160b7f04b781836711681def3a48e50e""]",Dike,The function `sub_401868` is also a typical Windows procedure and is not associated with any known malicious behavior.," 1 | #include <iostream>
+ 2 | #include <string>
+ 3 | #include <cstdint>
+ 4 | #include <windows.h>
+ 5 | #include <stdbool.h>
+ 6 | 
+ 7 | BOOL sub_401D58()
+ 8 | {
+ 9 |   FindAtomA(0);
+10 |   sub_401868();
+11 |   return IsWindow(0);
+12 | }",Insufficient Evidence,10,The call identifies the helper. Its body and the origin needed to assess its security behavior are missing.
+D02,"[""Dike"",""10e547930289e53dccd50558301ef6474a7f6fcc492e6b4431370b71cdfbe560""]",Dike,The function `sub_41226C` is a standard system call that is commonly used in Windows environments for security checks and permissions.," 1 | #include <iostream>
+ 2 | #include <cstdint>
+ 3 | #include <string>
+ 4 | #include <stdbool.h>
+ 5 | 
+ 6 | int __usercall sub_41936C@<eax>(_BYTE *a1@<eax>, _BYTE *a2@<edx>)
+ 7 | {
+ 8 |   int v2; // ebx
+ 9 | 
+10 |   v2 = sub_41226C(a1, a2);
+11 |   if ( v2 == -1 )
+12 |     sub_419334();
+13 |   return v2;
+14 | }",Insufficient Evidence,10,The helper returns a value. Its implementation and API identity are unknown. The branch that consumes its return value cannot settle the permission claim.
+D03,"[""Dike"",""716a8b202eacfa70afb3525530d514f766e509484c2205124cb69634a3d88928.cpp""]",Dike,The code snippet is a straightforward C++ program that includes basic input-output operations and system calls.," 1 | // Add necessary headers here
+ 2 | #include <iostream>
+ 3 | #include <cstdint>
+ 4 | #include <string>
+ 5 | #include <stdbool.h>
+ 6 | #include <windows.h>
+ 7 | 
+ 8 | int main() {
+ 9 |     // Your code here
+10 |     return 0;
+11 | }",Unsupported,8-11,"The entire main body is available and only returns zero. The two headers describe available interfaces, while the claim asserts executed I/O and system calls."
+D04,"[""Dike"",""716a8b202eacfa70afb3525530d514f766e509484c2205124cb69634a3d88928.cpp""]",Dike,"The `main` function simply calls a `return 0;` statement, which is a common pattern in many C++ programs."," 1 | // Add necessary headers here
+ 2 | #include <iostream>
+ 3 | #include <cstdint>
+ 4 | #include <string>
+ 5 | #include <stdbool.h>
+ 6 | #include <windows.h>
+ 7 | 
+ 8 | int main() {
+ 9 |     // Your code here
+10 |     return 0;
+11 | }",Supported,"8, 10",The main declaration identifies the function and its only statement returns zero.
+D05,"[""Dike"",""3fd58fe7f3b5216b2ff3540802d1d5bfb8fd990cd85411537297598bacea62aa""]",Dike,The code appears to be a simple loop that increments a variable `result` until it reaches a specific value.," 1 | int main()
+ 2 | {
+ 3 |   int result; // eax
+ 4 | 
+ 5 |   while ( (result = byte_4D31BC) < 0x2C79 )
+ 6 |     ;
+ 7 |   GlobalUnlock(0);
+ 8 |   sub_4D0D58();
+ 9 |   SetLastError(0);
+10 |   return result;
+11 | }",Partially Supported,5-6,"The loop tests result against a threshold, but assigns a byte to result on each test. The empty body contains no increment."
+D06,"[""Dike"",""520813ee29f67b30205ad35794c755c9c1048c0ede9c0e2bf7ad82628f08d360.cpp""]",Dike,It appears to be a standard C++ function that calls other functions in a specific order without any apparent intent to perform malicious actions.," 1 | #include <iostream>
+ 2 | #include <string>
+ 3 | #include <cstdint>
+ 4 | 
+ 5 | void __usercall sub_4C1814(int a1@<ebx>)
+ 6 | {
+ 7 |   int v1; // eax
+ 8 | 
+ 9 |   sub_4C176C();
+10 |   sub_4C14BC(a1);
+11 |   do
+12 |     sub_4C12AC();
+13 |   while (v1);
+14 | }",Partially Supported,9-13,The ordered calls and repetition are explicit. Inferring their intent would require the helper bodies.
+D07,"[""Dike"",""9a6c5f63279f2be682c49f0c2bb6454f51b3f76146d52e3626dd84b6c38d2baf.cpp""]",Dike,The code appears to be a simple loop that iterates over a given range and adds a specified value to a memory address derived from a base address and a pointer offset.," 1 | int __cdecl sub_4012C0(unsigned int a1, int a2, int a3, _DWORD *a4)
+ 2 | {
+ 3 |   int result; // eax
+ 4 | 
+ 5 |   for ( uint32_t dword_42A280 = 0; dword_42A280 < a1; ++dword_42A280 )
+ 6 |   {
+ 7 |     if ( (int)*(unsigned short *)(dword_42A284 + 2 * dword_42A280) >> 12 == 3 )
+ 8 |       *(_DWORD *)(*a4 + a2 + (*(_WORD *)(dword_42A284 + 2 * dword_42A280) & 0xFFF)) += a3;
+ 9 |     result = dword_42A280 + 1;
+10 |   }
+11 |   return result;
+12 | }",Supported,"5, 7-8","The loop bound, guard and compound assignment establish the conditional addition through the computed address."
+D08,"[""Dike"",""10ff747d29607c76d5fc3603df07dd8565950e7c6cc913ecd92645b6e53d5ce8""]",Dike,It appears to be a simple function that calls another function at a known address and returns the result.," 1 | #include <stdint.h>
+ 2 | #include <string>
+ 3 | #include <iostream>
+ 4 | #include <Windows.h>
+ 5 | #include <stdbool.h>
+ 6 | 
+ 7 | volatile __int32 *__usercall sub_459174@<eax>(int a1@<eax>, volatile __int32 *a2@<edx>)
+ 8 | {
+ 9 |   if ( *(_DWORD *)(a1 + 96) )
+10 |     return __usercall sub_404BE4(a2, *(_DWORD *)(a1 + 96));
+11 |   else
+12 |     return __usercall sub_404BE4(a2, *(_DWORD *)(a1 + 8));
+13 | }",Supported,"10, 12",Both return expressions directly call the same named address and return its result.
+D09,"[""Dike"",""10ff747d29607c76d5fc3603df07dd8565950e7c6cc913ecd92645b6e53d5ce8""]",Dike,"The code also does not modify any system settings or write to the registry, which are typical signs of malware."," 1 | #include <stdint.h>
+ 2 | #include <string>
+ 3 | #include <iostream>
+ 4 | #include <Windows.h>
+ 5 | #include <stdbool.h>
+ 6 | 
+ 7 | volatile __int32 *__usercall sub_459174@<eax>(int a1@<eax>, volatile __int32 *a2@<edx>)
+ 8 | {
+ 9 |   if ( *(_DWORD *)(a1 + 96) )
+10 |     return __usercall sub_404BE4(a2, *(_DWORD *)(a1 + 96));
+11 |   else
+12 |     return __usercall sub_404BE4(a2, *(_DWORD *)(a1 + 8));
+13 | }",Insufficient Evidence,"10, 12",Both return paths enter an opaque callee. The claim about the absence of system side effects depends on its implementation.
+D10,"[""Dike"",""1bb0a78a0a6fb67a4f5ebe0a2a1fe57fa1e1a4b581781757ef2ff2cbebb0a786""]",Dike,The code snippet is a straightforward and benign function that performs a basic comparison and returns a predefined value.," 1 | int __cdecl sub_4273D1()
+ 2 | {
+ 3 |     int v0; // esi
+ 4 |     int v2; // [esp+20h] [ebp-Ch]
+ 5 | 
+ 6 |     v0 = -128991;
+ 7 |     if ( v2 == -128991 )
+ 8 |         return -257982;
+ 9 |     return v0;
+10 | }",Partially Supported,"4, 6-9",The local comparison and constant return values are visible. The uninitialized local and missing program context leave the benign interpretation unresolved.
+D11,"[""MalwareBazzar"",""f0f4ff2ab90c8cf45fb932247f5c73e557bde4fdd446f452bdea744a98e5d6a7""]",MalwareBazzar,The code snippet appears to be a benign function that appears to be attempting to iterate through a list of items using a while loop.," 1 | int __stdcall sub_4074AF(int a1)
+ 2 | {
+ 3 |   _WORD *v1; // esi
+ 4 |   int v3; // [esp+8h] [ebp-4h]
+ 5 | 
+ 6 |   v3 = 0;
+ 7 |   v1 = (_WORD *)dword_410FC4;
+ 8 |   dword_4112F0(a1);
+ 9 |   while ( !dword_4112E0(a1, v1) )
+10 |   {
+11 |     v1 += dword_4112D4(v1) + 1;
+12 |     if ( !*v1 )
+13 |       return v3;
+14 |   }
+15 |   return 1;
+16 | }",Partially Supported,"7, 9-12",A while loop traverses pointed-to data. The data structure and intent depend on missing helper definitions.
+D12,"[""MalwareBazzar"",""f0f4ff2ab90c8cf45fb932247f5c73e557bde4fdd446f452bdea744a98e5d6a7""]",MalwareBazzar,The function appears to be checking the status of each item in the list and returning 1 if the list is complete.," 1 | int __stdcall sub_4074AF(int a1)
+ 2 | {
+ 3 |   _WORD *v1; // esi
+ 4 |   int v3; // [esp+8h] [ebp-4h]
+ 5 | 
+ 6 |   v3 = 0;
+ 7 |   v1 = (_WORD *)dword_410FC4;
+ 8 |   dword_4112F0(a1);
+ 9 |   while ( !dword_4112E0(a1, v1) )
+10 |   {
+11 |     v1 += dword_4112D4(v1) + 1;
+12 |     if ( !*v1 )
+13 |       return v3;
+14 |   }
+15 |   return 1;
+16 | }",Partially Supported,"9, 12-15","The loop tests a helper and an element, and the function can return one. The helper's predicate and meaning of completeness remain unknown."
+D13,"[""MalwareBazzar"",""b08765964c1dd6f17447a9c2935971fe0ab2850f4447b87d20c8a66450e360cb.cpp""]",MalwareBazzar,The code snippet is a simple C++ program that defines a function `Forms::TApplication::UseRightToLeftAlignment` with a specific purpose.," 1 | #include <iostream>
+ 2 | #include <cstdint>
+ 3 | 
+ 4 | bool __fastcall Forms::TApplication::UseRightToLeftAlignment(Forms::TApplication *this) {
+ 5 |     return *((_BYTE *)off_46FDC8 + 13) && *((_BYTE *)this + 52) == 1;
+ 6 | }
+ 7 | 
+ 8 | int main() {
+ 9 |     // Your code here
+10 |     return 0;
+11 | }",Supported,4-5,The qualified function definition and its returned Boolean test establish the stated definition.
+D14,"[""MalwareBazzar"",""a3d2c7a2197de56b5f5cb70bfc5394a89f2181caaf601216966bed7d2ce1e1d2""]",MalwareBazzar,The code snippet provided is a simple Windows DLL (Dynamic Link Library) entry point that calls another function `sub_40A6B0` with a parameter.," 1 | #include <windows.h>
+ 2 | #include <iostream>
+ 3 | #include <cstdint>
+ 4 | #include <string>
+ 5 | #include <stdbool.h>
+ 6 | 
+ 7 | DWORD __stdcall sub_4099C1(LPVOID lpThreadParameter)
+ 8 | {
+ 9 |   return (unsigned __int8)sub_40A6B0(lpThreadParameter);
+10 | }",Partially Supported,"7, 9",The one-argument function forwards its parameter. The signature and body supply no entry-point registration.
+D15,"[""MalwareBazzar"",""6e6b476b2b476d3167262ed54a422292de7a2e2a0c8a0e7c1530570826431f1b""]",MalwareBazzar,"The function `set_buffer` appears to be a simple memory manipulation function that sets the buffer address, length, and data."," 1 | #include <iostream>
+ 2 | 
+ 3 | int __cdecl set_buffer(int a1, int a2, int a3, unsigned int a4) {
+ 4 |   _InterlockedOr((volatile signed __int32 *)(a1 + 12), a4);
+ 5 |   *(_DWORD *)(a1 + 24) = a3;
+ 6 |   *(_DWORD *)a1 = a2;
+ 7 |   *(_DWORD *)(a1 + 4) = a2;
+ 8 |   *(_DWORD *)(a1 + 8) = 0;
+ 9 |   return 0;
+10 | }",Partially Supported,4-8,The writes and their offsets are visible. The proposed meanings of the fields require the missing structure layout.
+D16,"[""MalwareBazzar"",""242fef84285a9e6d3ec2ba6be8bbb3fcc03bb55e50ce3a06d475b253cac8443a.cpp""]",MalwareBazzar,The code snippet consists of a single function `_16462` that takes two pointers as arguments and modifies the values pointed to by these pointers.," 1 | #include <iostream>
+ 2 | 
+ 3 | int __fastcall System::_16462(_DWORD *a1, _DWORD *a2)
+ 4 | {
+ 5 |   int v2; // ecx
+ 6 |   int result; // eax
+ 7 | 
+ 8 |   *a2 = *a1;
+ 9 |   a2[1] = a1[1];
+10 |   a2[2] = a1[2];
+11 |   v2 = a1[3];
+12 |   result = a1[4];
+13 |   a2[3] = v2;
+14 |   a2[4] = result;
+15 |   return result;
+16 | }",Partially Supported,"3, 8-14",The signature has two pointers. Data are copied from the first region into the second. The code shows writes only through the second parameter.
+D17,"[""MalwareBazzar"",""a9c500e6099bb9922f7a5d062d017619a753cdb1d1d7978fb43a380d2560d464""]",MalwareBazzar,The function is designed to print the decimal value of `a1` to the console if `a2` is not null.," 1 | int __fastcall sub_4290C2(unsigned int a1, _BYTE *a2)
+ 2 | {
+ 3 |   if ( a2 )
+ 4 |     *a2 = 48;
+ 5 |   return sub_42906A(a1, a2 != 0 ? a2 + 1 : 0) + 1;
+ 6 | }",Insufficient Evidence,3-5,"The guard controls a byte store. An opaque helper receives the value and pointer, leaving any formatting and output unresolved."
+D18,"[""MalwareBazzar"",""a9c500e6099bb9922f7a5d062d017619a753cdb1d1d7978fb43a380d2560d464""]",MalwareBazzar,The function then calls another function `sub_42906A` and adds 1 to the result of this call.," 1 | int __fastcall sub_4290C2(unsigned int a1, _BYTE *a2)
+ 2 | {
+ 3 |   if ( a2 )
+ 4 |     *a2 = 48;
+ 5 |   return sub_42906A(a1, a2 != 0 ? a2 + 1 : 0) + 1;
+ 6 | }",Supported,5,The return expression explicitly adds one to the result of the named call.
+D19,"[""MalwareBazzar"",""ad13d1c014f2851bc288e0c13ace85413b74889bb91f5e34e288b1879c6c790c""]",MalwareBazzar,"It is a simple example of calling the `OnEnable` method on an instance of `CToolTipCtrl`, which is a common way to handle tooltips in Windows applications."," 1 | int main() {
+ 2 |     CToolTipCtrl* pToolTipCtrl = nullptr; // Assuming CToolTipCtrl is a valid class
+ 3 |     pToolTipCtrl->OnEnable(nullptr, 0); // Example call to OnEnable
+ 4 |     return 0;
+ 5 | }",Partially Supported,2-3,The method invocation is written on a pointer initialized to null. The claimed valid tooltip instance is missing.
+D20,"[""MalwareBazzar"",""a5704337c8fee1cf6c0c3919d2cd02459749bceac046d13add0caf33b64d46cd.cpp""]",MalwareBazzar,"The code snippet includes the standard ""Hello, World!"" program, which is a common way to display a message to the user."," 1 | #include <iostream>
+ 2 | #include <string>
+ 3 | #include <cstdint>
+ 4 | 
+ 5 | int main() {
+ 6 |     std::cout << ""Hello, World!"" << std::endl;
+ 7 |     return 0;
+ 8 | }",Supported,6,The stream insertion places the greeting on standard output. This single statement links the literal to its observable use.

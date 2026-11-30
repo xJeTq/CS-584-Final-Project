@@ -3,7 +3,7 @@
 The project studies two tasks: classify source-code snippets as benign/malicious,
 and verify whether natural-language security explanations are supported by code.
 The shared `main` branch contains A's data pipeline, B's lexical experiments,
-C's CodeBERT experiments, and D's verification pilot and grounding analysis.
+C's CodeBERT experiments, and D's verification, grounding and claim-level review.
 
 ## Current state
 
@@ -13,11 +13,8 @@ C's CodeBERT experiments, and D's verification pilot and grounding analysis.
   with 0 false positives and 2 false negatives among 1,263 test samples.
 - **C result:** CodeBERT also reaches 0.9982 test macro-F1 and 99.84% accuracy;
   identifier neutralization lowers its macro-F1 to 0.9864 with the checkpoint fixed.
-- **D pilot:** rule label agreement 4/20, rule evidence hits 11/20, and TF-IDF
-  top-three evidence hits 16/20 against one pilot reference annotation.
-  Evidence-item textual presence is 4,425/6,630 (66.74%).
-- **Next shared task:** all four members independently annotate the same 20 claims,
-  then D computes agreement and coordinates the final reference labels.
+- **D results:** the four original files agree on 96/120 label pairs and on all four labels for 12/20 claims. The code-reviewed reference yields 4/20 correct rule labels, 10/20 rule evidence hits and 17/20 TF-IDF top-three hits. The evidence presence rate is 4,425/6,630 (66.74%).
+- **Deliverables:** [D outputs and protocol](docs/member_d/README.md), [compiled report](report/main.pdf), [release instructions](report/README.md) and [presentation](report/presentation/slides.pdf).
 - **Interpretation:** source/decompiler-style features remain predictive;
   evidence-item presence and claim correctness are evaluated separately.
 
@@ -30,28 +27,11 @@ C's CodeBERT experiments, and D's verification pilot and grounding analysis.
 | C | Sheerin Raina | CodeBERT and model comparison; [C guide](docs/C_WORK.md) | [C workbook](docs/member_d/annotations/C/claim_annotation_C.xlsx) |
 | D | Kai Wei | Verification, grounding and annotation coordination; [D guide](docs/member_d/README.md) | [D workbook](docs/member_d/annotations/D/claim_annotation_D.xlsx) |
 
-**Each person labels all 20 claims (D01-D20), not a five-claim subset.**
-Read the [annotation rubric](docs/member_d/annotation_rubric.md), fill only Label,
-Evidence lines and Notes in your own workbook, and return it at the same path.
-The [D guide](docs/member_d/README.md) includes pull/branch/push commands, column
-instructions, submission checks, and the agreement/reconciliation procedure.
-A's finalized workbook contains all 20 judgments, evidence lines and rationales. Its preparation conditions, including prior pilot exposure, are recorded in its directory; this does not assert a protocol-eligibility verdict. B's 20 entries are populated; C's workbook remains blank. D's workbook contains the existing 20-claim pilot
-reference copied from the [original pilot workbook](docs/member_d/claim_annotation_pilot.xlsx). Kai should confirm
-its authorship and independent-annotation status before it enters team agreement
-calculations; otherwise, complete an independent copy of the blank template.
+All four paths contain 20 ratings. A had pilot exposure, B was prepared under delegation, C was submitted separately, and D contains the pilot judgments. The [reconciliation log](docs/member_d/reconciliation.csv) records all original labels and citations alongside the code-reviewed decision. The integration lead authorized the final reference review. D's independent provenance is unconfirmed.
 
-## Report editing and snapshots
+## Report and release
 
-The current report is edited in
-[Overleaf: CS 584 - Midterm Project](https://www.overleaf.com/project/6ad99cc1d54aac6ac80eaf78).
-Use Overleaf for prose, tables, figure placement, and compilation. Keep code,
-experimental outputs, and annotation submissions in this repository.
-At midterm/final submission milestones, export both the Overleaf source ZIP and
-compiled PDF into a versioned directory under `report/releases/` and commit them
-together. Daily edits do not need to be duplicated in the repository.
-
-The repository report is an integration working draft with updated A-owned sections; it is not the live Overleaf version or a final submission. The supplied midterm PDF and the working-draft release have separate, explicit provenance. See [report/README.md](report/README.md)
-for the snapshot policy and existing build tools.
+Haowei coordinates final data processing, figures, the report and code integration. The [report guide](report/README.md) identifies the current local build, source archive and course package. The [shared Overleaf project](https://www.overleaf.com/project/6ad99cc1d54aac6ac80eaf78) hosts collaborative editing.
 
 ## Where to look
 
@@ -101,31 +81,12 @@ Original A/v2 artifacts and old B scores are historical; see [data/README.md](da
 Archive-ingestion records remain in [data/inventory.md](data/inventory.md).
 
 Use member branches and reviewed PRs; do not force-push shared branches. Record
-actual contributions in CONTRIBUTIONS.md. All-member D annotation, proofreading
-and report integration remain team tasks. Never execute dataset source code or
+actual contributions in CONTRIBUTIONS.md. The final reference review, predictions and report are linked above. Never execute dataset source code or
 commit full archives, executable binaries, credentials or model checkpoints.
 
-## Remaining plan toward final submission
+## Final handoff
 
-1. **All members:** complete the required independent annotation round; A's 20-claim submission is complete, with reference exposure disclosed; independent annotation and blinded annotation are distinct concepts. Submit the 20 annotations in the
-   A/B/C/D paths above. Keep original labels unchanged after submission.
-2. **D + team:** compute raw label agreement from the four original submissions,
-   review every disagreement, and freeze `docs/member_d/gold_claims.csv` with
-   agreed labels and original code-line evidence. Keep a reconciliation log.
-3. **D:** evaluate both verifiers on the reconciled references; save final scores
-   separately from the pilot. Complete the explanation-review log, claim-extraction
-   spot check, and the case covering an ambiguous string. See the D guide for paths.
-4. **A-D:** update the Overleaf results, abstract, conclusion, contributions and
-   timeline from the final artifacts; cross-review another member's section.
-5. **A coordinates:** verify code/data/result consistency, check installation and
-   compilation, export the final source/PDF snapshot, and prepare the final code
-   submission. Check the instructor's final-specific format and deadline rules.
-6. **All members:** prepare presentation slides, assign speaking parts, and rehearse.
-
-Optional extensions after the core work: source-held-out classification, additional
-seeds, combined lexical features, and an NLI-based verifier. These do not block
-the current annotation and final-evaluation workflow.
-
-## Anthony integration handoff
-
-See [docs/member_a/DELIVERY.md](docs/member_a/DELIVERY.md) for the annotation review provenance, read-only metric checks, working report release and remaining external/team actions. `python scripts/check_a_handoff.py` checks the A additions without model training or inference.
+1. The final scoring reference is frozen after delegated review. Kai can confirm pilot authorship for the interpretation of file agreement; any later team revisions should receive a new version.
+2. Cross-review the report and verify that the reviewed reference is described consistently. The optional source-held-out experiment, additional seeds and more expressive verifiers are future work.
+3. Use the [speaker notes](report/presentation/README.md) for the team rehearsal. Confirm speaking assignments and the presentation slot with the team.
+4. Submit the report, implementation and required inputs through the course portal by **December 15, 2026 at 11:59 p.m.** Check the final PDF against the version being submitted.

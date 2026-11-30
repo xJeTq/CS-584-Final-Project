@@ -3,7 +3,7 @@ and MalwareBazzar. The set mixes concrete claims about visible operations
 with claims about purpose and behavior. Evaluating individual claims lets us
 cite the smallest relevant set of original source lines and distinguish
 supported parts of compound statements. We documented the four labels in an
-annotation rubric and recorded one pilot reference annotation per claim.
+annotation rubric and preserved the initial pilot judgments.
 Comments and literals can establish that text is present. Claims about an
 operation require an executable use, and a visible call establishes only the
 call site when the callee's body is unavailable.
@@ -19,6 +19,10 @@ identifier presence as a proxy for support.
 The retrieval verifier fits smoothed unigram TF--IDF on tokenized code lines
 within each snippet. It ranks lines by cosine similarity to the claim, breaks
 ties by ascending line number, and returns up to three candidates. We measure
-rule-label agreement with the pilot reference and count a line hit when at least
+rule-label agreement with each reference and count a line hit when at least
 one returned line overlaps the reference annotation. Retrieval outputs line
 rankings without support labels.
+
+\paragraph{Reference construction.} Four submitted workbooks each cover all 20 claims. We compared their original labels before applying the rubric to each numbered snippet. For a claim, four labels yield six pairs. We sum equal-label pairs over claims and divide by 120. Unanimity counts claims on which all four labels agree. Normalized evidence sets permit a separate comparison of cited lines. A was prepared with prior pilot exposure, B was prepared under delegation, C was submitted separately, and D reproduces the pilot workbook. We report descriptive agreement among these files. The integration lead adopted the code-reviewed decisions as the final scoring reference. Each decision links the claim to a minimal set of original lines and records its rationale.
+
+\paragraph{Extraction check.} A sentence splitter processes the Reasoning field line by line, skips headings and keeps sentences with a backticked span or an operation keyword. The ten-explanation spot check uses the first ten distinct snippets in workbook order. We count exact recovery of the previously selected sentences and retain every candidate to inspect additional output.

@@ -46,3 +46,7 @@ No team meeting, freeze, colleague notification, GPU access or model result is c
 Current role mapping is A Anthony, B Haowei, C Sheerin and D Kai. C's recorded GPU experiments are complete; old statements about an unresolved C compute decision are historical. B has 20 populated annotations, C's workbook remains blank, D's pilot independence needs confirmation, and A's submission must not be counted as blinded independent data. No team freeze, independent human rating, external notification or final submission is invented.
 
 A annotation-status clarification: all 20 judgments, evidence entries and rationales are finalized under the owner's delegation. Prior pilot exposure is preserved as a preparation fact, not an automatic disqualification rule. Independent annotation and blinded annotation were previously conflated in status notes; no instructor eligibility ruling or group consensus is claimed.
+
+## November 30 final integration
+
+Haowei took responsibility for data processing, visualization, the report and code integration. The integration pass validated the four submitted workbooks, documented review decisions for 20 claims, rescored both verifiers, reviewed 24 explanations and checked extraction on ten. The report and presentation use the fixed B/C outputs and the code-reviewed D results. Kai's earlier rubric, pilot and implementations are preserved. The integration lead authorized use of the reviewed decisions as the final scoring reference. The team rehearsal remains open.

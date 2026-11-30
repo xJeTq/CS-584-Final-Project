@@ -1,27 +1,27 @@
 \paragraph{Lexical classification performance.}
 Table~\ref{tab:models} compares the two fixed lexical baselines on the v3 partitions: 9,964 training, 1,279 validation and 1,263 test samples. Character TF--IDF improves test macro-F1 by 0.0046 and accuracy by 0.40 percentage points over token features. The token model makes three false positives and four false negatives; the character model makes no false positives and two false negatives (Figure~\ref{fig:b-confusion}). Character fragments retain recurring naming patterns even when a complete identifier is rare. This is particularly useful for the decompiler-style names examined below.
 \input{tables/b_models}
-\input{tables/b_class_metrics}
+
 
 \paragraph{Parameter sensitivity.}
 Table~\ref{tab:b-sensitivity} summarizes all 24 grouped-CV configurations. With L2 and no weighting, increasing $C$ from 0.1 to 10 raises mean CV macro-F1 from 0.9773 to 0.9946 for tokens and from 0.9932 to 0.9987 for characters. At $C=10$, unweighted L2 exceeds unweighted L1 for both representations, and balanced weighting reduces the corresponding L2 score to 0.9926 and 0.9978. These comparisons support the final choice of unweighted L2 logistic regression. The plot in Figure~\ref{fig:b-sensitivity} shows the same means with fold standard deviations.
-\input{tables/b_sensitivity}
+
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{figures/b_sensitivity.png}
+\includegraphics[width=.85\linewidth]{figures/b6_sensitivity_sky.png}
 \caption{Training-only grouped five-fold sensitivity. Error bars show fold standard deviation.}\label{fig:b-sensitivity}
 \end{figure}
 
 \paragraph{Source and shortcut findings.}
 The selected character model classifies all CodeNet, ExeBench, BODMAS, Dike and Sorel20m test samples correctly; accuracy is 175/176 for MalwareBazzar and 112/113 for xLangKode (Table~\ref{tab:b-source}). Neutralization changes validation macro-F1 from 0.9982 to 0.9973, a reduction of 0.0009, while test macro-F1 remains 0.9982. Thirteen of the original model's top 20 positive coefficients are associated with decompiler conventions; the neutralized model has 16 such entries, including fragments of the introduced placeholders. Replacement therefore preserves a useful naming-presence cue, alongside calling conventions, types and formatting. The high scores characterize separation of these source cohorts, with code style still strongly represented in the learned features.
-\input{tables/b_source_shortcut}
+
 \begin{figure}[htbp]\centering
-\includegraphics[width=.57\linewidth]{../results/B_confusion_matrix.png}
+\includegraphics[width=.47\linewidth]{figures/b6_confusion_matrix_sky.png}
 \caption{Character model on 1,263 test samples: 400 true negatives, 861 true positives and two false negatives.}\label{fig:b-confusion}
 \end{figure}
 
 \paragraph{Coefficient inspection and error cases.}
 Appendix~\ref{app:coefficients} lists the primary model's 20 strongest coefficients per class and their categories. Negative coefficients emphasize fragments of \texttt{static}, \texttt{long} and ordinary syntax; positive coefficients emphasize \texttt{sub\_} fragments, double-underscore annotations and formatting. The primary model's two test errors are an empty \texttt{main} function and a template that prints a persistence message. Both carry malicious-source targets while showing little security-relevant behavior in the snippet. We supplement these with three distinct token-model errors to obtain five cases (Table~\ref{tab:b-errors}). Their feature contributions show how generic tokens dominate when domain-specific or decompiler identifiers are out of vocabulary.
-\input{tables/b_errors}
+
 
 \paragraph{Reproducibility.}
 The lexical runs used Python 3.13.13 and scikit-learn 1.6.1 on an arm64 macOS CPU. Dataset, split, code and model hashes are recorded with the fixed settings; the test ledger records one pass for each baseline and the prespecified neutralized character model. Main tables, source scores, coefficient categories, example IDs and saved probabilities are available in \texttt{results/B\_baselines.csv}, \texttt{B\_sensitivity.csv}, \texttt{B\_shortcut.csv}, \texttt{B\_per\_source.csv}, \texttt{B\_coefficients.csv} and \texttt{B\_error\_examples.csv}.

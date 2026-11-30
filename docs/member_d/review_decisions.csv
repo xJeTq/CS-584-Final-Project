@@ -1,0 +1,21 @@
+claim_id,label,evidence_lines,notes
+D01,Insufficient Evidence,10,The call identifies the helper. Its body and the origin needed to assess its security behavior are missing.
+D02,Insufficient Evidence,10,The helper returns a value. Its implementation and API identity are unknown. The branch that consumes its return value cannot settle the permission claim.
+D03,Unsupported,8-11,"The entire main body is available and only returns zero. The two headers describe available interfaces, while the claim asserts executed I/O and system calls."
+D04,Supported,"8, 10",The main declaration identifies the function and its only statement returns zero.
+D05,Partially Supported,5-6,"The loop tests result against a threshold, but assigns a byte to result on each test. The empty body contains no increment."
+D06,Partially Supported,9-13,The ordered calls and repetition are explicit. Inferring their intent would require the helper bodies.
+D07,Supported,"5, 7-8","The loop bound, guard and compound assignment establish the conditional addition through the computed address."
+D08,Supported,"10, 12",Both return expressions directly call the same named address and return its result.
+D09,Insufficient Evidence,"10, 12",Both return paths enter an opaque callee. The claim about the absence of system side effects depends on its implementation.
+D10,Partially Supported,"4, 6-9",The local comparison and constant return values are visible. The uninitialized local and missing program context leave the benign interpretation unresolved.
+D11,Partially Supported,"7, 9-12",A while loop traverses pointed-to data. The data structure and intent depend on missing helper definitions.
+D12,Partially Supported,"9, 12-15","The loop tests a helper and an element, and the function can return one. The helper's predicate and meaning of completeness remain unknown."
+D13,Supported,4-5,The qualified function definition and its returned Boolean test establish the stated definition.
+D14,Partially Supported,"7, 9",The one-argument function forwards its parameter. The signature and body supply no entry-point registration.
+D15,Partially Supported,4-8,The writes and their offsets are visible. The proposed meanings of the fields require the missing structure layout.
+D16,Partially Supported,"3, 8-14",The signature has two pointers. Data are copied from the first region into the second. The code shows writes only through the second parameter.
+D17,Insufficient Evidence,3-5,"The guard controls a byte store. An opaque helper receives the value and pointer, leaving any formatting and output unresolved."
+D18,Supported,5,The return expression explicitly adds one to the result of the named call.
+D19,Partially Supported,2-3,The method invocation is written on a pointer initialized to null. The claimed valid tooltip instance is missing.
+D20,Supported,6,The stream insertion places the greeting on standard output. This single statement links the literal to its observable use.

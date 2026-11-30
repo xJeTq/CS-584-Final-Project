@@ -1,11 +1,6 @@
 Source-code malware analysis involves both predicting a security label and explaining the code evidence behind that prediction. SBAN aligns source code with other software representations and natural-language descriptions, providing a common resource for these tasks~\cite{sban}. CodeBERT learns representations from programming and natural languages~\cite{codebert}, while GraphCodeBERT incorporates data-flow relationships during pretraining~\cite{graphcodebert}. Evidence-based fact verification offers a complementary way to assess the factual claims in generated explanations~\cite{verification}. Shortcut learning describes how predictive surface regularities can support benchmark performance while transferring poorly to new conditions~\cite{shortcut}. Together, these lines of work motivate comparing interpretable lexical classifiers with contextual code models and inspecting the features behind their decisions.
 
-Our lexical study compares token and character TF--IDF representations with logistic regression. We completed grouped cross-validation, final test evaluation, coefficient inspection, error analysis and a decompiler-name neutralization experiment on a 12,506-sample SBAN subset. Character features achieve test macro-F1 of 0.9982 and accuracy of 99.84\%, with two false negatives. Their strongest positive coefficients include decompiler-style naming fragments, which makes code style a central finding of the analysis. The contextual-model comparison and explanation-verification workstreams use the same project framework and have dedicated sections below.
 
-\paragraph{Explanation-verification progress.}
-We prepared a four-label rubric, selected 20 claims, and ran two verification
-baselines against a single pilot annotation. TF--IDF retrieved a reference
-line in its top three for 16 claims. We also measured 66.74\% textual overlap
-for extracted Evidence items. Evidence formatting and coverage differ by
-source, so we report extractable-item counts and source-specific rates in
-Section~\ref{sec:task2-results}.
+Two properties of the data shape the experiments. Each source collection contributes a single cohort label, and short decompiled functions frequently call helpers whose bodies are missing. A classifier can therefore succeed by learning naming and formatting conventions, while an explanation can name a real helper and still misstate its purpose. We address the first issue with grouped splits, a lexical comparison and identifier neutralization, and the second with claim-level review against original code lines.
+
+Our contributions are a versioned seven-source sample with auditable exclusions, a comparison of two feature families and a contextual encoder on matching test IDs, and a verification study that measures support decisions, line retrieval and textual presence separately. The paired classification errors and the verifier cases reveal where these measurements disagree.
